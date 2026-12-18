@@ -6,20 +6,26 @@ on:
     - cron: "7 8 * * *"
     - cron: "20 16 * * *"
   workflow_dispatch:
+# Permessi minimi: solo scrivere data.json in questo repository
 permissions:
   contents: write
 concurrency: aggiorna
 jobs:
   aggiorna:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: python aggiorna.py
+      # Nessuna action di terzi: solo git e il Python già presente sul runner
+      - name: Scarica il repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo
+      - name: Aggiorna data.json
+        working-directory: repo
+        run: python3 -I aggiorna.py
       - name: Salva data.json
+        working-directory: repo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
