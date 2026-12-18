@@ -22,7 +22,7 @@ from zoneinfo import ZoneInfo
 TZ = ZoneInfo("Europe/Rome")
 NOW = datetime.now(TZ)
 OUT = "data.json"
-UA = "pila-meteo/1.0 (pagina personale, aggiornamento 3 volte al giorno)"
+UA = "pila-meteo/1.0 (pagina personale, aggiornamento 8 volte al giorno)"
 
 # Orari dei run (ora italiana), devono corrispondere al cron del workflow
 ORARI = [(0, 13), (6, 20), (8, 37), (9, 17), (11, 43), (14, 13), (17, 20), (20, 13)]
@@ -82,23 +82,52 @@ def prossimo_run():
 
 
 # ---------- Meteo ----------
+GIORNI_METEO = 7
+GIORNI_AFFIDABILI = 4  # dal 5° giorno in poi la previsione è segnata come tendenza
+FASCE = (("Mattina", "6-12"), ("Pomeriggio", "12-18"), ("Notte", "18-6"))
+
+
+def fascia_di(day, t):
+    """Indice della fascia (0 mattina, 1 pomeriggio, 2 notte) a cui appartiene l'ora t per il giorno day.
+    La notte va dalle 18 alle 6 del giorno dopo."""
+    d, h = t[:10], int(t[11:13])
+    if d == day:
+        return 0 if 6 <= h < 12 else 1 if 12 <= h < 18 else 2 if h >= 18 else None
+    if d == (datetime.fromisoformat(day) + timedelta(days=1)).date().isoformat() and h < 6:
+        return 2
+    return None
+
+
 def meteo():
+    # Un giorno in più per avere anche la notte dell'ultimo giorno mostrato
     url = (
         "https://api.open-meteo.com/v1/forecast"
         f"?latitude={LAT}&longitude={LON}&elevation={QUOTA}"
         "&daily=temperature_2m_min,temperature_2m_max,snowfall_sum,precipitation_sum,"
         "weather_code,wind_gusts_10m_max"
-        "&hourly=snowfall,freezing_level_height"
-        "&timezone=Europe%2FRome&forecast_days=4"
+        "&hourly=snowfall,rain,precipitation_probability,temperature_2m,freezing_level_height"
+        f"&timezone=Europe%2FRome&forecast_days={GIORNI_METEO + 1}"
     )
     d = json.loads(get(url))
     hourly = d["hourly"]
+    ore = list(zip(hourly["time"], hourly["snowfall"], hourly["freezing_level_height"],
+                   hourly["rain"], hourly["precipitation_probability"], hourly["temperature_2m"]))
     giorni = []
-    for i, day in enumerate(d["daily"]["time"]):
+    for i, day in enumerate(d["daily"]["time"][:GIORNI_METEO]):
         dt = datetime.fromisoformat(day)
         fasce = {"mattina": 0.0, "pomeriggio": 0.0, "sera": 0.0}
         zeri = []
-        for t, s, z in zip(hourly["time"], hourly["snowfall"], hourly["freezing_level_height"]):
+        per_fascia = [{"neve": 0.0, "pioggia": 0.0, "prob": [], "temp": []} for _ in FASCE]
+        for t, s, z, r, pr, tt in ore:
+            k = fascia_di(day, t)
+            if k is not None:
+                f = per_fascia[k]
+                f["neve"] += s or 0
+                f["pioggia"] += r or 0
+                if pr is not None:
+                    f["prob"].append(pr)
+                if tt is not None:
+                    f["temp"].append(tt)
             if not t.startswith(day):
                 continue
             h = int(t[11:13])
@@ -128,6 +157,16 @@ def meteo():
             "neve": descr,
             "zero": f"{round(min(zeri), -2):.0f}-{round(max(zeri), -2):.0f} m" if zeri else "n.d.",
             "raffiche": round(d["daily"]["wind_gusts_10m_max"][i] or 0),
+            "tendenza": i >= GIORNI_AFFIDABILI,
+            "fasce": [{
+                "nome": nome_f,
+                "ore": ore_f,
+                "neveCm": round(f["neve"], 1),
+                "pioggiaMm": round(f["pioggia"], 1),
+                "probabilita": max(f["prob"]) if f["prob"] else None,
+                "tMedia": round(sum(f["temp"]) / len(f["temp"])) if f["temp"] else None,
+                "completa": len(f["temp"]) >= 6,
+            } for (nome_f, ore_f), f in zip(FASCE, per_fascia)],
         })
     return giorni
 

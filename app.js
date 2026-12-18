@@ -25,9 +25,17 @@ fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;retu
   const oggi=new Date().toLocaleDateString('sv',{timeZone:'Europe/Rome'});
   const g=(d.meteo||[]).filter(x=>!x.data||x.data>=oggi);
   const mx=Math.max(10,...g.map(x=>x.neveCm||0));
-  $('days').innerHTML=g.map(x=>`<div class="day"><h3>${esc(x.giorno)}</h3>
-    <div class="t">${esc(x.min)}° <span>/</span> ${esc(x.max)}°</div>
-    <div class="snow"><span>${esc(x.neveCm)} cm</span><div class="bar"><i style="width:${pct(x.neveCm,mx)}"></i></div></div>
+  const num=(v,dec)=>v==null?'n.d.':String(dec&&v<10&&v%1?v.toFixed(1):Math.round(v)).replace('.',',');
+  const fascia=f=>{const n=f.neveCm||0,r=f.pioggiaMm||0;
+    return `<div class="fa${n>=0.5||r>=0.5?' wet':''}"><div class="mute">${esc(f.nome)} <span class="h">${esc(f.ore)}</span></div>
+    <div class="fn">${n>0?num(n,1):'0'}<small> cm</small></div>
+    ${r>=0.1?`<div class="fr">+ ${num(r,1)} mm pioggia</div>`:''}
+    <div class="mute">${f.probabilita!=null?'prob. '+esc(f.probabilita)+'%':'prob. n.d.'}</div>
+    <div class="ft">${f.tMedia!=null?esc(f.tMedia)+'°':'n.d.'} <span class="mute">media</span></div></div>`};
+  $('days').innerHTML=g.map(x=>`<div class="day${x.tendenza?' tend':''}"><div class="dh"><h3>${esc(x.giorno)}${x.tendenza?' <span class="inc">tendenza</span>':''}</h3>
+    <div class="mute">min ${esc(x.min)}° / max ${esc(x.max)}°</div></div>
+    <div class="snow"><span>${esc(x.neveCm)} cm nelle 24 ore</span><div class="bar"><i style="width:${pct(x.neveCm,mx)}"></i></div></div>
+    ${Array.isArray(x.fasce)?`<div class="fasce">${x.fasce.map(fascia).join('')}</div>`:''}
     <p>${esc(x.neve)}</p><p class="mute">Zero termico ${esc(x.zero)} · raffiche fino a ${esc(x.raffiche)} km/h</p></div>`).join('');
   $('zone').textContent=(d.zoneValanghe||[]).join(' e ');
   $('vErr').textContent=d.valangheErrore||'';
@@ -38,4 +46,12 @@ fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;retu
   if(v.length&&v[v.length-1].data<=new Date().toLocaleDateString('sv',{timeZone:'Europe/Rome'}))$('val').insertAdjacentHTML('beforeend','<div class="day mute">Il bollettino del giorno dopo non è ancora uscito (di solito arriva nel pomeriggio).</div>');
   $('srcVal').textContent=v.length?'Ultimo bollettino pubblicato '+v[v.length-1].pubblicato:'';
 }).catch(()=>{$('err').style.display='block';$('upd').textContent=''});
+const dlg=$('mappaDlg');
+if(dlg&&dlg.showModal){
+  document.querySelector('a.mappa').addEventListener('click',e=>{e.preventDefault();dlg.classList.remove('zoom');dlg.showModal()});
+  $('mappaX').addEventListener('click',()=>dlg.close());
+  $('mappaZ').addEventListener('click',()=>{dlg.classList.toggle('zoom');$('mappaZ').textContent=dlg.classList.contains('zoom')?'Riduci':'Ingrandisci'});
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+  dlg.addEventListener('close',()=>{$('mappaZ').textContent='Ingrandisci'});
+}
 }
