@@ -120,6 +120,8 @@ def meteo():
         nome = GIORNI[dt.weekday()]
         giorni.append({
             "giorno": f"{nome} {dt.day}",
+            "data": day,
+            "codice": d["daily"]["weather_code"][i],
             "min": round(d["daily"]["temperature_2m_min"][i]),
             "max": round(d["daily"]["temperature_2m_max"][i]),
             "neveCm": neve_cm,
@@ -280,6 +282,7 @@ def main():
     prox = prossimo_run()
     data = {
         "aggiornato": fmt_ora(NOW),
+        "aggiornatoIso": NOW.isoformat(timespec="seconds"),
         "prossimo": fmt_ora(prox) if prox else "n.d.",
         "sintesi": sintesi(risultati["impianti"], risultati["valanghe"], risultati["meteo"]),
         **risultati,
