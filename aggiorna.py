@@ -2,7 +2,9 @@
 """Aggiorna data.json per la pagina Pila senza IA.
 
 Fonti:
-- Open-Meteo (previsioni a 1.800 m, senza chiave, uso non commerciale, CC BY 4.0)
+- Open-Meteo (previsioni a 1.800 m, senza chiave, uso non commerciale, CC BY 4.0):
+  modello automatico "best match" e modello italiano ICON-2I (ItaliaMeteo-ARPAE)
+- Bollettino meteo del Centro Funzionale della Regione Valle d'Aosta (testo dei previsori)
 - Bollettino valanghe AINEVA Valle d'Aosta, formato EAWS JSON su static.avalanche.report
 - Skilife (Consorzio impianti a fune VdA): stato impianti e piste di Pila
 
@@ -98,7 +100,7 @@ def fascia_di(day, t):
     return None
 
 
-def meteo():
+def meteo(modello=None):
     # Un giorno in più per avere anche la notte dell'ultimo giorno mostrato
     url = (
         "https://api.open-meteo.com/v1/forecast"
@@ -107,6 +109,7 @@ def meteo():
         "weather_code,wind_gusts_10m_max"
         "&hourly=snowfall,rain,precipitation_probability,temperature_2m,freezing_level_height"
         f"&timezone=Europe%2FRome&forecast_days={GIORNI_METEO + 1}"
+        + (f"&models={modello}" if modello else "")
     )
     d = json.loads(get(url))
     hourly = d["hourly"]
@@ -114,6 +117,8 @@ def meteo():
                    hourly["rain"], hourly["precipitation_probability"], hourly["temperature_2m"]))
     giorni = []
     for i, day in enumerate(d["daily"]["time"][:GIORNI_METEO]):
+        if d["daily"]["temperature_2m_min"][i] is None:
+            continue  # oltre l'orizzonte del modello (ICON-2I arriva a circa 3 giorni)
         dt = datetime.fromisoformat(day)
         fasce = {"mattina": 0.0, "pomeriggio": 0.0, "sera": 0.0}
         zeri = []
@@ -168,7 +173,90 @@ def meteo():
                 "completa": len(f["temp"]) >= 6,
             } for (nome_f, ore_f), f in zip(FASCE, per_fascia)],
         })
+    if not giorni:
+        raise ValueError("nessun giorno disponibile")
     return giorni
+
+
+def meteo_icon2i():
+    return meteo("italia_meteo_arpae_icon_2i")
+
+
+# ---------- Bollettino Centro Funzionale VdA ----------
+CF_URL = "https://cf.regione.vda.it/it/bollettino-meteo"
+MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto",
+        "settembre", "ottobre", "novembre", "dicembre"]
+RE_GIORNO = re.compile(r"^(Lunedì|Martedì|Mercoledì|Giovedì|Venerdì|Sabato|Domenica) (\d{1,2}) (\w+) (\d{4})$")
+
+
+def righe_testo(pagina):
+    s = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", pagina)
+    s = re.sub(r"(?s)<!--.*?-->", " ", s)
+    s = re.sub(r"(?i)<br\s*/?>|</(p|div|h\d|li|tr|td|th|strong|span)>", "\n", s)
+    s = html.unescape(re.sub(r"<[^>]+>", " ", s))
+    return [r for r in (re.sub(r"\s+", " ", x).strip() for x in s.split("\n")) if r]
+
+
+def dopo(righe, etichetta, n=1):
+    """Le n righe che seguono la prima riga uguale a etichetta (None se manca)."""
+    for i, r in enumerate(righe):
+        if r == etichetta and i + n < len(righe):
+            return righe[i + 1:i + 1 + n]
+    return None
+
+
+def cfvda():
+    righe = righe_testo(get(CF_URL))
+    inizio = next(i for i, r in enumerate(righe) if r == "Bollettino meteorologico")
+    righe = righe[inizio:]
+    emesso = None
+    if righe[1].startswith("Emesso") and len(righe) > 2:
+        emesso = (righe[1].replace("Emesso ", "") + " " + righe[2]).strip()
+    situazione = (dopo(righe, "Situazione generale") or [None])[0]
+    fine = next((i for i, r in enumerate(righe) if r == "Tendenza successiva"), len(righe))
+    starts = [i for i, r in enumerate(righe[:fine]) if RE_GIORNO.match(r)]
+    giorni = []
+    for k, a in enumerate(starts):
+        b = starts[k + 1] if k + 1 < len(starts) else fine
+        blocco = righe[a:b]
+        m = RE_GIORNO.match(blocco[0])
+        mese = MESI.index(m.group(3).lower()) + 1
+        data = f"{m.group(4)}-{mese:02d}-{int(m.group(2)):02d}"
+
+        def campo(nome):
+            v = dopo(blocco, nome)
+            return v[0] if v else None
+
+        def minmax(loc):
+            v = dopo(blocco, loc, 2)
+            if v and all(re.fullmatch(r"-?\d+ °C", x) for x in v):
+                return {"min": int(v[0].split()[0]), "max": int(v[1].split()[0])}
+            return None
+
+        giorni.append({
+            "giorno": f"{m.group(1)} {int(m.group(2))}",
+            "data": data,
+            "previsione": campo("Previsione"),
+            "temperature": campo("Temperature"),
+            "venti": campo("Venti"),
+            "zeroTermico": (campo("Zero Termico:") or "").replace("»", "→").replace("m", " m").strip() or None,
+            "temp1500": (campo("Temp 1500 m:") or "").replace("»", "→") or None,
+            "temp3000": (campo("Temp 3000 m:") or "").replace("»", "→") or None,
+            "aosta": minmax("Aosta"),
+            "cogne": minmax("Cogne"),
+            "segnalazioni": campo("Segnalazioni"),
+        })
+    if not giorni or not any(g["previsione"] for g in giorni):
+        raise ValueError("struttura del bollettino cambiata")
+    tendenza = None
+    if fine < len(righe):
+        coda = righe[fine + 1:]
+        date = [r for r in coda[:6] if re.match(r"^[A-Z]{3} \d{1,2} [A-Z]{3} \d{4}$", r)]
+        testo_t = (dopo(coda, "Attendibilità") or [None])[0]
+        if testo_t:
+            tendenza = {"giorni": [d.title() for d in date], "testo": testo_t}
+    return {"emesso": emesso, "situazione": situazione, "giorni": giorni,
+            "tendenza": tendenza, "url": CF_URL}
 
 
 # ---------- Valanghe ----------
@@ -305,7 +393,9 @@ def main():
 
     errori = []
     risultati = {}
-    for nome, fn in (("meteo", meteo), ("valanghe", valanghe), ("impianti", impianti)):
+    fonti = (("meteo", meteo), ("meteoIcon2i", meteo_icon2i), ("cfvda", cfvda),
+             ("valanghe", valanghe), ("impianti", impianti))
+    for nome, fn in fonti:
         try:
             risultati[nome] = fn()
             risultati[nome + "Ora"] = fmt_ora(NOW)
@@ -331,7 +421,7 @@ def main():
         json.dump(data, f, ensure_ascii=False, indent=1)
     print(f"ok, errori: {errori or 'nessuno'}")
     # Fallisce solo se tutte le fonti sono giù, così GitHub avvisa via email
-    if len(errori) == 3:
+    if len(errori) == len(fonti):
         sys.exit(1)
 
 
