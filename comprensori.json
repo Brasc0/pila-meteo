@@ -21,7 +21,6 @@
     "mappaUfficialeNome": "mappa ufficiale di Pila"
    },
    "valanghe": {
-    "regione": "IT-23",
     "ente": "AINEVA Valle d'Aosta",
     "link": "https://bollettinovalanghe.regione.vda.it/home",
     "zone": {
@@ -48,7 +47,6 @@
    "skilife": "cervinia",
    "notaImpianti": "Solo il lato italiano (Breuil-Cervinia), senza Zermatt.",
    "valanghe": {
-    "regione": "IT-23",
     "ente": "AINEVA Valle d'Aosta",
     "link": "https://bollettinovalanghe.regione.vda.it/home",
     "zone": {
@@ -79,7 +77,6 @@
    "quota": 1900,
    "skilife": null,
    "valanghe": {
-    "regione": "IT-21",
     "ente": "AINEVA Piemonte (Arpa)",
     "link": "https://www.aineva.it/",
     "zone": {
@@ -98,29 +95,44 @@
     "nota": "Disegnate 8 piste su 18 dell'elenco ufficiale. In corsivo i tracciati che su OpenStreetMap hanno un nome diverso da quello ufficiale. Tracciati approssimativi.",
     "mappaUfficiale": null,
     "mappaUfficialeNome": null
-   }
+   },
+   "impiantiUfficiali": "san-domenico"
   },
   {
    "id": "alagna",
    "nome": "Alagna",
-   "sottotitolo": "Monterosa Ski",
+   "sottotitolo": "Monterosa Ski: Alagna, Gressoney e Champoluc",
    "zona": "Piemonte, Valsesia",
    "cartella": "alagna",
    "lat": 45.8537,
    "lon": 7.9378,
    "quota": 2000,
-   "skilife": "alagna-valsesia",
-   "notaImpianti": "Solo il settore di Alagna, non tutto il Monterosa Ski (Champoluc e Gressoney esclusi).",
+   "skilife": [
+    {
+     "slug": "alagna-valsesia",
+     "nome": "Alagna"
+    },
+    {
+     "slug": "gressoney-lt",
+     "nome": "Gressoney"
+    },
+    {
+     "slug": "champoluc",
+     "nome": "Champoluc"
+    }
+   ],
+   "notaImpianti": "Tutto il comprensorio Monterosa Ski collegato: Alagna, Gressoney-La-Trinité e Champoluc (somma dei tre settori su Skilife).",
    "valanghe": {
-    "regione": "IT-21",
-    "ente": "AINEVA Piemonte (Arpa)",
+    "ente": "AINEVA Piemonte e Valle d'Aosta",
     "link": "https://www.aineva.it/",
     "zone": {
-     "IT-21-VC-01": "Alpi Pennine"
+     "IT-21-VC-01": "Alpi Pennine (Alagna)",
+     "IT-23-AO-06": "Alta Valle di Gressoney",
+     "IT-23-AO-25": "Testata Val d'Ayas"
     },
     "ipotesi": false
    },
-   "cfvda": false,
+   "cfvda": true,
    "link3b": "https://www.3bmeteo.com/meteo/alagna+valsesia",
    "ufficiale": {
     "nome": "monterosaski.eu, stato impianti (ufficiale)",
@@ -142,7 +154,6 @@
    "quota": 2000,
    "skilife": null,
    "valanghe": {
-    "regione": "IT-25",
     "ente": "AINEVA Lombardia (Arpa)",
     "link": "https://www.aineva.it/",
     "zone": {
@@ -160,7 +171,9 @@
     "nota": "Sud in alto, come vista dal paese. Disegnate 25 piste su 30, con sigle e colori dell'elenco ufficiale bormioski.eu. Tracciati approssimativi.",
     "mappaUfficiale": null,
     "mappaUfficialeNome": null
-   }
+   },
+   "impiantiUfficiali": "bormio",
+   "notaImpianti": "Solo il settore Bormio 2000-3000, senza San Colombano."
   }
  ]
 }

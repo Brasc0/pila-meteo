@@ -20,7 +20,7 @@ HERO_SKILIFE = """<section class="hero">
   </div>
   <div>
     <div class="stat"><div class="mute">Piste aperte</div><b id="piste"></b><div class="bar"><i id="pistebar"></i></div></div>
-    <div class="stat"><div class="mute">Neve al suolo (Skilife, quota non indicata)</div><b id="suolo"></b></div>
+    <div class="stat"><div class="mute">Neve al suolo (dichiarata dal comprensorio, quota non indicata)</div><b id="suolo"></b></div>
     <div class="stat"><div class="mute">Telecabina Aosta-Pila</div><b id="tele"></b><p class="mute">Orario stagione 8:15-17:30, impianti in quota fino a 16:30-16:45.</p></div>
   </div>
 </section>
@@ -69,7 +69,7 @@ def pagina(c):
     base = "../"
     uff = c["ufficiale"]
     v = c["valanghe"]
-    if c.get("skilife"):
+    if c.get("skilife") or c.get("impiantiUfficiali"):
         hero = HERO_SKILIFE
         t = c.get("telecabina")
         tele = (f'    <div class="stat"><div class="mute">{e(t["nome"])}</div><b id="tele"></b>'
@@ -100,8 +100,15 @@ def pagina(c):
     meteo += link("3B Meteo", c["link3b"], "Da consultare a mano (i termini di 3B Meteo non permettono di copiarne i dati)")
     imp = ""
     if c.get("skilife"):
-        imp += link("Skilife, piste e impianti", f"https://www.skilife.ski/{c['skilife']}/piste-e-impianti/", "", "srcImp")
-    imp += link(uff["nome"], uff["url"], "Da consultare a mano")
+        aree = c["skilife"] if isinstance(c["skilife"], list) else [{"slug": c["skilife"], "nome": None}]
+        for k, a in enumerate(aree):
+            nome = "Skilife, piste e impianti" + (f" ({a['nome']})" if a.get("nome") else "")
+            imp += link(nome, f"https://www.skilife.ski/{a['slug']}/piste-e-impianti/", "", "srcImp" if k == 0 else "")
+        imp += link(uff["nome"], uff["url"], "Da consultare a mano")
+    elif c.get("impiantiUfficiali"):
+        imp += link(uff["nome"], uff["url"], "Letta in automatico a ogni aggiornamento", "srcImp")
+    else:
+        imp += link(uff["nome"], uff["url"], "Da consultare a mano")
     val = link(f"Bollettino valanghe, {v['ente']}", v["link"], "", "srcVal")
     fonti = ('<div class="cols src">\n  <div><h3>Meteo</h3><ul>\n' + meteo + '  </ul></div>\n'
              '  <div><h3>Impianti</h3><ul>\n' + imp + '  </ul></div>\n'

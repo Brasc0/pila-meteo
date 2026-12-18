@@ -9,15 +9,15 @@ fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;retu
   if(i){
     $('imp').innerHTML=esc(i.aperti)+'<small> su '+esc(i.totale)+'</small>';
     $('impbar').style.width=pct(i.aperti,i.totale);
-    $('impnota').innerHTML=(i.vecchio?'<span class="inc">non di oggi</span>':'')+'Dato Skilife del '+esc(i.aggiornatoFonte);
+    $('impnota').innerHTML=(i.vecchio?'<span class="inc">non di oggi</span>':'')+'Dato '+esc(i.fonte||'Skilife')+(String(i.aggiornatoFonte).startsWith('letto')?', ':' del ')+esc(i.aggiornatoFonte);
     $('piste').textContent=i.piste.aperte+' su '+i.piste.totale;
     $('pistebar').style.width=pct(i.piste.aperte,i.piste.totale);
-    $('suolo').textContent=i.neveSuoloCm!=null?i.neveSuoloCm+' cm':'n.d.';
+    $('suolo').textContent=i.neveSuoloTesto||(i.neveSuoloCm!=null?i.neveSuoloCm+' cm':'n.d.');
     if($('tele'))$('tele').textContent=i.telecabinaAperta===true?'Aperta':i.telecabinaAperta===false?'Chiusa':'Non indicata';
     $('ap').innerHTML=i.listaAperti.map(c=>`<li>${esc(c)}</li>`).join('');
     $('ch').innerHTML=i.listaChiusi.map(c=>`<li>${esc(c)}</li>`).join('')||'<li>Nessuno</li>';
     $('pc').textContent=i.pisteChiuse.join(', ')||'Nessuna';
-    if($('srcImp'))$('srcImp').textContent='Dato del '+i.aggiornatoFonte;
+    if($('srcImp'))$('srcImp').textContent=(String(i.aggiornatoFonte).startsWith('letto')?'Dato ':'Dato del ')+i.aggiornatoFonte;
   }
   if($('iErr'))$('iErr').textContent=d.impiantiErrore||'';
   const oggi=new Date().toLocaleDateString('sv',{timeZone:'Europe/Rome'});

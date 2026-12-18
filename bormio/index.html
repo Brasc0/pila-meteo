@@ -86,7 +86,19 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line)}
 <p id="err">Non riesco a caricare i dati. Ricarica la pagina tra qualche minuto.</p>
 <p id="sint"></p>
 
-<section class="hero"><div class="noimp"><div class="mute">Impianti e piste</div><p>Per questo comprensorio non c'è una fonte che si possa leggere in automatico: qui trovi solo meteo e valanghe. Lo stato degli impianti è sul <a href="https://www.bormioski.eu/en/skiing/ski-area/info-lifts-and-slopes/" rel="noopener noreferrer">sito ufficiale</a>.</p></div></section>
+<section class="hero">
+  <div>
+    <div class="mute">Impianti aperti</div>
+    <div class="big" id="imp"></div>
+    <div class="bar"><i id="impbar"></i></div>
+    <p class="mute" id="impnota"></p><p class="mute">Solo il settore Bormio 2000-3000, senza San Colombano.</p>
+  </div>
+  <div>
+    <div class="stat"><div class="mute">Piste aperte</div><b id="piste"></b><div class="bar"><i id="pistebar"></i></div></div>
+    <div class="stat"><div class="mute">Neve al suolo (dichiarata dal comprensorio, quota non indicata)</div><b id="suolo"></b></div>
+  </div>
+</section>
+
 
 <h2>Precipitazioni e temperature</h2>
 <div class="tabs" role="tablist" aria-label="Fonte delle previsioni">
@@ -115,6 +127,13 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line)}
 <div class="dlgimg"><img src="piantina.svg" alt="Piantina delle piste e degli impianti di Bormio"></div>
 </dialog>
 
+<h2>Impianti nel dettaglio</h2>
+<p class="err" id="iErr"></p>
+<div class="cols">
+  <div><div class="mute">Aperti</div><ul id="ap"></ul></div>
+  <div><div class="mute">Chiusi</div><ul id="ch"></ul><div class="mute" style="margin-top:12px">Piste chiuse</div><p id="pc"></p></div>
+</div>
+
 <h2 id="fonti">Fonti</h2>
 <div class="cols src">
   <div><h3>Meteo</h3><ul>
@@ -123,7 +142,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line)}
     <li><a href="https://www.3bmeteo.com/meteo/bormio+2000" rel="noopener noreferrer">3B Meteo</a><span class="mute">Da consultare a mano (i termini di 3B Meteo non permettono di copiarne i dati)</span></li>
   </ul></div>
   <div><h3>Impianti</h3><ul>
-    <li><a href="https://www.bormioski.eu/en/skiing/ski-area/info-lifts-and-slopes/" rel="noopener noreferrer">bormioski.eu, impianti e piste (ufficiale)</a><span class="mute">Da consultare a mano</span></li>
+    <li><a href="https://www.bormioski.eu/en/skiing/ski-area/info-lifts-and-slopes/" rel="noopener noreferrer">bormioski.eu, impianti e piste (ufficiale)</a><span class="mute" id="srcImp">Letta in automatico a ogni aggiornamento</span></li>
   </ul></div>
   <div><h3>Neve e valanghe</h3><ul>
     <li><a href="https://www.aineva.it/" rel="noopener noreferrer">Bollettino valanghe, AINEVA Lombardia (Arpa)</a><span class="mute" id="srcVal"></span></li>

@@ -1,17 +1,16 @@
 {
- "aggiornato": "venerdì 18/12, ore 20:20",
- "aggiornatoIso": "2026-12-18T20:20:45+01:00",
+ "aggiornato": "venerdì 18/12, ore 20:25",
+ "aggiornatoIso": "2026-12-18T20:25:51+01:00",
  "prossimo": "sabato 19/12, ore 0:13",
  "impianto": {
   "id": "alagna",
   "nome": "Alagna",
-  "sottotitolo": "Monterosa Ski",
+  "sottotitolo": "Monterosa Ski: Alagna, Gressoney e Champoluc",
   "zona": "Piemonte, Valsesia",
   "quota": 2000,
-  "skilife": "alagna-valsesia",
-  "notaImpianti": "Solo il settore di Alagna, non tutto il Monterosa Ski (Champoluc e Gressoney esclusi)."
+  "notaImpianti": "Tutto il comprensorio Monterosa Ski collegato: Alagna, Gressoney-La-Trinité e Champoluc (somma dei tre settori su Skilife)."
  },
- "sintesi": "Impianti aperti 4 su 7, piste 5 su 18 (Skilife, venerdì 18/12, ore 17:00). Pericolo valanghe: Venerdì 18 grado massimo 3; Sabato 19 grado massimo 4. Neve prevista a 2.000 m: Venerdì 18 21 cm, Sabato 19 9 cm, Domenica 20 3 cm (Open-Meteo).",
+ "sintesi": "Impianti aperti 23 su 28, piste 30 su 63 (Skilife, venerdì 18/12, ore 17:00). Pericolo valanghe: Venerdì 18 grado massimo 3; Sabato 19 grado massimo 4. Neve prevista a 2.000 m: Venerdì 18 21 cm, Sabato 19 9 cm, Domenica 20 3 cm (Open-Meteo).",
  "meteo": [
   {
    "giorno": "Venerdì 18",
@@ -301,7 +300,7 @@
    ]
   }
  ],
- "meteoOra": "venerdì 18/12, ore 20:20",
+ "meteoOra": "venerdì 18/12, ore 20:25",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
@@ -592,7 +591,7 @@
    ]
   }
  ],
- "meteoEcmwfOra": "venerdì 18/12, ore 20:20",
+ "meteoEcmwfOra": "venerdì 18/12, ore 20:25",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
@@ -801,7 +800,7 @@
    ]
   }
  ],
- "meteoCh2Ora": "venerdì 18/12, ore 20:20",
+ "meteoCh2Ora": "venerdì 18/12, ore 20:25",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
@@ -1092,14 +1091,14 @@
    ]
   }
  ],
- "meteoYrOra": "venerdì 18/12, ore 20:20",
+ "meteoYrOra": "venerdì 18/12, ore 20:25",
  "meteoYrErrore": null,
  "valanghe": [
   {
    "giorno": "Venerdì 18",
    "data": "2026-12-18",
    "max": 3,
-   "dettaglio": "1 debole sotto 2200 m (mattina); 2 moderato sopra 2200 m (mattina); 2 moderato sotto 2000 m (pomeriggio); 3 marcato sopra 2000 m (pomeriggio)",
+   "dettaglio": "Alpi Pennine (Alagna): 1 debole sotto 2200 m (mattina); 2 moderato sopra 2200 m (mattina); 2 moderato sotto 2000 m (pomeriggio); 3 marcato sopra 2000 m (pomeriggio) · Alta Valle di Gressoney e Testata Val d'Ayas: 1 debole sotto 2200 m; 2 moderato sopra 2200 m",
    "pubblicato": "venerdì 18/12, ore 8:56",
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-18/2026-12-18-IT-21.json"
   },
@@ -1107,54 +1106,218 @@
    "giorno": "Sabato 19",
    "data": "2026-12-19",
    "max": 4,
-   "dettaglio": "2 moderato sotto 2200 m (mattina); 3 marcato sopra 2200 m (mattina); 3 marcato sotto 2600 m (pomeriggio); 4 forte sopra 2600 m (pomeriggio)",
+   "dettaglio": "Alpi Pennine (Alagna): 2 moderato sotto 2200 m (mattina); 3 marcato sopra 2200 m (mattina); 3 marcato sotto 2600 m (pomeriggio); 4 forte sopra 2600 m (pomeriggio) · Alta Valle di Gressoney e Testata Val d'Ayas: 1 debole sotto 2200 m; 2 moderato sopra 2200 m",
    "pubblicato": "venerdì 18/12, ore 17:00",
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-19/2026-12-19-IT-21.json"
   }
  ],
- "valangheOra": "venerdì 18/12, ore 20:20",
+ "valangheOra": "venerdì 18/12, ore 20:25",
  "valangheErrore": null,
+ "cfvda": {
+  "emesso": "Venerdì 18 Dicembre 2026 alle 11:22",
+  "situazione": "Una serie di fronti perturbati attraversa la nostra regione, depressioni in avvicinamento da ovest determinano sulla Valle d'Aosta giornate prevalentemente perturbate. Lunedì sembra possibile un temporaneo miglioramento delle condizioni, prima di un nuovo passaggio perturbato, al momento con un'attendibilità previsionale molto bassa.",
+  "giorni": [
+   {
+    "giorno": "Venerdì 18",
+    "data": "2026-12-18",
+    "previsione": "Coperto o molto nuvoloso con piogge deboli, nevicate al di sopra di circa 1200 m, più estese e continue a SE, deboli e intermittenti a NW. Attenuazione delle precipitazioni a partire dalla fine della mattinata e fino al pomeriggio. Pausa con schiarite possibili e qualche goccia o fiocco fino a sera, poi precipitazioni in nuova ripresa a W e N, meno nelle zone centrali e SE fino alla prima parte della notte, ancora deboli e con neve oltre 1000/1300 m. In seguito cessazione delle precipitazioni con schiarite.",
+    "temperature": "In calo lieve.",
+    "venti": "3000 m moderati o localmente forti da SE, in graduale rotazione da SW e indebolimento nel pomeriggio, poi in nuovo lieve incremento in serata; venti da SE nelle valli, generalmente deboli.",
+    "zeroTermico": "1300 m → 1700 m",
+    "temp1500": "-1°C → 2°C",
+    "temp3000": "-9°C / -7°C",
+    "aosta": {
+     "min": 4,
+     "max": 7
+    },
+    "cogne": {
+     "min": -3,
+     "max": 2
+    },
+    "segnalazioni": null
+   },
+   {
+    "giorno": "Sabato 19",
+    "data": "2026-12-19",
+    "previsione": "Qualche apertura al mattino in un cielo in generale nuvoloso o molto nuvoloso, con qualche debole precipitazione sparsa, più probabile sui rilievi più alti; neve oltre circa 1000/1200 m. Dal pomeriggio molto nuvoloso o coperto, con precipitazioni sempre più diffuse a partire da W, fino a tutta la regione in serata, generalmente deboli o localmente moderate; limite neve intorno a circa 1200 m, in temporaneo calo a circa 900 m.",
+    "temperature": "Massime in lieve aumento in montagna.",
+    "venti": "3000 m da SW fino a forti al mattino, poi da S al pomeriggio; nelle valli venti assenti o deboli da SE, temporaneamente più intensi dalla sera.",
+    "zeroTermico": "1300 m → 1900 m",
+    "temp1500": "-1°C → 2°C",
+    "temp3000": "-8°C → -5°C",
+    "aosta": {
+     "min": 4,
+     "max": 6
+    },
+    "cogne": {
+     "min": -3,
+     "max": 2
+    },
+    "segnalazioni": "neve moderata a quote medie"
+   },
+   {
+    "giorno": "Domenica 20",
+    "data": "2026-12-20",
+    "previsione": "Precipitazioni al mattino in esaurimento, quota neve a circa 1200 m, fino a cielo nuvoloso con schiarite possibili soprattutto in centro-valle. Nuovo aumento della nuvolosità dal pomeriggio, con fenomeni soprattutto sui settori NW, e neve ancora intorno a 1200 m.",
+    "temperature": "Nelle valli in lieve aumento, in montagna massime in calo.",
+    "venti": "3000 m da SW forti in indebolimento fino a moderati alla sera, poi in rotazione da NW; nelle valli deboli brezze, dal pomeriggio inoltrato episodi di foehn, in graduale intensificazione.",
+    "zeroTermico": "1500 m → 1900 m",
+    "temp1500": "0°C → 3°C",
+    "temp3000": "-8°C / -10°C",
+    "aosta": {
+     "min": 4,
+     "max": 7
+    },
+    "cogne": {
+     "min": 0,
+     "max": 1
+    },
+    "segnalazioni": null
+   },
+   {
+    "giorno": "Lunedì 21",
+    "data": "2026-12-21",
+    "previsione": "Cielo nuvoloso o poco nuvoloso, con addensamenti persistenti presso i rilievi di confine con ancora qualche fiocco di neve.",
+    "temperature": "Minime in generale calo.",
+    "venti": "3000 m moderati da NW, poi deboli in serata, e in rotazione da W; foehn nelle valli.",
+    "zeroTermico": "1400 m → 1800 m",
+    "temp1500": null,
+    "temp3000": null,
+    "aosta": null,
+    "cogne": null,
+    "segnalazioni": null
+   }
+  ],
+  "tendenza": {
+   "giorni": [
+    "Mar 22 Dic 2026",
+    "Mer 23 Dic 2026",
+    "Gio 24 Dic 2026"
+   ],
+   "testo": "Nuovamente più perturbato martedì, da mercoledì più soleggiato e stabile."
+  },
+  "url": "https://cf.regione.vda.it/it/bollettino-meteo"
+ },
+ "cfvdaOra": "venerdì 18/12, ore 20:25",
+ "cfvdaErrore": null,
  "impianti": {
-  "aperti": 4,
-  "totale": 7,
+  "fonte": "Skilife",
+  "aperti": 23,
+  "totale": 28,
   "piste": {
-   "aperte": 5,
-   "totale": 18
+   "aperte": 30,
+   "totale": 63
   },
   "listaAperti": [
-   "PIANALUNGA-CIMALEGNA-SALAT",
-   "ALAGNA-PIANALUNGA",
-   "TAPIS ROULANT PIANALUNGA",
-   "CIMALEGNA-SALATI"
+   "Alagna: PIANALUNGA-CIMALEGNA-SALAT",
+   "Alagna: ALAGNA-PIANALUNGA",
+   "Alagna: TAPIS ROULANT PIANALUNGA",
+   "Alagna: CIMALEGNA-SALATI",
+   "Gressoney: SANTANNA-BETTAFORCA",
+   "Gressoney: TAPIS ROULANT SANTANNA 1",
+   "Gressoney: TAPIS ROULANT SANTANNA 2",
+   "Gressoney: STAFAL-SANTANNA",
+   "Gressoney: MOOS",
+   "Gressoney: STAFAL-GABIET",
+   "Gressoney: GABIET-LAGO",
+   "Gressoney: BEDEMIE-SEEHORN",
+   "Gressoney: GABIET-PASSO DEI SALATI",
+   "Champoluc: CHAMPOLUC-CREST",
+   "Champoluc: BETTAFORCA",
+   "Champoluc: FONTANEY 1",
+   "Champoluc: FONTANEY 2",
+   "Champoluc: CREST-ALPE OSTAFA III",
+   "Champoluc: ALPE OSTAFA-COLLE SAREZZA II",
+   "Champoluc: LAGO CIARCERIO-ALPE BELVEDERE",
+   "Champoluc: FRACHEY-ALPE CIARCERIO",
+   "Champoluc: ALPE CIARCERIO",
+   "Champoluc: ALPE MANDRIA"
   ],
   "listaChiusi": [
-   "PIANALUNGA-BOCCHETTA",
-   "WOLD 2",
-   "TAPIS ROULANT WOLD"
+   "Alagna: PIANALUNGA-BOCCHETTA",
+   "Alagna: WOLD 2",
+   "Alagna: TAPIS ROULANT WOLD",
+   "Gressoney: PUNTA JOLANDA",
+   "Gressoney: PASSO DEI SALATI-INDREN"
   ],
   "pisteChiuse": [
-   "ALAGNA",
-   "BAITE",
-   "BAITE VARIANTE 1",
-   "BAITE VARIANTE 2",
-   "CANALONE",
-   "CANALONE VARIANTE",
-   "CAMPO SCUOLA WOLD",
-   "MULLERO",
-   "VARIANTE BODWITCH",
-   "VARIANTE LAGHETTI",
-   "MULLERO COMPETITION",
-   "RACCORDO COMPETITION",
-   "MULLERO VARIANTE"
+   "Alagna: ALAGNA",
+   "Alagna: BAITE",
+   "Alagna: BAITE VARIANTE 1",
+   "Alagna: BAITE VARIANTE 2",
+   "Alagna: CANALONE",
+   "Alagna: CANALONE VARIANTE",
+   "Alagna: CAMPO SCUOLA WOLD",
+   "Alagna: MULLERO",
+   "Alagna: VARIANTE BODWITCH",
+   "Alagna: VARIANTE LAGHETTI",
+   "Alagna: MULLERO COMPETITION",
+   "Alagna: RACCORDO COMPETITION",
+   "Alagna: MULLERO VARIANTE",
+   "Gressoney: DIRETTA STAFFAL ALLENAMENTO",
+   "Gressoney: BETTA 1",
+   "Gressoney: DELLE MARMOTTE",
+   "Gressoney: CHAMOIS",
+   "Gressoney: COLLEGAMENTO GABIET",
+   "Gressoney: SEEHORN",
+   "Gressoney: SALATI 2",
+   "Gressoney: JOLANDA parte alta",
+   "Gressoney: JOLANDA parte bassa",
+   "Gressoney: JOLANDA 1",
+   "Gressoney: SALATI 1",
+   "Gressoney: MURMELTIER",
+   "Gressoney: COLLE BETTA",
+   "Champoluc: DEL BOSCO",
+   "Champoluc: PIAN DE LA SAL",
+   "Champoluc: SW CREST",
+   "Champoluc: OSTAFA 2",
+   "Champoluc: SAREZZA VARIANTE",
+   "Champoluc: CIOSAL",
+   "Champoluc: COLLE BETTAFORCA"
   ],
-  "neveSuoloCm": 50,
+  "neveSuoloCm": 35,
   "telecabinaAperta": null,
   "aggiornatoFonte": "venerdì 18/12, ore 17:00",
-  "vecchio": false
+  "vecchio": false,
+  "perArea": [
+   {
+    "nome": "Alagna",
+    "aperti": 4,
+    "totale": 7,
+    "piste": {
+     "aperte": 5,
+     "totale": 18
+    },
+    "neveSuoloCm": 50
+   },
+   {
+    "nome": "Gressoney",
+    "aperti": 9,
+    "totale": 11,
+    "piste": {
+     "aperte": 13,
+     "totale": 26
+    },
+    "neveSuoloCm": 50
+   },
+   {
+    "nome": "Champoluc",
+    "aperti": 10,
+    "totale": 10,
+    "piste": {
+     "aperte": 12,
+     "totale": 19
+    },
+    "neveSuoloCm": 35
+   }
+  ],
+  "neveSuoloTesto": "Alagna 50 cm, Gressoney 50 cm, Champoluc 35 cm"
  },
- "impiantiOra": "venerdì 18/12, ore 20:20",
+ "impiantiOra": "venerdì 18/12, ore 20:25",
  "impiantiErrore": null,
  "zoneValanghe": [
-  "Alpi Pennine"
+  "Alpi Pennine (Alagna)",
+  "Alta Valle di Gressoney",
+  "Testata Val d'Ayas"
  ]
 }

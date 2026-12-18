@@ -381,17 +381,21 @@ def descrivi(bul):
 
 
 def valanghe(c):
-    v = c["valanghe"]
-    regione, zone = v["regione"], v["zone"]
+    zone = c["valanghe"]["zone"]
+    regioni = sorted({z[:5] for z in zone})  # es. IT-21, IT-23
     oggi = NOW.date()
     out = []
     for g in (oggi, oggi + timedelta(days=1), oggi + timedelta(days=2)):
-        b = bollettino(g, regione)
-        if not b:
+        bul_tutti = []
+        for regione in regioni:
+            b = bollettino(g, regione)
+            if b:
+                bul_tutti += b.get("bulletins", [])
+        if not bul_tutti:
             continue
         trovati = []  # un bollettino per zona; zone diverse possono avere bollettini diversi
         for zid, znome in zone.items():
-            for bul in b.get("bulletins", []):
+            for bul in bul_tutti:
                 if zid in {r.get("regionID") for r in bul.get("regions", [])}:
                     if not any(x[0] is bul for x in trovati):
                         trovati.append((bul, [znome]))
@@ -412,7 +416,7 @@ def valanghe(c):
             "max": gmax,
             "dettaglio": " · ".join(parti),
             "pubblicato": fmt_ora(max(pubs)),
-            "url": f"https://static.avalanche.report/eaws_bulletins/{g.isoformat()}/{g.isoformat()}-{regione}.json",
+            "url": f"https://static.avalanche.report/eaws_bulletins/{g.isoformat()}/{g.isoformat()}-{regioni[0]}.json",
         })
     if not out:
         raise RuntimeError("nessun bollettino valanghe trovato")
@@ -424,8 +428,8 @@ def testo(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
 
 
-def impianti(c):
-    page = get(f"https://www.skilife.ski/{c['skilife']}/piste-e-impianti/")
+def skilife_area(slug, cerca=None):
+    page = get(f"https://www.skilife.ski/{slug}/piste-e-impianti/")
     t = testo(page)
 
     def coppia(label):
@@ -465,7 +469,6 @@ def impianti(c):
         print(f"avviso: elenco impianti {len(aperti)}+{len(chiusi)} diverso dal totale {it}", file=sys.stderr)
 
     neve = re.search(r"Bollettino Neve e Temperature\s+(\d+)\s*cm", t)
-    cerca = (c.get("telecabina") or {}).get("cerca")
     tele = next((n for n in aperti + chiusi if cerca in n.lower()), None) if cerca else None
     return {
         "aperti": ia, "totale": it,
@@ -474,19 +477,123 @@ def impianti(c):
         "pisteChiuse": piste_chiuse,
         "neveSuoloCm": int(neve.group(1)) if neve else None,
         "telecabinaAperta": (tele in aperti) if tele else None,
-        "aggiornatoFonte": fmt_ora(agg) if agg else "ora non indicata",
-        "vecchio": bool(agg and NOW - agg > timedelta(hours=20)),
+        "agg": agg,
     }
+
+
+def impianti_skilife(c):
+    aree = c["skilife"] if isinstance(c["skilife"], list) else [{"slug": c["skilife"], "nome": None}]
+    cerca = (c.get("telecabina") or {}).get("cerca")
+    parti = [(a, skilife_area(a["slug"], cerca)) for a in aree]
+    multi = len(parti) > 1
+
+    def pref(a, lista):
+        return [f"{a['nome']}: {x}" for x in lista] if multi else lista
+
+    date = [d["agg"] for _, d in parti if d["agg"]]
+    neve = [(a["nome"], d["neveSuoloCm"]) for a, d in parti if d["neveSuoloCm"] is not None]
+    out = {
+        "fonte": "Skilife",
+        "aperti": sum(d["aperti"] for _, d in parti), "totale": sum(d["totale"] for _, d in parti),
+        "piste": {"aperte": sum(d["piste"]["aperte"] for _, d in parti),
+                  "totale": sum(d["piste"]["totale"] for _, d in parti)},
+        "listaAperti": [x for a, d in parti for x in pref(a, d["listaAperti"])],
+        "listaChiusi": [x for a, d in parti for x in pref(a, d["listaChiusi"])],
+        "pisteChiuse": [x for a, d in parti for x in pref(a, d["pisteChiuse"])],
+        "neveSuoloCm": min(v for _, v in neve) if neve else None,
+        "telecabinaAperta": parti[0][1]["telecabinaAperta"],
+        "aggiornatoFonte": fmt_ora(min(date)) if date else "ora non indicata",
+        "vecchio": bool(date and NOW - min(date) > timedelta(hours=20)),
+    }
+    if multi:
+        out["perArea"] = [{"nome": a["nome"], "aperti": d["aperti"], "totale": d["totale"],
+                           "piste": d["piste"], "neveSuoloCm": d["neveSuoloCm"]} for a, d in parti]
+        if neve:
+            out["neveSuoloTesto"] = ", ".join(f"{n} {v} cm" for n, v in neve)
+    return out
+
+
+def impianti_bormio(c):
+    """Pagina ufficiale bormioski.eu: tabella impianti e piste (solo il settore Bormio, non S. Colombano)."""
+    url = "https://www.bormioski.eu/en/info-lifts-and-slopes/"
+    t = testo(re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", get(url)))
+    i = t.find("Bormio Cima Piazzi-San Colombano StatoTipo")
+    if i < 0:
+        i = t.find("StatoTipo")
+    blocco = t[i:]
+    seconda = blocco.find("StatoTipo", blocco.find("StatoTipo") + 9)
+    lift = blocco[:seconda] if seconda > 0 else blocco
+    tipi = r"(Cabinovia|Funivia|Seggiovia \d posti|Tappeto|Sciovia|Telecabina|Skilift)"
+    aperti, chiusi = [], []
+    for m in re.finditer(r"(Aperto|Chiuso) (\d+) (.+?) " + tipi, lift):
+        (aperti if m.group(1) == "Aperto" else chiusi).append(f"{m.group(3).strip(' -')} ({m.group(4).lower()})")
+    piste_ap, piste_ch = [], []
+    for m in re.finditer(r"([A-Z]\d?) (.+?) (Blu|Rossa|Nera) (\S+) (Bormio|S\. Colombano) ", t):
+        if m.group(5) != "Bormio":
+            continue
+        nome = f"{m.group(1)} {m.group(2)}"
+        (piste_ap if m.group(4) == "Aperto" else piste_ch).append(nome)
+    if len(aperti) + len(chiusi) < 5 or len(piste_ap) + len(piste_ch) < 10:
+        raise RuntimeError("struttura della pagina bormioski.eu cambiata")
+    return {
+        "fonte": "bormioski.eu", "aperti": len(aperti), "totale": len(aperti) + len(chiusi),
+        "piste": {"aperte": len(piste_ap), "totale": len(piste_ap) + len(piste_ch)},
+        "listaAperti": aperti, "listaChiusi": chiusi, "pisteChiuse": piste_ch,
+        "neveSuoloCm": None, "telecabinaAperta": None,
+        "aggiornatoFonte": "letto il " + fmt_ora(NOW) + ", la pagina non indica l'ora del dato", "vecchio": False,
+    }
+
+
+def impianti_san_domenico(c):
+    """Pagina ufficiale san-domenico.com, Situazione impianti."""
+    url = "https://www.san-domenico.com/inverno/info-live/situazione-impianti/"
+    t = testo(re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", get(url)))
+    a = t.find("Stato impianti")
+    b = t.find("Stato piste", a)
+    e = t.find("Mappa invernale", b)
+    if a < 0 or b < 0:
+        raise RuntimeError("struttura della pagina san-domenico.com cambiata")
+    aperti, chiusi, piste_ap, piste_ch = [], [], [], []
+    for m in re.finditer(r"(?:Artboard(?: Copy)?(?: \d+)?\s+)?(?:[A-Z]{2,4}\d\s+)?(.+?) (Aperto|Chiuso) \d+ m", t[a + 14:b]):
+        nome = re.sub(r"^.*?Dislivello\W*", "", m.group(1)).strip()
+        nome = re.sub(r"^Artboard( Copy)?( \d+)?\s*", "", nome)
+        nome = re.sub(r"^[A-Z]{2,4}\d\s+", "", nome)
+        (aperti if m.group(2) == "Aperto" else chiusi).append(nome)
+    for m in re.finditer(r"(.+?) (Aperto|Chiuso) \d+ m", t[b + 11:e if e > 0 else None]):
+        nome = re.sub(r"^.*?Dislivello\W*", "", m.group(1)).strip()
+        (piste_ap if m.group(2) == "Aperto" else piste_ch).append(nome)
+    if len(aperti) + len(chiusi) < 3 or len(piste_ap) + len(piste_ch) < 5:
+        raise RuntimeError("struttura della pagina san-domenico.com cambiata")
+    return {
+        "fonte": "san-domenico.com", "aperti": len(aperti), "totale": len(aperti) + len(chiusi),
+        "piste": {"aperte": len(piste_ap), "totale": len(piste_ap) + len(piste_ch)},
+        "listaAperti": aperti, "listaChiusi": chiusi, "pisteChiuse": piste_ch,
+        "neveSuoloCm": None, "telecabinaAperta": None,
+        "aggiornatoFonte": "letto il " + fmt_ora(NOW) + ", la pagina non indica l'ora del dato", "vecchio": False,
+    }
+
+
+FONTI_IMPIANTI = {"bormio": impianti_bormio, "san-domenico": impianti_san_domenico}
+
+
+def impianti(c):
+    if c.get("skilife"):
+        return impianti_skilife(c)
+    return FONTI_IMPIANTI[c["impiantiUfficiali"]](c)
+
+
+def ha_impianti(c):
+    return bool(c.get("skilife") or c.get("impiantiUfficiali"))
 
 
 # ---------- Sintesi: solo dati, nessuna soglia ----------
 def sintesi(c, imp, val, giorni):
     frasi = []
     if imp:
-        frasi.append(f"Impianti aperti {imp['aperti']} su {imp['totale']}, piste {imp['piste']['aperte']} su {imp['piste']['totale']} (Skilife, {imp['aggiornatoFonte']}).")
+        frasi.append(f"Impianti aperti {imp['aperti']} su {imp['totale']}, piste {imp['piste']['aperte']} su {imp['piste']['totale']} ({imp.get('fonte', 'Skilife')}, {imp['aggiornatoFonte']}).")
         if imp.get("telecabinaAperta") is not None:
             frasi.append(c["telecabina"]["nome"] + (" aperta." if imp["telecabinaAperta"] else " chiusa."))
-    elif not c.get("skilife"):
+    elif not ha_impianti(c):
         frasi.append("Stato impianti non disponibile in automatico.")
     if val:
         frasi.append("Pericolo valanghe: " + "; ".join(f"{v['giorno']} grado massimo {v['max']}" for v in val) + ".")
@@ -530,7 +637,7 @@ def aggiorna(c):
     ]
     if c.get("cfvda"):
         fonti.append(("cfvda", lambda: cfvda_una_volta(c)))
-    if c.get("skilife"):
+    if ha_impianti(c):
         fonti.append(("impianti", lambda: impianti(c)))
     errori = []
     r = {}
@@ -552,7 +659,7 @@ def aggiorna(c):
         "aggiornato": fmt_ora(NOW),
         "aggiornatoIso": NOW.isoformat(timespec="seconds"),
         "prossimo": fmt_ora(prox) if prox else "n.d.",
-        "impianto": {k: c.get(k) for k in ("id", "nome", "sottotitolo", "zona", "quota", "skilife", "notaImpianti")},
+        "impianto": {k: c.get(k) for k in ("id", "nome", "sottotitolo", "zona", "quota", "notaImpianti")},
         "sintesi": sintesi(c, r["impianti"], r["valanghe"], r["meteo"]),
         **r,
         "zoneValanghe": list(c["valanghe"]["zone"].values()),
@@ -574,7 +681,9 @@ def scheda_home(c, d):
         "impAperti": imp["aperti"] if imp else None, "impTotale": imp["totale"] if imp else None,
         "pisteAperte": imp["piste"]["aperte"] if imp else None, "pisteTotale": imp["piste"]["totale"] if imp else None,
         "suolo": imp.get("neveSuoloCm") if imp else None,
+        "suoloTesto": imp.get("neveSuoloTesto") if imp else None,
         "impiantiFonte": imp["aggiornatoFonte"] if imp else None,
+        "fonteImpianti": imp.get("fonte", "Skilife") if imp else None,
         "neve3gg": sum(g.get("neveCm") or 0 for g in giorni[:3]) if giorni else None,
         "neve7gg": sum(g.get("neveCm") or 0 for g in giorni[:7]) if giorni else None,
         "valanghe": val["max"] if val else None,
