@@ -1,0 +1,20 @@
+name: Scarica dati OpenStreetMap (temporaneo)
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  osm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 --branch osm-data "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo
+          cd repo && mkdir -p osm
+          Q='[out:json][timeout:120];(way["piste:type"="downhill"](45.65,7.24,45.745,7.36);relation["piste:type"="downhill"](45.65,7.24,45.745,7.36);way["aerialway"](45.65,7.24,45.745,7.36);node["natural"="peak"]["name"](45.65,7.24,45.745,7.36);way["highway"~"primary|secondary|tertiary|unclassified"](45.68,7.28,45.745,7.34););out body;>;out skel qt;'
+          curl -sS --retry 3 --max-time 200 -A "pila-meteo-map/1.0 (github.com/Brasc0/pila-meteo)" --data-urlencode "data=$Q" https://overpass-api.de/api/interpreter -o osm/pila.json
+          ls -la osm
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add osm && git commit -m "Dati OSM piste Pila" && git push
