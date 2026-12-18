@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Aggiorna i data.json dei comprensori (configurati in impianti.json) senza IA.
+"""Aggiorna i data.json dei comprensori (configurati in comprensori.json) e riepilogo.json per la home senza IA.
 
 Fonti:
 - Open-Meteo (senza chiave, uso non commerciale, CC BY 4.0): scelta automatica dei modelli,
@@ -31,7 +31,7 @@ UA = "pila-meteo/1.0 https://github.com/Brasc0/pila-meteo"
 # Orari dei run (ora italiana), devono corrispondere al cron del workflow
 ORARI = [(0, 13), (6, 20), (8, 37), (9, 17), (11, 43), (14, 13), (17, 20), (20, 13)]
 
-with open("impianti.json", encoding="utf-8") as _f:
+with open("comprensori.json", encoding="utf-8") as _f:
     IMPIANTI = json.load(_f)["impianti"]
 GRADI = {"low": 1, "moderate": 2, "considerable": 3, "high": 4, "very_high": 5}
 NOMI_GRADO = {1: "debole", 2: "moderato", 3: "marcato", 4: "forte", 5: "molto forte"}
@@ -497,7 +497,7 @@ def sintesi(c, imp, val, giorni):
 
 
 def percorso(c, nome):
-    return f"{c['cartella']}/{nome}" if c["cartella"] else nome
+    return f"{c['cartella']}/{nome}"
 
 
 _CF = {}
@@ -570,7 +570,7 @@ def scheda_home(c, d):
     val = next((v for v in (d.get("valanghe") or []) if v.get("data") == oggi), None)
     return {
         "id": c["id"], "nome": c["nome"], "sottotitolo": c.get("sottotitolo"), "zona": c["zona"],
-        "quota": c["quota"], "url": "../" + (c["cartella"] + "/" if c["cartella"] else ""),
+        "quota": c["quota"], "url": c["cartella"] + "/",
         "impAperti": imp["aperti"] if imp else None, "impTotale": imp["totale"] if imp else None,
         "pisteAperte": imp["piste"]["aperte"] if imp else None, "pisteTotale": imp["piste"]["totale"] if imp else None,
         "suolo": imp.get("neveSuoloCm") if imp else None,
@@ -587,7 +587,7 @@ def main():
         d, tutto_giu = aggiorna(c)
         schede.append(scheda_home(c, d))
         giu.append(tutto_giu)
-    with open("home/impianti.json", "w", encoding="utf-8") as f:
+    with open("riepilogo.json", "w", encoding="utf-8") as f:
         json.dump({"aggiornato": fmt_ora(NOW), "impianti": schede}, f, ensure_ascii=False, indent=1)
     # Fallisce solo se tutte le fonti di tutti i comprensori sono giù, così GitHub avvisa via email
     if all(giu):

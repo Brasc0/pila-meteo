@@ -1,6 +1,6 @@
 {
- "aggiornato": "venerdì 18/12, ore 19:44",
- "aggiornatoIso": "2026-12-18T19:44:01+01:00",
+ "aggiornato": "venerdì 18/12, ore 20:10",
+ "aggiornatoIso": "2026-12-18T20:10:34+01:00",
  "prossimo": "sabato 19/12, ore 0:13",
  "impianto": {
   "id": "pila",
@@ -17,7 +17,7 @@
    "giorno": "Venerdì 18",
    "data": "2026-12-18",
    "codice": 85,
-   "min": -3,
+   "min": -4,
    "max": -2,
    "neveCm": 1,
    "neve": "Neve soprattutto: mattina. Fenomeno più intenso: rovesci di neve deboli",
@@ -46,7 +46,7 @@
     {
      "nome": "Notte",
      "ore": "18-6",
-     "neveCm": 0.3,
+     "neveCm": 0.1,
      "pioggiaMm": 0.0,
      "probabilita": 43,
      "tMedia": -3,
@@ -69,16 +69,16 @@
     {
      "nome": "Mattina",
      "ore": "6-12",
-     "neveCm": 0.1,
+     "neveCm": 0.4,
      "pioggiaMm": 0.0,
      "probabilita": 80,
-     "tMedia": -4,
+     "tMedia": -3,
      "completa": true
     },
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "neveCm": 0.7,
+     "neveCm": 1.2,
      "pioggiaMm": 0.0,
      "probabilita": 90,
      "tMedia": -3,
@@ -87,7 +87,7 @@
     {
      "nome": "Notte",
      "ore": "18-6",
-     "neveCm": 12.7,
+     "neveCm": 12.0,
      "pioggiaMm": 0.0,
      "probabilita": 98,
      "tMedia": -3,
@@ -301,14 +301,14 @@
    ]
   }
  ],
- "meteoOra": "venerdì 18/12, ore 19:44",
+ "meteoOra": "venerdì 18/12, ore 20:10",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
    "giorno": "Venerdì 18",
    "data": "2026-12-18",
    "codice": 86,
-   "min": -1,
+   "min": -2,
    "max": 1,
    "neveCm": 14,
    "neve": "Neve soprattutto: mattina, pomeriggio, sera. Fenomeno più intenso: rovesci di neve forti",
@@ -354,7 +354,7 @@
    "neveCm": 7,
    "neve": "Neve soprattutto: mattina, sera. Fenomeno più intenso: rovesci di neve forti",
    "zero": "n.d.",
-   "raffiche": 38,
+   "raffiche": 37,
    "tendenza": false,
    "fasce": [
     {
@@ -390,12 +390,12 @@
    "giorno": "Domenica 20",
    "data": "2026-12-20",
    "codice": 86,
-   "min": -5,
+   "min": -6,
    "max": 2,
    "neveCm": 14,
    "neve": "Neve soprattutto: mattina, pomeriggio, sera. Fenomeno più intenso: rovesci di neve forti",
    "zero": "n.d.",
-   "raffiche": 37,
+   "raffiche": 36,
    "tendenza": false,
    "fasce": [
     {
@@ -431,12 +431,12 @@
    "giorno": "Lunedì 21",
    "data": "2026-12-21",
    "codice": 45,
-   "min": -13,
+   "min": -11,
    "max": 0,
    "neveCm": 0,
    "neve": "Fenomeno più intenso: nebbia",
    "zero": "n.d.",
-   "raffiche": 46,
+   "raffiche": 42,
    "tendenza": false,
    "fasce": [
     {
@@ -477,7 +477,7 @@
    "neveCm": 1,
    "neve": "Neve soprattutto: pomeriggio. Fenomeno più intenso: rovesci di neve deboli",
    "zero": "n.d.",
-   "raffiche": 24,
+   "raffiche": 27,
    "tendenza": true,
    "fasce": [
     {
@@ -513,12 +513,12 @@
    "giorno": "Mercoledì 23",
    "data": "2026-12-23",
    "codice": 45,
-   "min": -13,
-   "max": 0,
+   "min": -12,
+   "max": 1,
    "neveCm": 0,
    "neve": "Fenomeno più intenso: nebbia",
    "zero": "n.d.",
-   "raffiche": 35,
+   "raffiche": 36,
    "tendenza": true,
    "fasce": [
     {
@@ -553,11 +553,11 @@
   {
    "giorno": "Giovedì 24",
    "data": "2026-12-24",
-   "codice": 1,
+   "codice": 2,
    "min": -13,
    "max": 2,
    "neveCm": 0,
-   "neve": "Fenomeno più intenso: poco nuvoloso",
+   "neve": "Fenomeno più intenso: parzialmente nuvoloso",
    "zero": "n.d.",
    "raffiche": 70,
    "tendenza": true,
@@ -592,7 +592,7 @@
    ]
   }
  ],
- "meteoEcmwfOra": "venerdì 18/12, ore 19:44",
+ "meteoEcmwfOra": "venerdì 18/12, ore 20:10",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
@@ -801,7 +801,7 @@
    ]
   }
  ],
- "meteoCh2Ora": "venerdì 18/12, ore 19:44",
+ "meteoCh2Ora": "venerdì 18/12, ore 20:10",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
@@ -1092,7 +1092,7 @@
    ]
   }
  ],
- "meteoYrOra": "venerdì 18/12, ore 19:44",
+ "meteoYrOra": "venerdì 18/12, ore 20:10",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1112,7 +1112,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-19/2026-12-19-IT-23.json"
   }
  ],
- "valangheOra": "venerdì 18/12, ore 19:44",
+ "valangheOra": "venerdì 18/12, ore 20:10",
  "valangheErrore": null,
  "cfvda": {
   "emesso": "Venerdì 18 Dicembre 2026 alle 11:22",
@@ -1199,7 +1199,7 @@
   },
   "url": "https://cf.regione.vda.it/it/bollettino-meteo"
  },
- "cfvdaOra": "venerdì 18/12, ore 19:44",
+ "cfvdaOra": "venerdì 18/12, ore 20:10",
  "cfvdaErrore": null,
  "impianti": {
   "aperti": 11,
@@ -1250,7 +1250,7 @@
   "aggiornatoFonte": "venerdì 18/12, ore 8:30",
   "vecchio": false
  },
- "impiantiOra": "venerdì 18/12, ore 19:44",
+ "impiantiOra": "venerdì 18/12, ore 20:10",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Val di Cogne-Aymavilles",

@@ -1,6 +1,6 @@
 {
- "aggiornato": "venerdì 18/12, ore 19:44",
- "aggiornatoIso": "2026-12-18T19:44:01+01:00",
+ "aggiornato": "venerdì 18/12, ore 20:10",
+ "aggiornatoIso": "2026-12-18T20:10:34+01:00",
  "prossimo": "sabato 19/12, ore 0:13",
  "impianto": {
   "id": "bormio",
@@ -301,7 +301,7 @@
    ]
   }
  ],
- "meteoOra": "venerdì 18/12, ore 19:44",
+ "meteoOra": "venerdì 18/12, ore 20:10",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
@@ -350,7 +350,7 @@
    "data": "2026-12-19",
    "codice": 86,
    "min": -4,
-   "max": -1,
+   "max": -2,
    "neveCm": 10,
    "neve": "Neve soprattutto: mattina, sera. Fenomeno più intenso: rovesci di neve forti",
    "zero": "n.d.",
@@ -395,7 +395,7 @@
    "neveCm": 15,
    "neve": "Neve soprattutto: mattina, pomeriggio. Fenomeno più intenso: rovesci di neve forti",
    "zero": "n.d.",
-   "raffiche": 72,
+   "raffiche": 74,
    "tendenza": false,
    "fasce": [
     {
@@ -431,12 +431,12 @@
    "giorno": "Lunedì 21",
    "data": "2026-12-21",
    "codice": 71,
-   "min": -18,
-   "max": -4,
+   "min": -11,
+   "max": -2,
    "neveCm": 0,
    "neve": "Fenomeno più intenso: neve debole",
    "zero": "n.d.",
-   "raffiche": 32,
+   "raffiche": 28,
    "tendenza": false,
    "fasce": [
     {
@@ -472,12 +472,12 @@
    "giorno": "Martedì 22",
    "data": "2026-12-22",
    "codice": 45,
-   "min": -19,
+   "min": -16,
    "max": -5,
    "neveCm": 0,
    "neve": "Fenomeno più intenso: nebbia",
    "zero": "n.d.",
-   "raffiche": 31,
+   "raffiche": 29,
    "tendenza": true,
    "fasce": [
     {
@@ -518,7 +518,7 @@
    "neveCm": 0,
    "neve": "Fenomeno più intenso: nebbia",
    "zero": "n.d.",
-   "raffiche": 36,
+   "raffiche": 44,
    "tendenza": true,
    "fasce": [
     {
@@ -592,7 +592,7 @@
    ]
   }
  ],
- "meteoEcmwfOra": "venerdì 18/12, ore 19:44",
+ "meteoEcmwfOra": "venerdì 18/12, ore 20:10",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
@@ -801,7 +801,7 @@
    ]
   }
  ],
- "meteoCh2Ora": "venerdì 18/12, ore 19:44",
+ "meteoCh2Ora": "venerdì 18/12, ore 20:10",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
@@ -1092,7 +1092,7 @@
    ]
   }
  ],
- "meteoYrOra": "venerdì 18/12, ore 19:44",
+ "meteoYrOra": "venerdì 18/12, ore 20:10",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1112,7 +1112,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-19/2026-12-19-IT-25.json"
   }
  ],
- "valangheOra": "venerdì 18/12, ore 19:44",
+ "valangheOra": "venerdì 18/12, ore 20:10",
  "valangheErrore": null,
  "impianti": null,
  "zoneValanghe": [

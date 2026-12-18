@@ -2,10 +2,10 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=(a,b)=>Math.max(0,Math.min(100,b?a/b*100:0))+'%';
-const safe=u=>/^\.\.\/([a-z0-9-]+\/)?$/.test(u)?u:'#';
+const safe=u=>/^[a-z0-9-]+\/$/.test(u)?u:'#';
 const nd=v=>v==null?'n.d.':v;
 const GR={1:'debole',2:'moderato',3:'marcato',4:'forte',5:'molto forte'};
-fetch('impianti.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+fetch('riepilogo.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   $('upd').textContent='Aggiornato '+d.aggiornato;
   $('list').innerHTML=d.impianti.map(i=>{
     const haImp=i.impAperti!=null;

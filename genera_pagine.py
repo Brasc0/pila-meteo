@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Genera la pagina index.html di ogni comprensorio da modello.html e impianti.json.
+"""Genera la pagina index.html di ogni comprensorio da modello.html e comprensori.json.
 Da lanciare a mano dopo aver cambiato modello.html o impianti.json (non serve al workflow)."""
 import html
 import json
+import os
 
-with open("impianti.json", encoding="utf-8") as f:
+with open("comprensori.json", encoding="utf-8") as f:
     IMPIANTI = json.load(f)["impianti"]
 with open("modello.html", encoding="utf-8") as f:
     MODELLO = f.read()
@@ -51,8 +52,21 @@ def link(nome, url, nota="", id_nota=""):
     return f'    <li><a href="{e(url)}" rel="noopener noreferrer">{e(nome)}</a><span class="mute"{attr}>{e(nota)}</span></li>\n'
 
 
+def piantina(c):
+    p = c["piantina"]
+    alt = f"Piantina delle piste e degli impianti di {c['nome']}"
+    out = PIANTINA.replace("Piantina delle piste e degli impianti di Pila, con le piste numerate", e(alt))
+    i = out.index("Numeri e colori")
+    j = out.index("</p>", i)
+    if p.get("mappaUfficiale"):
+        fine = f' Per i dettagli vale la <a href="{e(p["mappaUfficiale"])}" rel="noopener noreferrer">{e(p["mappaUfficialeNome"])}</a>.'
+    else:
+        fine = f' Per i dettagli vale la cartina ufficiale del <a href="{e(c["ufficiale"]["url"])}" rel="noopener noreferrer">comprensorio</a>.'
+    return out[:i] + e(p["nota"]) + fine + out[j:]
+
+
 def pagina(c):
-    base = "../" if c["cartella"] else ""
+    base = "../"
     uff = c["ufficiale"]
     v = c["valanghe"]
     if c.get("skilife"):
@@ -100,14 +114,14 @@ def pagina(c):
         "{{BASE}}": base, "{{NOME}}": e(nome), "{{NOME_MAIUSC}}": e(nome.upper()),
         "{{SOTTOTITOLO}}": sotto, "{{HERO}}": hero, "{{TABS}}": "\n".join(tabs),
         "{{VAL_ENTE}}": e(v["ente"]), "{{VAL_IPOTESI}}": " (zone scelte per vicinanza, da confermare)" if v.get("ipotesi") else "",
-        "{{PIANTINA}}": PIANTINA if c.get("piantina") else "", "{{DETTAGLIO}}": dettaglio,
+        "{{PIANTINA}}": piantina(c) if c.get("piantina") and os.path.exists(c["cartella"] + "/piantina.svg") else "", "{{DETTAGLIO}}": dettaglio,
         "{{FONTI}}": fonti, "{{UFF_NOME}}": e(uff["url"].split("/")[2].replace("www.", "")),
     }
     out = MODELLO
     for k, val_ in sost.items():
         out = out.replace(k, val_)
     assert "{{" not in out, c["id"]
-    with open((c["cartella"] + "/" if c["cartella"] else "") + "index.html", "w", encoding="utf-8") as f:
+    with open(c["cartella"] + "/index.html", "w", encoding="utf-8") as f:
         f.write(out)
 
 
