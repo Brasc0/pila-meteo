@@ -1,8 +1,8 @@
 {
- "aggiornato": "venerdì 18/12, ore 13:26",
- "aggiornatoIso": "2026-12-18T13:26:45+01:00",
- "prossimo": "venerdì 18/12, ore 14:13",
- "sintesi": "11 impianti aperti su 15, 21 piste su 37 (Skilife, venerdì 18/12, ore 8:30). Telecabina Aosta-Pila aperta. Pericolo valanghe: Venerdì 18 grado massimo 2. Neve prevista a 1.800 m: Venerdì 18 1 cm, Sabato 19 7 cm, Domenica 20 2 cm (modello Open-Meteo).",
+ "aggiornato": "venerdì 18/12, ore 14:57",
+ "aggiornatoIso": "2026-12-18T14:57:11+01:00",
+ "prossimo": "venerdì 18/12, ore 17:20",
+ "sintesi": "11 impianti aperti su 15, 21 piste su 37 (Skilife, venerdì 18/12, ore 8:30). Telecabina Aosta-Pila aperta. Pericolo valanghe: Venerdì 18 grado massimo 2. Neve prevista a 1.800 m: Venerdì 18 1 cm, Sabato 19 8 cm, Domenica 20 1 cm (modello Open-Meteo).",
  "meteo": [
   {
    "giorno": "Venerdì 18",
@@ -18,24 +18,24 @@
   {
    "giorno": "Sabato 19",
    "data": "2026-12-19",
-   "codice": 86,
+   "codice": 85,
    "min": -4,
    "max": -2,
-   "neveCm": 7,
-   "neve": "Neve soprattutto: pomeriggio, sera. Fenomeno più intenso: rovesci di neve forti",
+   "neveCm": 8,
+   "neve": "Neve soprattutto: pomeriggio, sera. Fenomeno più intenso: rovesci di neve deboli",
    "zero": "1400-1600 m",
-   "raffiche": 23
+   "raffiche": 21
   },
   {
    "giorno": "Domenica 20",
    "data": "2026-12-20",
-   "codice": 85,
+   "codice": 77,
    "min": -4,
    "max": -1,
-   "neveCm": 2,
-   "neve": "Neve soprattutto: mattina. Fenomeno più intenso: rovesci di neve deboli",
-   "zero": "1400-1800 m",
-   "raffiche": 26
+   "neveCm": 1,
+   "neve": "Fenomeno più intenso: granelli di neve",
+   "zero": "1600-1800 m",
+   "raffiche": 25
   },
   {
    "giorno": "Lunedì 21",
@@ -49,7 +49,7 @@
    "raffiche": 31
   }
  ],
- "meteoOra": "venerdì 18/12, ore 13:26",
+ "meteoOra": "venerdì 18/12, ore 14:57",
  "meteoErrore": null,
  "valanghe": [
   {
@@ -61,7 +61,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-18/2026-12-18-IT-23.json"
   }
  ],
- "valangheOra": "venerdì 18/12, ore 13:26",
+ "valangheOra": "venerdì 18/12, ore 14:57",
  "valangheErrore": null,
  "impianti": {
   "aperti": 11,
@@ -112,7 +112,7 @@
   "aggiornatoFonte": "venerdì 18/12, ore 8:30",
   "vecchio": false
  },
- "impiantiOra": "venerdì 18/12, ore 13:26",
+ "impiantiOra": "venerdì 18/12, ore 14:57",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Val di Cogne-Aymavilles",
