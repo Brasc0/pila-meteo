@@ -1,6 +1,6 @@
 {
- "aggiornato": "venerdì 18/12, ore 17:48",
- "aggiornatoIso": "2026-12-18T17:48:00+01:00",
+ "aggiornato": "venerdì 18/12, ore 18:35",
+ "aggiornatoIso": "2026-12-18T18:35:23+01:00",
  "prossimo": "venerdì 18/12, ore 20:13",
  "sintesi": "11 impianti aperti su 15, 21 piste su 37 (Skilife, venerdì 18/12, ore 8:30). Telecabina Aosta-Pila aperta. Pericolo valanghe: Venerdì 18 grado massimo 2; Sabato 19 grado massimo 2. Neve prevista a 1.800 m: Venerdì 18 1 cm, Sabato 19 10 cm, Domenica 20 4 cm (modello Open-Meteo).",
  "meteo": [
@@ -11,9 +11,39 @@
    "min": -3,
    "max": -2,
    "neveCm": 1,
-   "neve": "Neve soprattutto: mattina, sera. Fenomeno più intenso: rovesci di neve deboli",
+   "neve": "Neve soprattutto: mattina. Fenomeno più intenso: rovesci di neve deboli",
    "zero": "1400-1500 m",
-   "raffiche": 34
+   "raffiche": 34,
+   "tendenza": false,
+   "fasce": [
+    {
+     "nome": "Mattina",
+     "ore": "6-12",
+     "neveCm": 0.8,
+     "pioggiaMm": 0.0,
+     "probabilita": 100,
+     "tMedia": -3,
+     "completa": true
+    },
+    {
+     "nome": "Pomeriggio",
+     "ore": "12-18",
+     "neveCm": 0.0,
+     "pioggiaMm": 0.0,
+     "probabilita": 95,
+     "tMedia": -2,
+     "completa": true
+    },
+    {
+     "nome": "Notte",
+     "ore": "18-6",
+     "neveCm": 0.5,
+     "pioggiaMm": 0.0,
+     "probabilita": 43,
+     "tMedia": -3,
+     "completa": true
+    }
+   ]
   },
   {
    "giorno": "Sabato 19",
@@ -24,7 +54,37 @@
    "neveCm": 10,
    "neve": "Neve soprattutto: pomeriggio, sera. Fenomeno più intenso: rovesci di neve deboli",
    "zero": "1400-1500 m",
-   "raffiche": 20
+   "raffiche": 20,
+   "tendenza": false,
+   "fasce": [
+    {
+     "nome": "Mattina",
+     "ore": "6-12",
+     "neveCm": 0.2,
+     "pioggiaMm": 0.0,
+     "probabilita": 80,
+     "tMedia": -3,
+     "completa": true
+    },
+    {
+     "nome": "Pomeriggio",
+     "ore": "12-18",
+     "neveCm": 0.6,
+     "pioggiaMm": 0.0,
+     "probabilita": 90,
+     "tMedia": -3,
+     "completa": true
+    },
+    {
+     "nome": "Notte",
+     "ore": "18-6",
+     "neveCm": 12.8,
+     "pioggiaMm": 0.0,
+     "probabilita": 98,
+     "tMedia": -3,
+     "completa": true
+    }
+   ]
   },
   {
    "giorno": "Domenica 20",
@@ -35,7 +95,37 @@
    "neveCm": 4,
    "neve": "Fenomeno più intenso: rovesci di neve deboli",
    "zero": "1500-1800 m",
-   "raffiche": 27
+   "raffiche": 27,
+   "tendenza": false,
+   "fasce": [
+    {
+     "nome": "Mattina",
+     "ore": "6-12",
+     "neveCm": 0.1,
+     "pioggiaMm": 0.0,
+     "probabilita": 38,
+     "tMedia": -3,
+     "completa": true
+    },
+    {
+     "nome": "Pomeriggio",
+     "ore": "12-18",
+     "neveCm": 0.0,
+     "pioggiaMm": 0.0,
+     "probabilita": 10,
+     "tMedia": -2,
+     "completa": true
+    },
+    {
+     "nome": "Notte",
+     "ore": "18-6",
+     "neveCm": 0.1,
+     "pioggiaMm": 0.0,
+     "probabilita": 3,
+     "tMedia": -2,
+     "completa": true
+    }
+   ]
   },
   {
    "giorno": "Lunedì 21",
@@ -46,10 +136,163 @@
    "neveCm": 0,
    "neve": "Fenomeno più intenso: neve debole",
    "zero": "1600-1800 m",
-   "raffiche": 30
+   "raffiche": 30,
+   "tendenza": false,
+   "fasce": [
+    {
+     "nome": "Mattina",
+     "ore": "6-12",
+     "neveCm": 0.1,
+     "pioggiaMm": 0.0,
+     "probabilita": 0,
+     "tMedia": -2,
+     "completa": true
+    },
+    {
+     "nome": "Pomeriggio",
+     "ore": "12-18",
+     "neveCm": 0.0,
+     "pioggiaMm": 0.0,
+     "probabilita": 0,
+     "tMedia": -1,
+     "completa": true
+    },
+    {
+     "nome": "Notte",
+     "ore": "18-6",
+     "neveCm": 1.3,
+     "pioggiaMm": 0.0,
+     "probabilita": 28,
+     "tMedia": -4,
+     "completa": true
+    }
+   ]
+  },
+  {
+   "giorno": "Martedì 22",
+   "data": "2026-12-22",
+   "codice": 73,
+   "min": -5,
+   "max": -3,
+   "neveCm": 6,
+   "neve": "Neve soprattutto: mattina, pomeriggio. Fenomeno più intenso: neve moderata",
+   "zero": "1500-1600 m",
+   "raffiche": 30,
+   "tendenza": true,
+   "fasce": [
+    {
+     "nome": "Mattina",
+     "ore": "6-12",
+     "neveCm": 1.3,
+     "pioggiaMm": 0.0,
+     "probabilita": 66,
+     "tMedia": -5,
+     "completa": true
+    },
+    {
+     "nome": "Pomeriggio",
+     "ore": "12-18",
+     "neveCm": 3.1,
+     "pioggiaMm": 0.0,
+     "probabilita": 68,
+     "tMedia": -4,
+     "completa": true
+    },
+    {
+     "nome": "Notte",
+     "ore": "18-6",
+     "neveCm": 0.1,
+     "pioggiaMm": 0.0,
+     "probabilita": 30,
+     "tMedia": -4,
+     "completa": true
+    }
+   ]
+  },
+  {
+   "giorno": "Mercoledì 23",
+   "data": "2026-12-23",
+   "codice": 3,
+   "min": -5,
+   "max": -3,
+   "neveCm": 0,
+   "neve": "Fenomeno più intenso: coperto",
+   "zero": "1400-1600 m",
+   "raffiche": 31,
+   "tendenza": true,
+   "fasce": [
+    {
+     "nome": "Mattina",
+     "ore": "6-12",
+     "neveCm": 0.0,
+     "pioggiaMm": 0.0,
+     "probabilita": 7,
+     "tMedia": -4,
+     "completa": true
+    },
+    {
+     "nome": "Pomeriggio",
+     "ore": "12-18",
+     "neveCm": 0.0,
+     "pioggiaMm": 0.0,
+     "probabilita": 8,
+     "tMedia": -4,
+     "completa": true
+    },
+    {
+     "nome": "Notte",
+     "ore": "18-6",
+     "neveCm": 0.0,
+     "pioggiaMm": 0.0,
+     "probabilita": 6,
+     "tMedia": -5,
+     "completa": true
+    }
+   ]
+  },
+  {
+   "giorno": "Giovedì 24",
+   "data": "2026-12-24",
+   "codice": 2,
+   "min": -5,
+   "max": 5,
+   "neveCm": 0,
+   "neve": "Fenomeno più intenso: parzialmente nuvoloso",
+   "zero": "1400-2900 m",
+   "raffiche": 39,
+   "tendenza": true,
+   "fasce": [
+    {
+     "nome": "Mattina",
+     "ore": "6-12",
+     "neveCm": 0.0,
+     "pioggiaMm": 0.0,
+     "probabilita": 5,
+     "tMedia": -2,
+     "completa": true
+    },
+    {
+     "nome": "Pomeriggio",
+     "ore": "12-18",
+     "neveCm": 0.0,
+     "pioggiaMm": 0.0,
+     "probabilita": 5,
+     "tMedia": 4,
+     "completa": true
+    },
+    {
+     "nome": "Notte",
+     "ore": "18-6",
+     "neveCm": 0.0,
+     "pioggiaMm": 0.0,
+     "probabilita": 6,
+     "tMedia": 4,
+     "completa": true
+    }
+   ]
   }
  ],
- "meteoOra": "venerdì 18/12, ore 17:48",
+ "meteoOra": "venerdì 18/12, ore 18:35",
  "meteoErrore": null,
  "valanghe": [
   {
@@ -69,7 +312,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-19/2026-12-19-IT-23.json"
   }
  ],
- "valangheOra": "venerdì 18/12, ore 17:48",
+ "valangheOra": "venerdì 18/12, ore 18:35",
  "valangheErrore": null,
  "impianti": {
   "aperti": 11,
@@ -120,7 +363,7 @@
   "aggiornatoFonte": "venerdì 18/12, ore 8:30",
   "vecchio": false
  },
- "impiantiOra": "venerdì 18/12, ore 17:48",
+ "impiantiOra": "venerdì 18/12, ore 18:35",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Val di Cogne-Aymavilles",
