@@ -1,6 +1,6 @@
 {
- "aggiornato": "venerdì 18/12, ore 20:25",
- "aggiornatoIso": "2026-12-18T20:25:51+01:00",
+ "aggiornato": "venerdì 18/12, ore 20:26",
+ "aggiornatoIso": "2026-12-18T20:26:33+01:00",
  "prossimo": "sabato 19/12, ore 0:13",
  "impianto": {
   "id": "san-domenico",
@@ -10,7 +10,7 @@
   "quota": 1900,
   "notaImpianti": null
  },
- "sintesi": "Impianti aperti 3 su 6, piste 2 su 18 (san-domenico.com, letto il venerdì 18/12, ore 20:25, la pagina non indica l'ora del dato). Pericolo valanghe: Venerdì 18 grado massimo 3; Sabato 19 grado massimo 4. Neve prevista a 1.900 m: Venerdì 18 13 cm, Sabato 19 11 cm, Domenica 20 3 cm (Open-Meteo).",
+ "sintesi": "Impianti aperti 3 su 6, piste 2 su 18 (san-domenico.com, letto il venerdì 18/12, ore 20:26, la pagina non indica l'ora del dato). Pericolo valanghe: Venerdì 18 grado massimo 3; Sabato 19 grado massimo 4. Neve prevista a 1.900 m: Venerdì 18 13 cm, Sabato 19 11 cm, Domenica 20 3 cm (Open-Meteo).",
  "meteo": [
   {
    "giorno": "Venerdì 18",
@@ -300,7 +300,7 @@
    ]
   }
  ],
- "meteoOra": "venerdì 18/12, ore 20:25",
+ "meteoOra": "venerdì 18/12, ore 20:26",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
@@ -591,7 +591,7 @@
    ]
   }
  ],
- "meteoEcmwfOra": "venerdì 18/12, ore 20:25",
+ "meteoEcmwfOra": "venerdì 18/12, ore 20:26",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
@@ -800,7 +800,7 @@
    ]
   }
  ],
- "meteoCh2Ora": "venerdì 18/12, ore 20:25",
+ "meteoCh2Ora": "venerdì 18/12, ore 20:26",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
@@ -1091,7 +1091,7 @@
    ]
   }
  ],
- "meteoYrOra": "venerdì 18/12, ore 20:25",
+ "meteoYrOra": "venerdì 18/12, ore 20:26",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1111,7 +1111,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-19/2026-12-19-IT-21.json"
   }
  ],
- "valangheOra": "venerdì 18/12, ore 20:25",
+ "valangheOra": "venerdì 18/12, ore 20:26",
  "valangheErrore": null,
  "impianti": {
   "fonte": "san-domenico.com",
@@ -1151,10 +1151,10 @@
   ],
   "neveSuoloCm": null,
   "telecabinaAperta": null,
-  "aggiornatoFonte": "letto il venerdì 18/12, ore 20:25, la pagina non indica l'ora del dato",
+  "aggiornatoFonte": "letto il venerdì 18/12, ore 20:26, la pagina non indica l'ora del dato",
   "vecchio": false
  },
- "impiantiOra": "venerdì 18/12, ore 20:25",
+ "impiantiOra": "venerdì 18/12, ore 20:26",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Alpi Lepontine Sud",
