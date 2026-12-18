@@ -1,5 +1,5 @@
 {
- "aggiornato": "venerdì 18/12, ore 20:10",
+ "aggiornato": "venerdì 18/12, ore 20:14",
  "impianti": [
   {
    "id": "pila",
@@ -14,8 +14,8 @@
    "pisteTotale": 37,
    "suolo": 50,
    "impiantiFonte": "venerdì 18/12, ore 8:30",
-   "neve3gg": 15,
-   "neve7gg": 21,
+   "neve3gg": 13,
+   "neve7gg": 19,
    "valanghe": 2
   },
   {
@@ -31,8 +31,8 @@
    "pisteTotale": 50,
    "suolo": 110,
    "impiantiFonte": "venerdì 18/12, ore 16:45",
-   "neve3gg": 25,
-   "neve7gg": 28,
+   "neve3gg": 21,
+   "neve7gg": 24,
    "valanghe": 2
   },
   {
@@ -48,8 +48,8 @@
    "pisteTotale": null,
    "suolo": null,
    "impiantiFonte": null,
-   "neve3gg": 29,
-   "neve7gg": 31,
+   "neve3gg": 27,
+   "neve7gg": 29,
    "valanghe": 3
   },
   {
@@ -65,8 +65,8 @@
    "pisteTotale": 18,
    "suolo": 50,
    "impiantiFonte": "venerdì 18/12, ore 17:00",
-   "neve3gg": 32,
-   "neve7gg": 35,
+   "neve3gg": 33,
+   "neve7gg": 36,
    "valanghe": 3
   },
   {
@@ -82,8 +82,8 @@
    "pisteTotale": null,
    "suolo": null,
    "impiantiFonte": null,
-   "neve3gg": 37,
-   "neve7gg": 37,
+   "neve3gg": 38,
+   "neve7gg": 38,
    "valanghe": 3
   }
  ]
