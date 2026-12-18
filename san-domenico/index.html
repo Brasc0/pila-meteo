@@ -105,6 +105,16 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line)}
 <p class="err" id="vErr"></p>
 <div class="days" id="val"></div>
 
+<h2>Piantina delle piste</h2>
+<p class="mute">Tocca la piantina per aprirla a schermo intero (Esc o "Chiudi" per uscire). Sul telefono puoi ingrandirla con due dita.</p>
+<a href="piantina.svg" class="mappa"><img src="piantina.svg" alt="Piantina delle piste e degli impianti di San Domenico" loading="lazy"></a>
+<p class="mute">Disegnata da dati © <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL). Disegnate 8 piste su 18 dell&#x27;elenco ufficiale. In corsivo i tracciati che su OpenStreetMap hanno un nome diverso da quello ufficiale. Tracciati approssimativi. Per i dettagli vale la cartina ufficiale del <a href="https://www.san-domenico.com/" rel="noopener noreferrer">comprensorio</a>.</p>
+
+<dialog id="mappaDlg" class="dlg" aria-label="Piantina delle piste a schermo intero">
+<div class="dlgbar"><button type="button" id="mappaZ">Ingrandisci</button><button type="button" id="mappaX">Chiudi (Esc)</button></div>
+<div class="dlgimg"><img src="piantina.svg" alt="Piantina delle piste e degli impianti di San Domenico"></div>
+</dialog>
+
 <h2 id="fonti">Fonti</h2>
 <div class="cols src">
   <div><h3>Meteo</h3><ul>
