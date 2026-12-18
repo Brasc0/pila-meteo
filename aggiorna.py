@@ -14,6 +14,7 @@ import json
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -52,6 +53,13 @@ def get(url, timeout=45, tentativi=3):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            if e.code < 500:
+                raise
+            print(f"tentativo {n + 1} fallito per {url}: {e}", file=sys.stderr)
+            if n == tentativi - 1:
+                raise
+            time.sleep(10)
         except Exception as e:
             print(f"tentativo {n + 1} fallito per {url}: {e}", file=sys.stderr)
             if n == tentativi - 1:
