@@ -1,6 +1,6 @@
 {
- "aggiornato": "venerdì 18/12, ore 18:35",
- "aggiornatoIso": "2026-12-18T18:35:23+01:00",
+ "aggiornato": "venerdì 18/12, ore 18:48",
+ "aggiornatoIso": "2026-12-18T18:48:48+01:00",
  "prossimo": "venerdì 18/12, ore 20:13",
  "sintesi": "11 impianti aperti su 15, 21 piste su 37 (Skilife, venerdì 18/12, ore 8:30). Telecabina Aosta-Pila aperta. Pericolo valanghe: Venerdì 18 grado massimo 2; Sabato 19 grado massimo 2. Neve prevista a 1.800 m: Venerdì 18 1 cm, Sabato 19 10 cm, Domenica 20 4 cm (modello Open-Meteo).",
  "meteo": [
@@ -53,7 +53,7 @@
    "max": -2,
    "neveCm": 10,
    "neve": "Neve soprattutto: pomeriggio, sera. Fenomeno più intenso: rovesci di neve deboli",
-   "zero": "1400-1500 m",
+   "zero": "1400-1400 m",
    "raffiche": 20,
    "tendenza": false,
    "fasce": [
@@ -292,8 +292,222 @@
    ]
   }
  ],
- "meteoOra": "venerdì 18/12, ore 18:35",
+ "meteoOra": "venerdì 18/12, ore 18:48",
  "meteoErrore": null,
+ "meteoIcon2i": [
+  {
+   "giorno": "Venerdì 18",
+   "data": "2026-12-18",
+   "codice": 77,
+   "min": -4,
+   "max": -1,
+   "neveCm": 1,
+   "neve": "Neve soprattutto: sera. Fenomeno più intenso: granelli di neve",
+   "zero": "1300-1500 m",
+   "raffiche": 22,
+   "tendenza": false,
+   "fasce": [
+    {
+     "nome": "Mattina",
+     "ore": "6-12",
+     "neveCm": 0.0,
+     "pioggiaMm": 1.8,
+     "probabilita": null,
+     "tMedia": -2,
+     "completa": true
+    },
+    {
+     "nome": "Pomeriggio",
+     "ore": "12-18",
+     "neveCm": 0.0,
+     "pioggiaMm": 0.3,
+     "probabilita": null,
+     "tMedia": -3,
+     "completa": true
+    },
+    {
+     "nome": "Notte",
+     "ore": "18-6",
+     "neveCm": 1.3,
+     "pioggiaMm": 0.0,
+     "probabilita": null,
+     "tMedia": -4,
+     "completa": true
+    }
+   ]
+  },
+  {
+   "giorno": "Sabato 19",
+   "data": "2026-12-19",
+   "codice": 85,
+   "min": -4,
+   "max": -2,
+   "neveCm": 0,
+   "neve": "Fenomeno più intenso: rovesci di neve deboli",
+   "zero": "1300-1400 m",
+   "raffiche": 24,
+   "tendenza": false,
+   "fasce": [
+    {
+     "nome": "Mattina",
+     "ore": "6-12",
+     "neveCm": 0.2,
+     "pioggiaMm": 0.4,
+     "probabilita": null,
+     "tMedia": -4,
+     "completa": true
+    },
+    {
+     "nome": "Pomeriggio",
+     "ore": "12-18",
+     "neveCm": 0.0,
+     "pioggiaMm": 1.3,
+     "probabilita": null,
+     "tMedia": -2,
+     "completa": true
+    },
+    {
+     "nome": "Notte",
+     "ore": "18-6",
+     "neveCm": 5.5,
+     "pioggiaMm": 9.6,
+     "probabilita": null,
+     "tMedia": -3,
+     "completa": true
+    }
+   ]
+  },
+  {
+   "giorno": "Domenica 20",
+   "data": "2026-12-20",
+   "codice": 85,
+   "min": -4,
+   "max": -1,
+   "neveCm": 5,
+   "neve": "Fenomeno più intenso: rovesci di neve deboli",
+   "zero": "1500-1700 m",
+   "raffiche": 24,
+   "tendenza": false,
+   "fasce": [
+    {
+     "nome": "Mattina",
+     "ore": "6-12",
+     "neveCm": 0.0,
+     "pioggiaMm": 2.1,
+     "probabilita": null,
+     "tMedia": -3,
+     "completa": true
+    },
+    {
+     "nome": "Pomeriggio",
+     "ore": "12-18",
+     "neveCm": 0.0,
+     "pioggiaMm": 0.6,
+     "probabilita": null,
+     "tMedia": -1,
+     "completa": true
+    },
+    {
+     "nome": "Notte",
+     "ore": "18-6",
+     "neveCm": 0.0,
+     "pioggiaMm": 0.3,
+     "probabilita": null,
+     "tMedia": -2,
+     "completa": true
+    }
+   ]
+  }
+ ],
+ "meteoIcon2iOra": "venerdì 18/12, ore 18:48",
+ "meteoIcon2iErrore": null,
+ "cfvda": {
+  "emesso": "Venerdì 18 Dicembre 2026 alle 11:22",
+  "situazione": "Una serie di fronti perturbati attraversa la nostra regione, depressioni in avvicinamento da ovest determinano sulla Valle d'Aosta giornate prevalentemente perturbate. Lunedì sembra possibile un temporaneo miglioramento delle condizioni, prima di un nuovo passaggio perturbato, al momento con un'attendibilità previsionale molto bassa.",
+  "giorni": [
+   {
+    "giorno": "Venerdì 18",
+    "data": "2026-12-18",
+    "previsione": "Coperto o molto nuvoloso con piogge deboli, nevicate al di sopra di circa 1200 m, più estese e continue a SE, deboli e intermittenti a NW. Attenuazione delle precipitazioni a partire dalla fine della mattinata e fino al pomeriggio. Pausa con schiarite possibili e qualche goccia o fiocco fino a sera, poi precipitazioni in nuova ripresa a W e N, meno nelle zone centrali e SE fino alla prima parte della notte, ancora deboli e con neve oltre 1000/1300 m. In seguito cessazione delle precipitazioni con schiarite.",
+    "temperature": "In calo lieve.",
+    "venti": "3000 m moderati o localmente forti da SE, in graduale rotazione da SW e indebolimento nel pomeriggio, poi in nuovo lieve incremento in serata; venti da SE nelle valli, generalmente deboli.",
+    "zeroTermico": "1300 m → 1700 m",
+    "temp1500": "-1°C → 2°C",
+    "temp3000": "-9°C / -7°C",
+    "aosta": {
+     "min": 4,
+     "max": 7
+    },
+    "cogne": {
+     "min": -3,
+     "max": 2
+    },
+    "segnalazioni": null
+   },
+   {
+    "giorno": "Sabato 19",
+    "data": "2026-12-19",
+    "previsione": "Qualche apertura al mattino in un cielo in generale nuvoloso o molto nuvoloso, con qualche debole precipitazione sparsa, più probabile sui rilievi più alti; neve oltre circa 1000/1200 m. Dal pomeriggio molto nuvoloso o coperto, con precipitazioni sempre più diffuse a partire da W, fino a tutta la regione in serata, generalmente deboli o localmente moderate; limite neve intorno a circa 1200 m, in temporaneo calo a circa 900 m.",
+    "temperature": "Massime in lieve aumento in montagna.",
+    "venti": "3000 m da SW fino a forti al mattino, poi da S al pomeriggio; nelle valli venti assenti o deboli da SE, temporaneamente più intensi dalla sera.",
+    "zeroTermico": "1300 m → 1900 m",
+    "temp1500": "-1°C → 2°C",
+    "temp3000": "-8°C → -5°C",
+    "aosta": {
+     "min": 4,
+     "max": 6
+    },
+    "cogne": {
+     "min": -3,
+     "max": 2
+    },
+    "segnalazioni": "neve moderata a quote medie"
+   },
+   {
+    "giorno": "Domenica 20",
+    "data": "2026-12-20",
+    "previsione": "Precipitazioni al mattino in esaurimento, quota neve a circa 1200 m, fino a cielo nuvoloso con schiarite possibili soprattutto in centro-valle. Nuovo aumento della nuvolosità dal pomeriggio, con fenomeni soprattutto sui settori NW, e neve ancora intorno a 1200 m.",
+    "temperature": "Nelle valli in lieve aumento, in montagna massime in calo.",
+    "venti": "3000 m da SW forti in indebolimento fino a moderati alla sera, poi in rotazione da NW; nelle valli deboli brezze, dal pomeriggio inoltrato episodi di foehn, in graduale intensificazione.",
+    "zeroTermico": "1500 m → 1900 m",
+    "temp1500": "0°C → 3°C",
+    "temp3000": "-8°C / -10°C",
+    "aosta": {
+     "min": 4,
+     "max": 7
+    },
+    "cogne": {
+     "min": 0,
+     "max": 1
+    },
+    "segnalazioni": null
+   },
+   {
+    "giorno": "Lunedì 21",
+    "data": "2026-12-21",
+    "previsione": "Cielo nuvoloso o poco nuvoloso, con addensamenti persistenti presso i rilievi di confine con ancora qualche fiocco di neve.",
+    "temperature": "Minime in generale calo.",
+    "venti": "3000 m moderati da NW, poi deboli in serata, e in rotazione da W; foehn nelle valli.",
+    "zeroTermico": "1400 m → 1800 m",
+    "temp1500": null,
+    "temp3000": null,
+    "aosta": null,
+    "cogne": null,
+    "segnalazioni": null
+   }
+  ],
+  "tendenza": {
+   "giorni": [
+    "Mar 22 Dic 2026",
+    "Mer 23 Dic 2026",
+    "Gio 24 Dic 2026"
+   ],
+   "testo": "Nuovamente più perturbato martedì, da mercoledì più soleggiato e stabile."
+  },
+  "url": "https://cf.regione.vda.it/it/bollettino-meteo"
+ },
+ "cfvdaOra": "venerdì 18/12, ore 18:48",
+ "cfvdaErrore": null,
  "valanghe": [
   {
    "giorno": "Venerdì 18",
@@ -312,7 +526,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-19/2026-12-19-IT-23.json"
   }
  ],
- "valangheOra": "venerdì 18/12, ore 18:35",
+ "valangheOra": "venerdì 18/12, ore 18:48",
  "valangheErrore": null,
  "impianti": {
   "aperti": 11,
@@ -363,7 +577,7 @@
   "aggiornatoFonte": "venerdì 18/12, ore 8:30",
   "vecchio": false
  },
- "impiantiOra": "venerdì 18/12, ore 18:35",
+ "impiantiOra": "venerdì 18/12, ore 18:48",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Val di Cogne-Aymavilles",
