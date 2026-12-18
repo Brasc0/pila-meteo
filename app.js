@@ -22,7 +22,8 @@ fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;retu
   $('iErr').textContent=d.impiantiErrore||'';
   $('mOra').textContent=d.meteoOra||'n.d.';
   $('mErr').textContent=d.meteoErrore||'';
-  const g=d.meteo||[];
+  const oggi=new Date().toLocaleDateString('sv',{timeZone:'Europe/Rome'});
+  const g=(d.meteo||[]).filter(x=>!x.data||x.data>=oggi);
   const mx=Math.max(10,...g.map(x=>x.neveCm||0));
   $('days').innerHTML=g.map(x=>`<div class="day"><h3>${esc(x.giorno)}</h3>
     <div class="t">${esc(x.min)}° <span>/</span> ${esc(x.max)}°</div>
