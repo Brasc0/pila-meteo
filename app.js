@@ -13,13 +13,13 @@ fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;retu
     $('piste').textContent=i.piste.aperte+' su '+i.piste.totale;
     $('pistebar').style.width=pct(i.piste.aperte,i.piste.totale);
     $('suolo').textContent=i.neveSuoloCm!=null?i.neveSuoloCm+' cm':'n.d.';
-    $('tele').textContent=i.telecabinaAperta===true?'Aperta':i.telecabinaAperta===false?'Chiusa':'Non indicata';
+    if($('tele'))$('tele').textContent=i.telecabinaAperta===true?'Aperta':i.telecabinaAperta===false?'Chiusa':'Non indicata';
     $('ap').innerHTML=i.listaAperti.map(c=>`<li>${esc(c)}</li>`).join('');
     $('ch').innerHTML=i.listaChiusi.map(c=>`<li>${esc(c)}</li>`).join('')||'<li>Nessuno</li>';
     $('pc').textContent=i.pisteChiuse.join(', ')||'Nessuna';
-    $('srcImp').textContent='Dato del '+i.aggiornatoFonte;
+    if($('srcImp'))$('srcImp').textContent='Dato del '+i.aggiornatoFonte;
   }
-  $('iErr').textContent=d.impiantiErrore||'';
+  if($('iErr'))$('iErr').textContent=d.impiantiErrore||'';
   const oggi=new Date().toLocaleDateString('sv',{timeZone:'Europe/Rome'});
   const num=(v,dec)=>v==null?'n.d.':String(dec&&v<10&&v%1?v.toFixed(1):Math.round(v)).replace('.',',');
   const fascia=f=>{const n=f.neveCm||0,r=f.pioggiaMm||0;
@@ -35,7 +35,7 @@ fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;retu
     <div class="mute">min ${esc(x.min)}° / max ${esc(x.max)}°</div></div>
     <div class="snow"><span>${esc(x.neveCm)} cm nelle 24 ore</span><div class="bar"><i style="width:${pct(x.neveCm,mx)}"></i></div></div>
     ${Array.isArray(x.fasce)?`<div class="fasce">${x.fasce.map(fascia).join('')}</div>`:''}
-    <p>${esc(x.neve)}</p><p class="mute">Zero termico ${esc(x.zero)} · raffiche fino a ${esc(x.raffiche)} km/h</p></div>`).join('')||'<div class="day mute">Nessun giorno disponibile.</div>'};
+    <p>${esc(x.neve)}</p><p class="mute">Zero termico ${esc(x.zero)} · ${x.raffiche!=null?'raffiche fino a '+esc(x.raffiche)+' km/h':'raffiche n.d.'}</p></div>`).join('')||'<div class="day mute">Nessun giorno disponibile.</div>'};
   const box=(t,v)=>v?`<div><span class="mute">${t}</span><b>${esc(v)}</b></div>`:'';
   const mm=(o,nota)=>o?`${o.min}° / ${o.max}°${nota?' *':''}`:'';
   const cfHtml=c=>{
@@ -49,18 +49,24 @@ fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;retu
     ${x.data===oggi&&x.cogne?'<p class="mute">* La minima di oggi è quella osservata alle 8.</p>':''}</div>`).join('');
     if(c.tendenza)h+=`<div class="day tend"><div class="dh"><h3>Tendenza ${esc((c.tendenza.giorni||[]).join(', '))}</h3><span class="inc">tendenza</span></div><p>${esc(c.tendenza.testo)}</p></div>`;
     return h};
+  const imp=d.impianto||{};
+  const quota=String(imp.quota||1800).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' m';
+  const fasceTxt='Neve e pioggia per fascia: mattina 6-12, pomeriggio 12-18, notte dalle 18 alle 6 del giorno dopo; temperatura media della fascia. Dal quinto giorno è una tendenza, meno affidabile.';
   const fonti={
-    om:{html:()=>modello(d.meteo),err:d.meteoErrore,info:`Previsione a 1.800 m di Open-Meteo (sceglie in automatico i modelli migliori per la zona), dato del ${d.meteoOra||'n.d.'}. Neve e pioggia per fascia: mattina 6-12, pomeriggio 12-18, notte dalle 18 alle 6 del giorno dopo; temperatura media della fascia. Dal quinto giorno è una tendenza, meno affidabile.`},
-    i2:{html:()=>modello(d.meteoIcon2i),err:d.meteoIcon2iErrore,info:`Previsione a 1.800 m del modello italiano ICON-2I (ItaliaMeteo-ARPAE), letto tramite Open-Meteo, dato del ${d.meteoIcon2iOra||'n.d.'}. Arriva a circa 3 giorni e non dà la probabilità. Neve e pioggia sono separate come le calcola il modello: sotto zero la “pioggia” va letta con cautela.`},
-    cf:{html:()=>cfHtml(d.cfvda),err:d.cfvdaErrore,info:`Bollettino scritto dai previsori del Centro Funzionale della Regione Valle d'Aosta, per tutta la regione (non solo Pila). Emesso ${d.cfvda&&d.cfvda.emesso?d.cfvda.emesso.toLowerCase():'n.d.'}; letto dalla pagina il ${d.cfvdaOra||'n.d.'}.`}};
-  const mostra=k=>{const f=fonti[k]||fonti.om;
+    om:{html:()=>modello(d.meteo),err:d.meteoErrore,info:`Previsione a ${quota} di Open-Meteo, che sceglie in automatico i modelli migliori per la zona; dato del ${d.meteoOra||'n.d.'}. ${fasceTxt}`},
+    ec:{html:()=>modello(d.meteoEcmwf),err:d.meteoEcmwfErrore,info:`Previsione a ${quota} del modello europeo ECMWF IFS (9 km), letto tramite Open-Meteo; dato del ${d.meteoEcmwfOra||'n.d.'}. Molto usato per i giorni successivi; non dà lo zero termico. ${fasceTxt}`},
+    ch:{html:()=>modello(d.meteoCh2),err:d.meteoCh2Errore,info:`Previsione a ${quota} del modello svizzero MeteoSwiss ICON-CH2 (2 km, pensato per le Alpi), letto tramite Open-Meteo; dato del ${d.meteoCh2Ora||'n.d.'}. Arriva a circa 5 giorni. ${fasceTxt}`},
+    yr:{html:()=>modello(d.meteoYr),err:d.meteoYrErrore,info:`Previsione a ${quota} di MET Norway (quella dell'app Yr); dato del ${d.meteoYrOra||'n.d.'}. Yr non dà i cm di neve: sono stimati come 1 cm per ogni mm di precipitazione quando nevica, quindi sono indicativi. Niente probabilità, zero termico e raffiche. Per oggi conta solo le ore che restano. Dopo circa 2 giorni i dati sono a blocchi di 6 ore, quindi le fasce sono approssimate.`},
+    cf:{html:()=>cfHtml(d.cfvda),err:d.cfvdaErrore,info:`Bollettino scritto dai previsori del Centro Funzionale della Regione Valle d'Aosta, per tutta la regione (non solo questo comprensorio). Emesso ${d.cfvda&&d.cfvda.emesso?d.cfvda.emesso.toLowerCase():'n.d.'}; letto dalla pagina il ${d.cfvdaOra||'n.d.'}.`}};
+  const ha=k=>!!document.querySelector(`.tabs button[data-src="${k}"]`);
+  const mostra=k=>{if(!fonti[k]||!ha(k))k='om';const f=fonti[k];
     document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.src===k)));
     $('mInfo').textContent=f.info;$('mErr').textContent=f.err||'';$('days').innerHTML=f.html();
     try{localStorage.setItem('fonteMeteo',k)}catch(e){}};
   document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>mostra(b.dataset.src)));
   let k0='om';try{k0=localStorage.getItem('fonteMeteo')||'om'}catch(e){}
   mostra(k0);
-  if(d.cfvda&&d.cfvda.emesso)$('srcCf').textContent='Emesso '+d.cfvda.emesso.toLowerCase();
+  if(d.cfvda&&d.cfvda.emesso&&$('srcCf'))$('srcCf').textContent='Emesso '+d.cfvda.emesso.toLowerCase();
   $('zone').textContent=(d.zoneValanghe||[]).join(' e ');
   $('vErr').textContent=d.valangheErrore||'';
   const v=d.valanghe||[];

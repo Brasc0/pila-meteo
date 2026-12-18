@@ -1,0 +1,57 @@
+{
+ "_nota": "Configurazione dei comprensori. cartella vuota = radice del sito (Pila, link storico). Coordinate e quota sono il punto di riferimento delle previsioni. Le zone valanghe marcate ipotesi sono associate per nome, da confermare sulla mappa AINEVA.",
+ "impianti": [
+  {
+   "id": "pila", "nome": "Pila", "zona": "Valle d'Aosta", "cartella": "",
+   "lat": 45.734, "lon": 7.317, "quota": 1800,
+   "skilife": "pila",
+   "telecabina": {"nome": "Telecabina Aosta-Pila", "cerca": "aosta", "nota": "Orario stagione 8:15-17:30, impianti in quota fino a 16:30-16:45."},
+   "piantina": true,
+   "valanghe": {"regione": "IT-23", "ente": "AINEVA Valle d'Aosta", "link": "https://bollettinovalanghe.regione.vda.it/home",
+                "zone": {"IT-23-AO-12": "Val di Cogne-Aymavilles", "IT-23-AO-04": "Pollein-Saint-Marcel"}, "ipotesi": true},
+   "cfvda": true,
+   "link3b": "https://www.3bmeteo.com/moduli_esterni/localita_7_giorni_neve/8221/ffffff/0080ff/5e5e5e/ffffff/it",
+   "ufficiale": {"nome": "pila.it, apertura piste e impianti", "url": "https://pila.it/en/real-time/slopes-and-lifts-opening/"}
+  },
+  {
+   "id": "cervinia", "nome": "Cervinia", "zona": "Valle d'Aosta", "cartella": "cervinia",
+   "lat": 45.9336, "lon": 7.6297, "quota": 2500,
+   "skilife": "cervinia", "notaImpianti": "Solo il lato italiano (Breuil-Cervinia), senza Zermatt.",
+   "valanghe": {"regione": "IT-23", "ente": "AINEVA Valle d'Aosta", "link": "https://bollettinovalanghe.regione.vda.it/home",
+                "zone": {"IT-23-AO-20": "Cervinia e Alta Valpelline", "IT-23-AO-24": "Valtournenche"}, "ipotesi": false},
+   "cfvda": true,
+   "link3b": "https://www.3bmeteo.com/meteo/breuilcervinia",
+   "ufficiale": {"nome": "cervinia.it (sito del comprensorio)", "url": "https://www.cervinia.it/"}
+  },
+  {
+   "id": "san-domenico", "nome": "San Domenico", "zona": "Piemonte, Ossola", "cartella": "san-domenico",
+   "lat": 46.24, "lon": 8.17, "quota": 1900,
+   "skilife": null,
+   "valanghe": {"regione": "IT-21", "ente": "AINEVA Piemonte (Arpa)", "link": "https://www.aineva.it/",
+                "zone": {"IT-21-VB-03": "Alpi Lepontine Sud", "IT-21-VB-02": "Alpi Lepontine Nord"}, "ipotesi": true},
+   "cfvda": false,
+   "link3b": "https://www.3bmeteo.com/meteo/san+domenico+di+varzo",
+   "ufficiale": {"nome": "san-domenico.com (sito del comprensorio)", "url": "https://www.san-domenico.com/"}
+  },
+  {
+   "id": "alagna", "nome": "Alagna", "sottotitolo": "Monterosa Ski", "zona": "Piemonte, Valsesia", "cartella": "alagna",
+   "lat": 45.8537, "lon": 7.9378, "quota": 2000,
+   "skilife": "alagna-valsesia", "notaImpianti": "Solo il settore di Alagna, non tutto il Monterosa Ski (Champoluc e Gressoney esclusi).",
+   "valanghe": {"regione": "IT-21", "ente": "AINEVA Piemonte (Arpa)", "link": "https://www.aineva.it/",
+                "zone": {"IT-21-VC-01": "Alpi Pennine"}, "ipotesi": false},
+   "cfvda": false,
+   "link3b": "https://www.3bmeteo.com/meteo/alagna+valsesia",
+   "ufficiale": {"nome": "monterosaski.eu, stato impianti (ufficiale)", "url": "https://monterosaski.eu/en/experiences/check-lifts-situation-real-time-21140"}
+  },
+  {
+   "id": "bormio", "nome": "Bormio", "zona": "Lombardia, Alta Valtellina", "cartella": "bormio",
+   "lat": 46.44, "lon": 10.34, "quota": 2000,
+   "skilife": null,
+   "valanghe": {"regione": "IT-25", "ente": "AINEVA Lombardia (Arpa)", "link": "https://www.aineva.it/",
+                "zone": {"IT-25-SO-03": "Retiche Orientali"}, "ipotesi": true},
+   "cfvda": false,
+   "link3b": "https://www.3bmeteo.com/meteo/bormio+2000",
+   "ufficiale": {"nome": "bormioski.eu, impianti e piste (ufficiale)", "url": "https://www.bormioski.eu/en/skiing/ski-area/info-lifts-and-slopes/"}
+  }
+ ]
+}

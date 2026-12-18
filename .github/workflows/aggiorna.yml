@@ -1,4 +1,4 @@
-name: Aggiorna dati Pila
+name: Aggiorna dati comprensori
 on:
   schedule:
     # Orari UTC; in inverno (UTC+1) corrispondono in Italia a:
@@ -12,7 +12,7 @@ on:
     - cron: "20 16 * * *"
     - cron: "13 19 * * *"
   workflow_dispatch:
-# Permessi minimi: solo scrivere data.json in questo repository
+# Permessi minimi: solo scrivere i file di dati in questo repository
 permissions:
   contents: write
 concurrency: aggiorna
@@ -27,14 +27,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo
-      - name: Aggiorna data.json
+      - name: Aggiorna i dati
         working-directory: repo
         run: python3 -I aggiorna.py
-      - name: Salva data.json
+      - name: Salva i dati
         working-directory: repo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add data.json
+          git add data.json */data.json home/impianti.json
           git diff --cached --quiet || git commit -m "Aggiorna dati $(TZ=Europe/Rome date '+%d/%m %H:%M')"
           git push

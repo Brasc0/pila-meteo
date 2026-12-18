@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sci a Pila: meteo e impianti</title>
-<meta name="description" content="Pagina di aggiornamento per una giornata di sci a Pila, in Valle d'Aosta: impianti e piste aperti, neve prevista, temperature e pericolo valanghe, con le fonti raggruppate e l'ora di ogni dato. Tema scuro con testo bianco e dettagli viola. Simile a un bollettino neve o a uno snow report.">
+<meta name="description" content="Meteo, impianti e valanghe per sciare a Pila (Valle d&#x27;Aosta), con le fonti e l&#x27;ora di ogni dato.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="apple-touch-icon" href="icon.png">
@@ -35,6 +35,10 @@ p{margin:.4em 0;max-width:70ch}
 .tend{border-style:dashed}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
 .tabs button{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:1px solid #4a4a55;border-radius:999px;padding:7px 14px;cursor:pointer}
+.tabs a{font-size:15px;border:1px dashed #4a4a55;border-radius:999px;padding:7px 14px;text-decoration:none}
+.nav{display:inline-block;margin-bottom:10px;font-size:15px;text-decoration:none}
+.sub{color:var(--mute);font-size:18px;margin:4px 0 0}
+.noimp{border:1px solid var(--line);border-radius:12px;padding:16px}
 .tabs button[aria-selected="true"]{background:var(--vi);border-color:var(--vi);color:#000;font-weight:600}
 .cfg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
 .cfg>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
@@ -93,18 +97,22 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line)}
   </div>
 </section>
 
+
 <h2>Precipitazioni e temperature</h2>
 <div class="tabs" role="tablist" aria-label="Fonte delle previsioni">
   <button type="button" role="tab" data-src="om" aria-selected="true">Open-Meteo</button>
-  <button type="button" role="tab" data-src="i2" aria-selected="false">ICON-2I</button>
+  <button type="button" role="tab" data-src="ec" aria-selected="false">ECMWF</button>
+  <button type="button" role="tab" data-src="ch" aria-selected="false">MeteoSwiss</button>
+  <button type="button" role="tab" data-src="yr" aria-selected="false">Yr</button>
   <button type="button" role="tab" data-src="cf" aria-selected="false">Regione VdA</button>
+  <a href="https://www.3bmeteo.com/moduli_esterni/localita_7_giorni_neve/8221/ffffff/0080ff/5e5e5e/ffffff/it" rel="noopener noreferrer" target="_blank">3B Meteo ↗</a>
 </div>
 <p class="mute" id="mInfo"></p>
 <p class="err" id="mErr"></p>
 <div class="days" id="days"></div>
 
 <h2>Valanghe</h2>
-<p class="mute">Bollettino AINEVA Valle d'Aosta, zone <span id="zone"></span>.</p>
+<p class="mute">Bollettino AINEVA Valle d&#x27;Aosta, zone <span id="zone"></span> (zone scelte per vicinanza, da confermare).</p>
 <p class="err" id="vErr"></p>
 <div class="days" id="val"></div>
 
@@ -128,19 +136,19 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line)}
 <h2>Fonti</h2>
 <div class="cols src">
   <div><h3>Meteo</h3><ul>
-    <li><a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo</a><span class="mute">Dati meteo CC BY 4.0, aggiornati a ogni run</span></li>
-    <li><a href="https://open-meteo.com/en/docs/italia-meteo-arpae-api" rel="noopener noreferrer">ICON-2I (ItaliaMeteo-ARPAE) via Open-Meteo</a><span class="mute">Modello italiano, circa 3 giorni</span></li>
+    <li><a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo</a><span class="mute" id="srcOm">Scelta automatica dei modelli, ECMWF IFS e MeteoSwiss ICON-CH2. CC BY 4.0</span></li>
+    <li><a href="https://www.yr.no/" rel="noopener noreferrer">MET Norway / Yr</a><span class="mute" id="srcYr">Dati api.met.no, CC BY 4.0</span></li>
     <li><a href="https://cf.regione.vda.it/it/bollettino-meteo" rel="noopener noreferrer">Centro Funzionale VdA, bollettino meteo</a><span class="mute" id="srcCf"></span></li>
+    <li><a href="https://www.3bmeteo.com/moduli_esterni/localita_7_giorni_neve/8221/ffffff/0080ff/5e5e5e/ffffff/it" rel="noopener noreferrer">3B Meteo</a><span class="mute">Da consultare a mano (i termini di 3B Meteo non permettono di copiarne i dati)</span></li>
   </ul></div>
   <div><h3>Impianti</h3><ul>
     <li><a href="https://www.skilife.ski/pila/piste-e-impianti/" rel="noopener noreferrer">Skilife, piste e impianti</a><span class="mute" id="srcImp"></span></li>
-    <li><a href="https://pila.it/en/real-time/slopes-and-lifts-opening/" rel="noopener noreferrer">pila.it, apertura piste e impianti (ufficiale)</a><span class="mute">Da consultare a mano</span></li>
+    <li><a href="https://pila.it/en/real-time/slopes-and-lifts-opening/" rel="noopener noreferrer">pila.it, apertura piste e impianti</a><span class="mute">Da consultare a mano</span></li>
   </ul></div>
   <div><h3>Neve e valanghe</h3><ul>
-    <li><a href="https://bollettinovalanghe.regione.vda.it/home" rel="noopener noreferrer">Bollettino valanghe VdA</a><span class="mute" id="srcVal"></span></li>
+    <li><a href="https://bollettinovalanghe.regione.vda.it/home" rel="noopener noreferrer">Bollettino valanghe, AINEVA Valle d&#x27;Aosta</a><span class="mute" id="srcVal"></span></li>
   </ul></div>
 </div>
-
 <footer class="mute">
 <p>Pagina aggiornata in automatico otto volte al giorno (circa 0:13, 6:20, 8:37, 9:17, 11:43, 14:13, 17:20 e 20:13; GitHub può ritardare di qualche decina di minuti). I dati vengono copiati dalle fonti senza correzioni. Prima di partire controlla sempre pila.it e il bollettino valanghe.</p>
 </footer>

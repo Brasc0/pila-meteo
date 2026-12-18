@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Aggiorna data.json per la pagina Pila senza IA.
+"""Aggiorna i data.json dei comprensori (configurati in impianti.json) senza IA.
 
 Fonti:
-- Open-Meteo (previsioni a 1.800 m, senza chiave, uso non commerciale, CC BY 4.0):
-  modello automatico "best match" e modello italiano ICON-2I (ItaliaMeteo-ARPAE)
-- Bollettino meteo del Centro Funzionale della Regione Valle d'Aosta (testo dei previsori)
-- Bollettino valanghe AINEVA Valle d'Aosta, formato EAWS JSON su static.avalanche.report
-- Skilife (Consorzio impianti a fune VdA): stato impianti e piste di Pila
+- Open-Meteo (senza chiave, uso non commerciale, CC BY 4.0): scelta automatica dei modelli,
+  ECMWF IFS e MeteoSwiss ICON-CH2, alla quota di riferimento di ogni comprensorio
+- MET Norway / Yr (api.met.no, senza chiave, CC BY 4.0)
+- Bollettino meteo del Centro Funzionale della Regione Valle d'Aosta (solo comprensori VdA)
+- Bollettini valanghe AINEVA in formato EAWS JSON su static.avalanche.report
+- Skilife (Consorzio impianti a fune VdA): stato impianti e piste, dove disponibile
 
 Se una fonte non risponde, la sezione mantiene il dato precedente e viene segnata come incerta.
 Solo libreria standard di Python.
@@ -24,16 +25,14 @@ from zoneinfo import ZoneInfo
 TZ = ZoneInfo("Europe/Rome")
 NOW = datetime.now(TZ)
 OUT = "data.json"
-UA = "pila-meteo/1.0 (pagina personale, aggiornamento 8 volte al giorno)"
+# MET Norway chiede un User-Agent con nome dell'app e un contatto (qui il sito del progetto)
+UA = "pila-meteo/1.0 https://github.com/Brasc0/pila-meteo"
 
 # Orari dei run (ora italiana), devono corrispondere al cron del workflow
 ORARI = [(0, 13), (6, 20), (8, 37), (9, 17), (11, 43), (14, 13), (17, 20), (20, 13)]
 
-LAT, LON, QUOTA = 45.734, 7.317, 1800
-ZONE_VALANGHE = {
-    "IT-23-AO-12": "Val di Cogne-Aymavilles",
-    "IT-23-AO-04": "Pollein-Saint-Marcel",
-}
+with open("impianti.json", encoding="utf-8") as _f:
+    IMPIANTI = json.load(_f)["impianti"]
 GRADI = {"low": 1, "moderate": 2, "considerable": 3, "high": 4, "very_high": 5}
 NOMI_GRADO = {1: "debole", 2: "moderato", 3: "marcato", 4: "forte", 5: "molto forte"}
 GIORNI = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"]
@@ -100,11 +99,11 @@ def fascia_di(day, t):
     return None
 
 
-def meteo(modello=None):
+def meteo(c, modello=None):
     # Un giorno in più per avere anche la notte dell'ultimo giorno mostrato
     url = (
         "https://api.open-meteo.com/v1/forecast"
-        f"?latitude={LAT}&longitude={LON}&elevation={QUOTA}"
+        f"?latitude={c['lat']}&longitude={c['lon']}&elevation={c['quota']}"
         "&daily=temperature_2m_min,temperature_2m_max,snowfall_sum,precipitation_sum,"
         "weather_code,wind_gusts_10m_max"
         "&hourly=snowfall,rain,precipitation_probability,temperature_2m,freezing_level_height"
@@ -118,7 +117,7 @@ def meteo(modello=None):
     giorni = []
     for i, day in enumerate(d["daily"]["time"][:GIORNI_METEO]):
         if d["daily"]["temperature_2m_min"][i] is None:
-            continue  # oltre l'orizzonte del modello (ICON-2I arriva a circa 3 giorni)
+            continue  # oltre l'orizzonte del modello (ICON-CH2 arriva a circa 5 giorni)
         dt = datetime.fromisoformat(day)
         fasce = {"mattina": 0.0, "pomeriggio": 0.0, "sera": 0.0}
         zeri = []
@@ -178,8 +177,95 @@ def meteo(modello=None):
     return giorni
 
 
-def meteo_icon2i():
-    return meteo("italia_meteo_arpae_icon_2i")
+# ---------- MET Norway / Yr ----------
+YR = {
+    "clearsky": ("Sereno", 0), "fair": ("Poco nuvoloso", 1), "partlycloudy": ("Parzialmente nuvoloso", 2),
+    "cloudy": ("Coperto", 3), "fog": ("Nebbia", 45),
+    "lightrain": ("Pioggia debole", 61), "rain": ("Pioggia", 63), "heavyrain": ("Pioggia forte", 65),
+    "lightrainshowers": ("Rovesci deboli", 80), "rainshowers": ("Rovesci", 81), "heavyrainshowers": ("Rovesci forti", 82),
+    "lightsleet": ("Pioggia mista a neve debole", 66), "sleet": ("Pioggia mista a neve", 66), "heavysleet": ("Pioggia mista a neve forte", 67),
+    "lightsleetshowers": ("Rovesci di pioggia mista a neve", 66), "sleetshowers": ("Rovesci di pioggia mista a neve", 66),
+    "heavysleetshowers": ("Rovesci forti di pioggia mista a neve", 67),
+    "lightsnow": ("Neve debole", 71), "snow": ("Neve moderata", 73), "heavysnow": ("Neve forte", 75),
+    "lightsnowshowers": ("Rovesci di neve deboli", 85), "snowshowers": ("Rovesci di neve", 85), "heavysnowshowers": ("Rovesci di neve forti", 86),
+}
+
+
+def yr_simbolo(code):
+    base = (code or "").split("_")[0]
+    if "thunder" in base:
+        return ("Temporale", 95)
+    return YR.get(base, ("n.d.", None))
+
+
+def meteo_yr(c):
+    """Previsione MET Norway. Non dà i cm di neve: li stimo come 1 cm per ogni mm di precipitazione
+    quando il simbolo è neve o la temperatura è sotto +0,5 °C (rapporto 10:1, solo indicativo)."""
+    url = (f"https://api.met.no/weatherapi/locationforecast/2.0/complete"
+           f"?lat={c['lat']:.4f}&lon={c['lon']:.4f}&altitude={c['quota']}")
+    ts = json.loads(get(url))["properties"]["timeseries"]
+    periodi = []  # (inizio locale, ore, mm, simbolo, temp)
+    fine = None
+    for e in ts:
+        t = datetime.fromisoformat(e["time"].replace("Z", "+00:00")).astimezone(TZ)
+        if fine and t < fine:
+            continue
+        dati = e["data"]
+        temp = dati["instant"]["details"].get("air_temperature")
+        for chiave, ore in (("next_1_hours", 1), ("next_6_hours", 6)):
+            blocco = dati.get(chiave)
+            if blocco and "precipitation_amount" in blocco.get("details", {}):
+                periodi.append((t, ore, blocco["details"]["precipitation_amount"], blocco["summary"]["symbol_code"], temp))
+                fine = t + timedelta(hours=ore)
+                break
+    giorni = []
+    oggi = NOW.date()
+    for i in range(GIORNI_METEO):
+        g = oggi + timedelta(days=i)
+        day = g.isoformat()
+        per_fascia = [{"neve": 0.0, "pioggia": 0.0, "temp": [], "ore": 0} for _ in FASCE]
+        temps, simboli = [], []
+        for t, ore, mm, sym, temp in periodi:
+            k = fascia_di(day, t.strftime("%Y-%m-%dT%H:%M"))
+            if t.date() == g and temp is not None:
+                temps.append(temp)
+            if k is None:
+                continue
+            f = per_fascia[k]
+            neve = "snow" in sym or (temp is not None and temp < 0.5 and "rain" not in sym)
+            f["neve" if neve else "pioggia"] += mm
+            f["ore"] += ore
+            if temp is not None:
+                f["temp"].append(temp)
+            if t.date() == g:
+                simboli.append((mm, sym))
+        if not temps or not simboli:
+            continue
+        sym = max(simboli, key=lambda x: x[0])[1] if any(m for m, _ in simboli) else simboli[len(simboli) // 2][1]
+        cielo, codice = yr_simbolo(sym)
+        neve_giorno = sum(f["neve"] for f in per_fascia[:2])  # mattina e pomeriggio del giorno
+        neve_giorno += sum(mm for t, ore, mm, s2, tt in periodi
+                           if t.date() == g and (t.hour < 6 or t.hour >= 18)
+                           and ("snow" in s2 or (tt is not None and tt < 0.5 and "rain" not in s2)))
+        nome = GIORNI[g.weekday()]
+        quando = [n.lower() for (n, _), f in zip(FASCE, per_fascia) if f["neve"] >= 0.5]
+        descr = (f"Neve soprattutto: {', '.join(quando)}. " if quando else "") + f"Fenomeno più intenso: {cielo.lower()}"
+        giorni.append({
+            "giorno": f"{nome} {g.day}", "data": day, "codice": codice,
+            "min": round(min(temps)), "max": round(max(temps)),
+            "neveCm": round(neve_giorno), "neve": descr, "zero": "n.d.", "raffiche": None,
+            "tendenza": i >= GIORNI_AFFIDABILI,
+            "fasce": [{
+                "nome": nome_f, "ore": ore_f,
+                "neveCm": round(f["neve"], 1), "pioggiaMm": round(f["pioggia"], 1),
+                "probabilita": None,
+                "tMedia": round(sum(f["temp"]) / len(f["temp"])) if f["temp"] else None,
+                "completa": f["ore"] >= 5,
+            } for (nome_f, ore_f), f in zip(FASCE, per_fascia)],
+        })
+    if not giorni:
+        raise ValueError("nessun giorno disponibile")
+    return giorni
 
 
 # ---------- Bollettino Centro Funzionale VdA ----------
@@ -260,52 +346,74 @@ def cfvda():
 
 
 # ---------- Valanghe ----------
-def bollettino(giorno):
+_BOLLETTINI = {}
+
+
+def bollettino(giorno, regione):
     s = giorno.isoformat()
-    try:
-        return json.loads(get(f"https://static.avalanche.report/eaws_bulletins/{s}/{s}-IT-23.json"))
-    except Exception:
-        return None
+    chiave = (s, regione)
+    if chiave not in _BOLLETTINI:
+        try:
+            _BOLLETTINI[chiave] = json.loads(get(f"https://static.avalanche.report/eaws_bulletins/{s}/{s}-{regione}.json"))
+        except Exception:
+            _BOLLETTINI[chiave] = None
+    return _BOLLETTINI[chiave]
 
 
-def valanghe():
+def descrivi(bul):
+    ratings = bul.get("dangerRatings", [])
+    gmax = max((GRADI.get(r.get("mainValue"), 0) for r in ratings), default=0)
+    parti = []
+    for r in ratings:
+        n = GRADI.get(r.get("mainValue"))
+        if not n:
+            continue
+        el = r.get("elevation") or {}
+        if el.get("lowerBound"):
+            q = f"sopra {el['lowerBound']} m"
+        elif el.get("upperBound"):
+            q = f"sotto {el['upperBound']} m"
+        else:
+            q = "a tutte le quote"
+        per = {"earlier": " (mattina)", "later": " (pomeriggio)"}.get(r.get("validTimePeriod"), "")
+        parti.append(f"{n} {NOMI_GRADO[n]} {q}{per}")
+    return gmax, "; ".join(parti) or "n.d."
+
+
+def valanghe(c):
+    v = c["valanghe"]
+    regione, zone = v["regione"], v["zone"]
     oggi = NOW.date()
     out = []
     for g in (oggi, oggi + timedelta(days=1), oggi + timedelta(days=2)):
-        b = bollettino(g)
+        b = bollettino(g, regione)
         if not b:
             continue
-        for bul in b.get("bulletins", []):
-            ids = {r.get("regionID") for r in bul.get("regions", [])}
-            if not ids & set(ZONE_VALANGHE):
-                continue
-            ratings = bul.get("dangerRatings", [])
-            gmax = max((GRADI.get(r.get("mainValue"), 0) for r in ratings), default=0)
-            parti = []
-            for r in ratings:
-                n = GRADI.get(r.get("mainValue"))
-                if not n:
-                    continue
-                el = r.get("elevation") or {}
-                if el.get("lowerBound"):
-                    q = f"sopra {el['lowerBound']} m"
-                elif el.get("upperBound"):
-                    q = f"sotto {el['upperBound']} m"
-                else:
-                    q = "a tutte le quote"
-                per = {"earlier": " (mattina)", "later": " (pomeriggio)"}.get(r.get("validTimePeriod"), "")
-                parti.append(f"{n} {NOMI_GRADO[n]} {q}{per}")
-            pub = datetime.fromisoformat(bul["publicationTime"].replace("Z", "+00:00")).astimezone(TZ)
-            nome = GIORNI[g.weekday()]
-            out.append({
-                "giorno": f"{nome} {g.day}",
-                "data": g.isoformat(),
-                "max": gmax,
-                "dettaglio": "; ".join(parti) or "n.d.",
-                "pubblicato": fmt_ora(pub),
-                "url": f"https://static.avalanche.report/eaws_bulletins/{g.isoformat()}/{g.isoformat()}-IT-23.json",
-            })
-            break
+        trovati = []  # un bollettino per zona; zone diverse possono avere bollettini diversi
+        for zid, znome in zone.items():
+            for bul in b.get("bulletins", []):
+                if zid in {r.get("regionID") for r in bul.get("regions", [])}:
+                    if not any(x[0] is bul for x in trovati):
+                        trovati.append((bul, [znome]))
+                    else:
+                        next(x for x in trovati if x[0] is bul)[1].append(znome)
+                    break
+        if not trovati:
+            continue
+        parti, gmax, pubs = [], 0, []
+        for bul, nomi in trovati:
+            m, det = descrivi(bul)
+            gmax = max(gmax, m)
+            parti.append((f"{' e '.join(nomi)}: " if len(trovati) > 1 else "") + det)
+            pubs.append(datetime.fromisoformat(bul["publicationTime"].replace("Z", "+00:00")).astimezone(TZ))
+        out.append({
+            "giorno": f"{GIORNI[g.weekday()]} {g.day}",
+            "data": g.isoformat(),
+            "max": gmax,
+            "dettaglio": " · ".join(parti),
+            "pubblicato": fmt_ora(max(pubs)),
+            "url": f"https://static.avalanche.report/eaws_bulletins/{g.isoformat()}/{g.isoformat()}-{regione}.json",
+        })
     if not out:
         raise RuntimeError("nessun bollettino valanghe trovato")
     return out
@@ -316,8 +424,8 @@ def testo(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
 
 
-def impianti():
-    page = get("https://www.skilife.ski/pila/piste-e-impianti/")
+def impianti(c):
+    page = get(f"https://www.skilife.ski/{c['skilife']}/piste-e-impianti/")
     t = testo(page)
 
     def coppia(label):
@@ -357,7 +465,8 @@ def impianti():
         print(f"avviso: elenco impianti {len(aperti)}+{len(chiusi)} diverso dal totale {it}", file=sys.stderr)
 
     neve = re.search(r"Bollettino Neve e Temperature\s+(\d+)\s*cm", t)
-    tele = next((n for n in aperti + chiusi if "aosta" in n.lower()), None)
+    cerca = (c.get("telecabina") or {}).get("cerca")
+    tele = next((n for n in aperti + chiusi if cerca in n.lower()), None) if cerca else None
     return {
         "aperti": ia, "totale": it,
         "piste": {"aperte": pa, "totale": pt},
@@ -371,57 +480,117 @@ def impianti():
 
 
 # ---------- Sintesi: solo dati, nessuna soglia ----------
-def sintesi(imp, val, giorni):
+def sintesi(c, imp, val, giorni):
     frasi = []
     if imp:
-        frasi.append(f"{imp['aperti']} impianti aperti su {imp['totale']}, {imp['piste']['aperte']} piste su {imp['piste']['totale']} (Skilife, {imp['aggiornatoFonte']}).")
+        frasi.append(f"Impianti aperti {imp['aperti']} su {imp['totale']}, piste {imp['piste']['aperte']} su {imp['piste']['totale']} (Skilife, {imp['aggiornatoFonte']}).")
         if imp.get("telecabinaAperta") is not None:
-            frasi.append("Telecabina Aosta-Pila " + ("aperta." if imp["telecabinaAperta"] else "chiusa."))
+            frasi.append(c["telecabina"]["nome"] + (" aperta." if imp["telecabinaAperta"] else " chiusa."))
+    elif not c.get("skilife"):
+        frasi.append("Stato impianti non disponibile in automatico.")
     if val:
         frasi.append("Pericolo valanghe: " + "; ".join(f"{v['giorno']} grado massimo {v['max']}" for v in val) + ".")
     if giorni:
-        frasi.append("Neve prevista a 1.800 m: " + ", ".join(f"{g['giorno']} {g['neveCm']} cm" for g in giorni[:3]) + " (modello Open-Meteo).")
+        quota = f"{c['quota']:,}".replace(",", ".")
+        frasi.append(f"Neve prevista a {quota} m: " + ", ".join(f"{g['giorno']} {g['neveCm']} cm" for g in giorni[:3]) + " (Open-Meteo).")
     return " ".join(frasi)
 
 
-def main():
+def percorso(c, nome):
+    return f"{c['cartella']}/{nome}" if c["cartella"] else nome
+
+
+_CF = {}
+
+
+def cfvda_una_volta(c):
+    if "dato" not in _CF:
+        try:
+            _CF["dato"] = cfvda()
+        except Exception as e:
+            _CF["dato"] = e
+    if isinstance(_CF["dato"], Exception):
+        raise _CF["dato"]
+    return _CF["dato"]
+
+
+def aggiorna(c):
+    out = percorso(c, "data.json")
     try:
-        with open(OUT, encoding="utf-8") as f:
+        with open(out, encoding="utf-8") as f:
             old = json.load(f)
     except Exception:
         old = {}
-
+    fonti = [
+        ("meteo", lambda: meteo(c)),
+        ("meteoEcmwf", lambda: meteo(c, "ecmwf_ifs")),
+        ("meteoCh2", lambda: meteo(c, "meteoswiss_icon_ch2")),
+        ("meteoYr", lambda: meteo_yr(c)),
+        ("valanghe", lambda: valanghe(c)),
+    ]
+    if c.get("cfvda"):
+        fonti.append(("cfvda", lambda: cfvda_una_volta(c)))
+    if c.get("skilife"):
+        fonti.append(("impianti", lambda: impianti(c)))
     errori = []
-    risultati = {}
-    fonti = (("meteo", meteo), ("meteoIcon2i", meteo_icon2i), ("cfvda", cfvda),
-             ("valanghe", valanghe), ("impianti", impianti))
+    r = {}
     for nome, fn in fonti:
         try:
-            risultati[nome] = fn()
-            risultati[nome + "Ora"] = fmt_ora(NOW)
-            risultati[nome + "Errore"] = None
+            r[nome] = fn()
+            r[nome + "Ora"] = fmt_ora(NOW)
+            r[nome + "Errore"] = None
         except Exception as e:
-            print(f"errore {nome}: {e}", file=sys.stderr)
+            print(f"errore {c['id']} {nome}: {e}", file=sys.stderr)
             errori.append(nome)
-            risultati[nome] = old.get(nome)
-            risultati[nome + "Ora"] = old.get(nome + "Ora")
-            risultati[nome + "Errore"] = "Fonte non raggiungibile: mostro il dato precedente" + (
+            r[nome] = old.get(nome)
+            r[nome + "Ora"] = old.get(nome + "Ora")
+            r[nome + "Errore"] = "Fonte non raggiungibile: mostro il dato precedente" + (
                 f" ({old.get(nome + 'Ora')})" if old.get(nome + "Ora") else "")
-
+    r.setdefault("impianti", None)
     prox = prossimo_run()
     data = {
         "aggiornato": fmt_ora(NOW),
         "aggiornatoIso": NOW.isoformat(timespec="seconds"),
         "prossimo": fmt_ora(prox) if prox else "n.d.",
-        "sintesi": sintesi(risultati["impianti"], risultati["valanghe"], risultati["meteo"]),
-        **risultati,
-        "zoneValanghe": list(ZONE_VALANGHE.values()),
+        "impianto": {k: c.get(k) for k in ("id", "nome", "sottotitolo", "zona", "quota", "skilife", "notaImpianti")},
+        "sintesi": sintesi(c, r["impianti"], r["valanghe"], r["meteo"]),
+        **r,
+        "zoneValanghe": list(c["valanghe"]["zone"].values()),
     }
-    with open(OUT, "w", encoding="utf-8") as f:
+    with open(out, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
-    print(f"ok, errori: {errori or 'nessuno'}")
-    # Fallisce solo se tutte le fonti sono giù, così GitHub avvisa via email
-    if len(errori) == len(fonti):
+    print(f"{c['id']}: errori {errori or 'nessuno'}")
+    return data, len(errori) == len(fonti)
+
+
+def scheda_home(c, d):
+    imp = d.get("impianti") or None
+    oggi = NOW.date().isoformat()
+    giorni = [g for g in (d.get("meteo") or []) if g.get("data", "") >= oggi]
+    val = next((v for v in (d.get("valanghe") or []) if v.get("data") == oggi), None)
+    return {
+        "id": c["id"], "nome": c["nome"], "sottotitolo": c.get("sottotitolo"), "zona": c["zona"],
+        "quota": c["quota"], "url": "../" + (c["cartella"] + "/" if c["cartella"] else ""),
+        "impAperti": imp["aperti"] if imp else None, "impTotale": imp["totale"] if imp else None,
+        "pisteAperte": imp["piste"]["aperte"] if imp else None, "pisteTotale": imp["piste"]["totale"] if imp else None,
+        "suolo": imp.get("neveSuoloCm") if imp else None,
+        "impiantiFonte": imp["aggiornatoFonte"] if imp else None,
+        "neve3gg": sum(g.get("neveCm") or 0 for g in giorni[:3]) if giorni else None,
+        "neve7gg": sum(g.get("neveCm") or 0 for g in giorni[:7]) if giorni else None,
+        "valanghe": val["max"] if val else None,
+    }
+
+
+def main():
+    schede, giu = [], []
+    for c in IMPIANTI:
+        d, tutto_giu = aggiorna(c)
+        schede.append(scheda_home(c, d))
+        giu.append(tutto_giu)
+    with open("home/impianti.json", "w", encoding="utf-8") as f:
+        json.dump({"aggiornato": fmt_ora(NOW), "impianti": schede}, f, ensure_ascii=False, indent=1)
+    # Fallisce solo se tutte le fonti di tutti i comprensori sono giù, così GitHub avvisa via email
+    if all(giu):
         sys.exit(1)
 
 

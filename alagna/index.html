@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sci a Alagna: meteo e impianti</title>
+<meta name="description" content="Meteo, impianti e valanghe per sciare a Alagna (Piemonte, Valsesia), con le fonti e l&#x27;ora di ogni dato.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="icon" href="../icon.png">
+<meta name="apple-mobile-web-app-title" content="Alagna">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--mute:#a6a6b0;--vi:#a970ff;--vi2:#2a1748;--line:#26262d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 18px 48px}
+h1,h2,.big{font-family:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;font-stretch:condensed;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,7vw,52px)}
+h2{font-size:28px;margin:44px 0 14px;padding-top:14px;border-top:1px solid var(--line)}
+a{color:var(--vi)}
+p{margin:.4em 0;max-width:70ch}
+.mute{color:var(--mute);font-size:14px}
+.verd{display:inline-block;margin:14px 0 6px;padding:6px 12px;border:2px solid var(--vi);border-radius:8px;font-weight:600}
+.inc{display:inline-block;font-size:13px;font-weight:600;color:var(--vi);border:1px solid var(--vi);border-radius:5px;padding:0 6px;margin-inline-end:6px;white-space:nowrap}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:26px}
+.big{font-size:clamp(64px,16vw,120px);font-weight:700}
+.big small{font-size:.38em;color:var(--mute);font-weight:600}
+.bar{height:12px;background:var(--vi2);border-radius:6px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--vi)}
+.stat{margin-bottom:12px}.stat b{font-size:20px}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+#days{grid-template-columns:1fr}
+.dh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tend{border-style:dashed}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.tabs button{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:1px solid #4a4a55;border-radius:999px;padding:7px 14px;cursor:pointer}
+.tabs a{font-size:15px;border:1px dashed #4a4a55;border-radius:999px;padding:7px 14px;text-decoration:none}
+.nav{display:inline-block;margin-bottom:10px;font-size:15px;text-decoration:none}
+.sub{color:var(--mute);font-size:18px;margin:4px 0 0}
+.noimp{border:1px solid var(--line);border-radius:12px;padding:16px}
+.tabs button[aria-selected="true"]{background:var(--vi);border-color:var(--vi);color:#000;font-weight:600}
+.cfg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+.cfg>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.cfg b{display:block;font-size:17px}
+.fasce{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.fa{border:1px solid var(--line);border-radius:10px;padding:8px 10px;line-height:1.3}
+.fa.wet{border-color:var(--vi);background:var(--vi2)}
+.fa .mute{font-size:13px}.fa .h{white-space:nowrap}
+.fn{white-space:nowrap;font-family:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;font-size:clamp(24px,7vw,30px);font-weight:700;line-height:1.1}
+.fn small{font-size:.55em}
+.fr{font-size:14px;font-weight:600}
+.ft{font-size:18px;font-weight:600;margin-top:2px}
+dialog.dlg{padding:0;border:0;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;background:#000;color:var(--ink)}
+dialog.dlg::backdrop{background:#000}
+.dlgbar{position:sticky;top:0;display:flex;gap:8px;justify-content:flex-end;padding:max(10px,env(safe-area-inset-top)) 12px 10px;background:#000}
+.dlgbar button{font:inherit;font-weight:600;color:var(--ink);background:var(--vi2);border:1px solid var(--vi);border-radius:8px;padding:6px 14px;cursor:pointer}
+.dlgimg{overflow:auto;height:calc(100% - 60px);padding:0 12px 12px}
+.dlgimg img{display:block;width:100%;max-height:100%;object-fit:contain;margin:0 auto;border-radius:10px;background:#F5F4F8}
+dialog.zoom .dlgimg img{width:250%;max-width:none;max-height:none}
+.day{border:1px solid var(--line);border-radius:12px;padding:16px}
+.day h3{margin:0 0 6px;font-size:18px}
+.t{font-family:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;font-size:42px;font-weight:700;line-height:1}
+.t span{color:var(--vi)}
+.snow{display:flex;align-items:center;gap:8px;margin:10px 0 4px;font-weight:600}
+.snow .bar{flex:1;margin:0}
+ul{padding-inline-start:20px;margin:.4em 0}
+li{margin:3px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.src h3{color:var(--vi);font-size:17px;margin:0 0 6px}
+.src li{list-style:none;margin:0 0 8px}.src ul{padding:0}
+.src .mute{display:block}
+footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line)}
+.mappa{display:block;margin:10px 0}.mappa img{display:block;width:100%;height:auto;border-radius:10px;background:#F5F4F8}
+#err{display:none;border:1px solid var(--vi);padding:12px;border-radius:8px}
+.err{color:var(--vi);font-size:14px;margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+<a class="nav" href="../home/">‹ Tutti i comprensori</a>
+<h1>ALAGNA</h1><p class="sub">Monterosa Ski</p>
+<p id="upd" class="mute">Caricamento dei dati…</p>
+<p id="err">Non riesco a caricare i dati. Ricarica la pagina tra qualche minuto.</p>
+<p id="sint"></p>
+
+<section class="hero">
+  <div>
+    <div class="mute">Impianti aperti</div>
+    <div class="big" id="imp"></div>
+    <div class="bar"><i id="impbar"></i></div>
+    <p class="mute" id="impnota"></p><p class="mute">Solo il settore di Alagna, non tutto il Monterosa Ski (Champoluc e Gressoney esclusi).</p>
+  </div>
+  <div>
+    <div class="stat"><div class="mute">Piste aperte</div><b id="piste"></b><div class="bar"><i id="pistebar"></i></div></div>
+    <div class="stat"><div class="mute">Neve al suolo (Skilife, quota non indicata)</div><b id="suolo"></b></div>
+  </div>
+</section>
+
+
+<h2>Precipitazioni e temperature</h2>
+<div class="tabs" role="tablist" aria-label="Fonte delle previsioni">
+  <button type="button" role="tab" data-src="om" aria-selected="true">Open-Meteo</button>
+  <button type="button" role="tab" data-src="ec" aria-selected="false">ECMWF</button>
+  <button type="button" role="tab" data-src="ch" aria-selected="false">MeteoSwiss</button>
+  <button type="button" role="tab" data-src="yr" aria-selected="false">Yr</button>
+  <a href="https://www.3bmeteo.com/meteo/alagna+valsesia" rel="noopener noreferrer" target="_blank">3B Meteo ↗</a>
+</div>
+<p class="mute" id="mInfo"></p>
+<p class="err" id="mErr"></p>
+<div class="days" id="days"></div>
+
+<h2>Valanghe</h2>
+<p class="mute">Bollettino AINEVA Piemonte (Arpa), zone <span id="zone"></span>.</p>
+<p class="err" id="vErr"></p>
+<div class="days" id="val"></div>
+
+<h2>Impianti nel dettaglio</h2>
+<p class="err" id="iErr"></p>
+<div class="cols">
+  <div><div class="mute">Aperti</div><ul id="ap"></ul></div>
+  <div><div class="mute">Chiusi</div><ul id="ch"></ul><div class="mute" style="margin-top:12px">Piste chiuse</div><p id="pc"></p></div>
+</div>
+
+<h2>Fonti</h2>
+<div class="cols src">
+  <div><h3>Meteo</h3><ul>
+    <li><a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo</a><span class="mute" id="srcOm">Scelta automatica dei modelli, ECMWF IFS e MeteoSwiss ICON-CH2. CC BY 4.0</span></li>
+    <li><a href="https://www.yr.no/" rel="noopener noreferrer">MET Norway / Yr</a><span class="mute" id="srcYr">Dati api.met.no, CC BY 4.0</span></li>
+    <li><a href="https://www.3bmeteo.com/meteo/alagna+valsesia" rel="noopener noreferrer">3B Meteo</a><span class="mute">Da consultare a mano (i termini di 3B Meteo non permettono di copiarne i dati)</span></li>
+  </ul></div>
+  <div><h3>Impianti</h3><ul>
+    <li><a href="https://www.skilife.ski/alagna-valsesia/piste-e-impianti/" rel="noopener noreferrer">Skilife, piste e impianti</a><span class="mute" id="srcImp"></span></li>
+    <li><a href="https://monterosaski.eu/en/experiences/check-lifts-situation-real-time-21140" rel="noopener noreferrer">monterosaski.eu, stato impianti (ufficiale)</a><span class="mute">Da consultare a mano</span></li>
+  </ul></div>
+  <div><h3>Neve e valanghe</h3><ul>
+    <li><a href="https://www.aineva.it/" rel="noopener noreferrer">Bollettino valanghe, AINEVA Piemonte (Arpa)</a><span class="mute" id="srcVal"></span></li>
+  </ul></div>
+</div>
+<footer class="mute">
+<p>Pagina aggiornata in automatico otto volte al giorno (circa 0:13, 6:20, 8:37, 9:17, 11:43, 14:13, 17:20 e 20:13; GitHub può ritardare di qualche decina di minuti). I dati vengono copiati dalle fonti senza correzioni. Prima di partire controlla sempre monterosaski.eu e il bollettino valanghe.</p>
+</footer>
+</main>
+<script src="../app.js"></script>
+</body>
+</html>
