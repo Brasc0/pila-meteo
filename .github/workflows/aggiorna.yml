@@ -2,12 +2,15 @@ name: Aggiorna dati Pila
 on:
   schedule:
     # Orari UTC; in inverno (UTC+1) corrispondono in Italia a:
-    # 3:13, 6:20, 8:07, 8:37, 9:07, 9:47 e 17:20
-    - cron: "13 2 * * *"
+    # notte 2:13 e 6:20; giorno 8:37, 9:17, 11:43, 14:13, 17:20, 20:13
+    - cron: "13 1 * * *"
     - cron: "20 5 * * *"
-    - cron: "7,37 7 * * *"
-    - cron: "7,47 8 * * *"
+    - cron: "37 7 * * *"
+    - cron: "17 8 * * *"
+    - cron: "43 10 * * *"
+    - cron: "13 13 * * *"
     - cron: "20 16 * * *"
+    - cron: "13 19 * * *"
   workflow_dispatch:
 # Permessi minimi: solo scrivere data.json in questo repository
 permissions:
