@@ -13,6 +13,7 @@ import html
 import json
 import re
 import sys
+import time
 import urllib.request
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -45,10 +46,17 @@ WMO = {
 }
 
 
-def get(url, timeout=30):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read().decode("utf-8", "replace")
+def get(url, timeout=45, tentativi=3):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "it-IT,it;q=0.9"})
+    for n in range(tentativi):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception as e:
+            print(f"tentativo {n + 1} fallito per {url}: {e}", file=sys.stderr)
+            if n == tentativi - 1:
+                raise
+            time.sleep(10)
 
 
 def fmt_ora(dt):
