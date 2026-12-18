@@ -25,7 +25,7 @@ OUT = "data.json"
 UA = "pila-meteo/1.0 (pagina personale, aggiornamento 3 volte al giorno)"
 
 # Orari dei run (ora italiana), devono corrispondere al cron del workflow
-ORARI = [(6, 20), (9, 0), (17, 20)]
+ORARI = [(6, 20), (9, 7), (17, 20)]
 
 LAT, LON, QUOTA = 45.734, 7.317, 1800
 ZONE_VALANGHE = {
@@ -114,10 +114,10 @@ def meteo():
         neve_cm = round(d["daily"]["snowfall_sum"][i] or 0)
         cielo = WMO.get(d["daily"]["weather_code"][i], "n.d.")
         if quando:
-            descr = f"{cielo}. Neve soprattutto: {', '.join(quando)}"
+            descr = f"Neve soprattutto: {', '.join(quando)}. Fenomeno più intenso: {cielo.lower()}"
         else:
-            descr = cielo
-        nome = "Oggi" if i == 0 else ("Domani" if i == 1 else GIORNI[dt.weekday()])
+            descr = f"Fenomeno più intenso: {cielo.lower()}"
+        nome = GIORNI[dt.weekday()]
         giorni.append({
             "giorno": f"{nome} {dt.day}",
             "min": round(d["daily"]["temperature_2m_min"][i]),
@@ -227,38 +227,31 @@ def impianti():
     if len(aperti) + len(chiusi) != it:
         print(f"avviso: elenco impianti {len(aperti)}+{len(chiusi)} diverso dal totale {it}", file=sys.stderr)
 
+    neve = re.search(r"Bollettino Neve e Temperature\s+(\d+)\s*cm", t)
     tele = next((n for n in aperti + chiusi if "aosta" in n.lower()), None)
     return {
         "aperti": ia, "totale": it,
         "piste": {"aperte": pa, "totale": pt},
         "listaAperti": aperti, "listaChiusi": chiusi,
         "pisteChiuse": piste_chiuse,
+        "neveSuoloCm": int(neve.group(1)) if neve else None,
         "telecabinaAperta": (tele in aperti) if tele else None,
         "aggiornatoFonte": fmt_ora(agg) if agg else "ora non indicata",
         "vecchio": bool(agg and NOW - agg > timedelta(hours=20)),
     }
 
 
-# ---------- Sintesi con regole fisse ----------
+# ---------- Sintesi: solo dati, nessuna soglia ----------
 def sintesi(imp, val, giorni):
     frasi = []
     if imp:
-        n = imp["aperti"]
-        ok = "rispettato" if n >= 10 else "NON rispettato"
-        frasi.append(f"{n} impianti aperti su {imp['totale']}: criterio dei 10 {ok}.")
-        if imp.get("telecabinaAperta") is False:
-            frasi.append("Telecabina Aosta-Pila segnata chiusa.")
-        if imp.get("vecchio"):
-            frasi.append(f"Attenzione: dato impianti di {imp['aggiornatoFonte']}, non di oggi.")
+        frasi.append(f"{imp['aperti']} impianti aperti su {imp['totale']}, {imp['piste']['aperte']} piste su {imp['piste']['totale']} (Skilife, {imp['aggiornatoFonte']}).")
+        if imp.get("telecabinaAperta") is not None:
+            frasi.append("Telecabina Aosta-Pila " + ("aperta." if imp["telecabinaAperta"] else "chiusa."))
     if val:
-        peggiore = max(v["max"] for v in val)
-        if peggiore >= 3:
-            frasi.append(f"Pericolo valanghe {peggiore} nei prossimi giorni: secondo i tuoi criteri si rimanda.")
-        else:
-            frasi.append(f"Pericolo valanghe massimo {peggiore} ({NOMI_GRADO.get(peggiore, 'n.d.')}), sotto la soglia di 3.")
+        frasi.append("Pericolo valanghe: " + "; ".join(f"{v['giorno']} grado massimo {v['max']}" for v in val) + ".")
     if giorni:
-        tot = sum(g["neveCm"] for g in giorni[:3])
-        frasi.append(f"Neve prevista a 1.800 m nei prossimi 3 giorni: circa {tot} cm (modello Open-Meteo).")
+        frasi.append("Neve prevista a 1.800 m: " + ", ".join(f"{g['giorno']} {g['neveCm']} cm" for g in giorni[:3]) + " (modello Open-Meteo).")
     return " ".join(frasi)
 
 

@@ -1,9 +1,9 @@
 name: Aggiorna dati Pila
 on:
   schedule:
-    # Orari UTC: in inverno corrispondono a 6:20, 9:00 e 17:20 ora italiana
+    # Orari UTC: in inverno corrispondono a 6:20, 9:07 e 17:20 ora italiana
     - cron: "20 5 * * *"
-    - cron: "0 8 * * *"
+    - cron: "7 8 * * *"
     - cron: "20 16 * * *"
   workflow_dispatch:
 permissions:
