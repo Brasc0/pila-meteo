@@ -2,8 +2,8 @@ name: Aggiorna dati Pila
 on:
   schedule:
     # Orari UTC; in inverno (UTC+1) corrispondono in Italia a:
-    # notte 2:13 e 6:20; giorno 8:37, 9:17, 11:43, 14:13, 17:20, 20:13
-    - cron: "13 1 * * *"
+    # notte 0:13 e 6:20; giorno 8:37, 9:17, 11:43, 14:13, 17:20, 20:13
+    - cron: "13 23 * * *"
     - cron: "20 5 * * *"
     - cron: "37 7 * * *"
     - cron: "17 8 * * *"
