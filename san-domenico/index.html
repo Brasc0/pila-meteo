@@ -36,7 +36,9 @@ p{margin:.4em 0;max-width:70ch}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
 .tabs button{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:1px solid #4a4a55;border-radius:999px;padding:7px 14px;cursor:pointer}
 .tabs a{font-size:15px;border:1px dashed #4a4a55;border-radius:999px;padding:7px 14px;text-decoration:none}
-.nav{display:inline-block;margin-bottom:10px;font-size:15px;text-decoration:none}
+.topbar{display:flex;justify-content:space-between;gap:10px;margin-bottom:14px}
+.topbar a{font-size:15px;font-weight:600;text-decoration:none;border:1px solid var(--vi);border-radius:999px;padding:6px 14px}
+html{scroll-behavior:smooth}#fonti{scroll-margin-top:12px}
 .sub{color:var(--mute);font-size:18px;margin:4px 0 0}
 .noimp{border:1px solid var(--line);border-radius:12px;padding:16px}
 .tabs button[aria-selected="true"]{background:var(--vi);border-color:var(--vi);color:#000;font-weight:600}
@@ -78,7 +80,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line)}
 </head>
 <body>
 <main>
-<a class="nav" href="../home/">‹ Tutti i comprensori</a>
+<nav class="topbar" aria-label="Navigazione"><a href="../home/">‹ Tutti i comprensori</a><a href="#fonti">Fonti ↓</a></nav>
 <h1>SAN DOMENICO</h1>
 <p id="upd" class="mute">Caricamento dei dati…</p>
 <p id="err">Non riesco a caricare i dati. Ricarica la pagina tra qualche minuto.</p>
@@ -103,7 +105,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line)}
 <p class="err" id="vErr"></p>
 <div class="days" id="val"></div>
 
-<h2>Fonti</h2>
+<h2 id="fonti">Fonti</h2>
 <div class="cols src">
   <div><h3>Meteo</h3><ul>
     <li><a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo</a><span class="mute" id="srcOm">Scelta automatica dei modelli, ECMWF IFS e MeteoSwiss ICON-CH2. CC BY 4.0</span></li>

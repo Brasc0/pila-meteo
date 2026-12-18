@@ -94,12 +94,11 @@ def pagina(c):
              '  <div><h3>Neve e valanghe</h3><ul>\n' + val + '  </ul></div>\n</div>')
     nome = c["nome"]
     sotto = f'<p class="sub">{e(c["sottotitolo"])}</p>' if c.get("sottotitolo") else ""
-    nav = "" if not c["cartella"] else '<a class="nav" href="../home/">‹ Tutti i comprensori</a>\n'
     sost = {
         "{{TITOLO}}": e(f"Sci a {nome}: meteo e impianti"),
         "{{DESCR}}": e(f"Meteo, impianti e valanghe per sciare a {nome} ({c['zona']}), con le fonti e l'ora di ogni dato."),
         "{{BASE}}": base, "{{NOME}}": e(nome), "{{NOME_MAIUSC}}": e(nome.upper()),
-        "{{SOTTOTITOLO}}": sotto, "{{NAV}}": nav, "{{HERO}}": hero, "{{TABS}}": "\n".join(tabs),
+        "{{SOTTOTITOLO}}": sotto, "{{HERO}}": hero, "{{TABS}}": "\n".join(tabs),
         "{{VAL_ENTE}}": e(v["ente"]), "{{VAL_IPOTESI}}": " (zone scelte per vicinanza, da confermare)" if v.get("ipotesi") else "",
         "{{PIANTINA}}": PIANTINA if c.get("piantina") else "", "{{DETTAGLIO}}": dettaglio,
         "{{FONTI}}": fonti, "{{UFF_NOME}}": e(uff["url"].split("/")[2].replace("www.", "")),
