@@ -32,6 +32,9 @@ p{margin:.4em 0}
 .bar{height:8px;background:var(--vi2);border-radius:4px;overflow:hidden;margin-top:5px}
 .bar i{display:block;height:100%;background:var(--vi)}
 .no{font-size:15px;color:var(--mute);line-height:1.3;margin-top:4px}
+.lbl{color:var(--mute);font-size:14px;line-height:1.3}.lbl .q{white-space:nowrap}
+.dt{font-size:14px;line-height:1.3;margin-top:3px}
+.v4{font-size:20px;font-weight:800;text-transform:uppercase;border:2px solid var(--vi);border-radius:6px;padding:0 6px;display:inline-block}
 footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line)}
 .topbar{display:flex;justify-content:flex-end;margin-bottom:14px}
 .topbar a{font-size:15px;font-weight:600;text-decoration:none;border:1px solid var(--vi);border-radius:999px;padding:6px 14px}
@@ -48,7 +51,7 @@ h2.sez{font-size:28px;margin:44px 0 14px;padding-top:14px;border-top:1px solid v
 <h1>SCI</h1>
 <p id="upd" class="mute">Caricamento dei dati…</p>
 <p id="err">Non riesco a caricare i dati. Ricarica la pagina tra qualche minuto.</p>
-<div class="list" id="list"></div>
+<div class="list" id="list"><div class="card mute">Caricamento dei comprensori…</div></div>
 <h2 class="sez" id="fonti">Fonti</h2>
 <div class="cols src">
   <div><h3>Meteo</h3><ul>
@@ -59,7 +62,7 @@ h2.sez{font-size:28px;margin:44px 0 14px;padding-top:14px;border-top:1px solid v
   </ul></div>
   <div><h3>Impianti</h3><ul>
     <li><a href="https://www.skilife.ski/" rel="noopener noreferrer">Skilife</a><span class="mute">Pila, Cervinia e Monterosa Ski (Alagna, Gressoney, Champoluc)</span></li>
-    <li><a href="https://www.bormioski.eu/en/skiing/ski-area/info-lifts-and-slopes/" rel="noopener noreferrer">bormioski.eu</a><span class="mute">Bormio, pagina ufficiale</span></li>
+    <li><a href="https://www.bormioski.eu/info-impianti-e-piste/" rel="noopener noreferrer">bormioski.eu</a><span class="mute">Bormio, pagina ufficiale</span></li>
     <li><a href="https://www.san-domenico.com/inverno/info-live/situazione-impianti/" rel="noopener noreferrer">san-domenico.com</a><span class="mute">San Domenico, pagina ufficiale</span></li>
   </ul></div>
   <div><h3>Neve e valanghe</h3><ul>
@@ -67,7 +70,7 @@ h2.sez{font-size:28px;margin:44px 0 14px;padding-top:14px;border-top:1px solid v
   </ul></div>
 </div>
 <p class="mute">Ogni pagina ha l'elenco completo delle sue fonti, con l'ora di ogni dato.</p>
-<footer class="mute"><p>Tocca un comprensorio per la pagina completa: meteo da più fonti, valanghe, impianti e fonti. Neve prevista secondo Open-Meteo alla quota indicata; pericolo valanghe di oggi, grado massimo delle zone vicine. Dati copiati dalle fonti senza correzioni, aggiornati in automatico otto volte al giorno.</p></footer>
+<footer class="mute"><p>Tocca un comprensorio per la pagina completa: meteo da più fonti, valanghe, impianti e fonti. Impianti e piste: Skilife per Pila, Cervinia e Monterosa Ski, pagine ufficiali per Bormio e San Domenico (queste due non indicano l'ora del dato). Neve prevista: Open-Meteo alla quota indicata, sommata per giorni dalle 6 alle 6 a partire dall'ora dell'aggiornamento. Valanghe oggi: grado più alto tra le zone vicine. Dati copiati dalle fonti senza correzioni, aggiornati in automatico otto volte al giorno.</p></footer>
 </main>
 <script src="home.js"></script>
 </body>

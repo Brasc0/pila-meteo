@@ -76,6 +76,15 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line)}
 .mappa{display:block;margin:10px 0}.mappa img{display:block;width:100%;height:auto;border-radius:10px;background:#F5F4F8}
 #err{display:none;border:1px solid var(--vi);padding:12px;border-radius:8px}
 .err{color:var(--vi);font-size:14px;margin:4px 0}
+.ora{font-size:16px;margin:6px 0 2px;line-height:1.4}
+.attiva{font-weight:700;color:var(--vi);margin:0 0 4px}
+.tabs button[aria-selected="true"]::before{content:"✓ "}
+.tabs button{min-height:40px}
+.fa.off{opacity:.55}.fp{font-size:15px;margin-top:4px}
+.fin{font-size:13px;margin:0 0 4px}
+.h{white-space:nowrap}
+.t em{font-style:normal;font-size:.5em;color:var(--ink);margin-inline-start:6px}
+.day.alto{border:3px solid var(--vi)}.day.alto .t{font-size:56px}.day.alto .t em{text-transform:uppercase;font-weight:800}
 </style>
 </head>
 <body>
@@ -85,17 +94,18 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line)}
 <p id="upd" class="mute">Caricamento dei dati…</p>
 <p id="err">Non riesco a caricare i dati. Ricarica la pagina tra qualche minuto.</p>
 <p id="sint"></p>
+<p id="sintM"></p>
 
 <section class="hero">
   <div>
     <div class="mute">Impianti aperti</div>
-    <div class="big" id="imp"></div>
+    <div class="big" id="imp">…</div>
     <div class="bar"><i id="impbar"></i></div>
-    <p class="mute" id="impnota"></p><p class="mute">Solo il lato italiano (Breuil-Cervinia), senza Zermatt.</p>
+    <p id="impnota" class="ora">Caricamento…</p><p class="mute">Ambito impianti e piste: Solo il lato italiano (Breuil-Cervinia), senza Zermatt.</p>
   </div>
   <div>
-    <div class="stat"><div class="mute">Piste aperte</div><b id="piste"></b><div class="bar"><i id="pistebar"></i></div></div>
-    <div class="stat"><div class="mute">Neve al suolo (dichiarata dal comprensorio, quota non indicata)</div><b id="suolo"></b></div>
+    <div class="stat"><div class="mute">Piste aperte</div><b id="piste">…</b><div class="bar"><i id="pistebar"></i></div></div>
+    <div class="stat"><div class="mute">Neve al suolo (dichiarata dal comprensorio, quota non indicata)</div><b id="suolo">…</b></div>
   </div>
 </section>
 
@@ -109,14 +119,15 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line)}
   <button type="button" role="tab" data-src="cf" aria-selected="false">Regione VdA</button>
   <a href="https://www.3bmeteo.com/meteo/breuilcervinia" rel="noopener noreferrer" target="_blank">3B Meteo ↗</a>
 </div>
+<p class="attiva" id="attiva" aria-live="polite"></p>
 <p class="mute" id="mInfo"></p>
 <p class="err" id="mErr"></p>
-<div class="days" id="days"></div>
+<div class="days" id="days"><div class="day mute">Caricamento delle previsioni…</div></div>
 
 <h2>Valanghe</h2>
-<p class="mute">Bollettino AINEVA Valle d&#x27;Aosta, zone <span id="zone"></span>.</p>
+<p class="mute">Bollettino AINEVA Valle d&#x27;Aosta. Zone che toccano piste e impianti: <span id="zone"></span>. Il numero grande è il grado più alto tra queste zone, non per forza quello di ogni pista: i dettagli per zona e quota sono sotto e nel <a href="https://bollettinovalanghe.regione.vda.it/home" rel="noopener noreferrer">bollettino ufficiale</a>. <span id="zNota"></span></p>
 <p class="err" id="vErr"></p>
-<div class="days" id="val"></div>
+<div class="days" id="val"><div class="day mute">Caricamento del bollettino…</div></div>
 
 <h2>Piantina delle piste</h2>
 <p class="mute">Tocca la piantina per aprirla a schermo intero (Esc o "Chiudi" per uscire). Sul telefono puoi ingrandirla con due dita.</p>

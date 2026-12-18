@@ -14,14 +14,14 @@ e = html.escape
 HERO_SKILIFE = """<section class="hero">
   <div>
     <div class="mute">Impianti aperti</div>
-    <div class="big" id="imp"></div>
+    <div class="big" id="imp">…</div>
     <div class="bar"><i id="impbar"></i></div>
-    <p class="mute" id="impnota"></p>
+    <p id="impnota" class="ora">Caricamento…</p>
   </div>
   <div>
-    <div class="stat"><div class="mute">Piste aperte</div><b id="piste"></b><div class="bar"><i id="pistebar"></i></div></div>
-    <div class="stat"><div class="mute">Neve al suolo (dichiarata dal comprensorio, quota non indicata)</div><b id="suolo"></b></div>
-    <div class="stat"><div class="mute">Telecabina Aosta-Pila</div><b id="tele"></b><p class="mute">Orario stagione 8:15-17:30, impianti in quota fino a 16:30-16:45.</p></div>
+    <div class="stat"><div class="mute">Piste aperte</div><b id="piste">…</b><div class="bar"><i id="pistebar"></i></div></div>
+    <div class="stat"><div class="mute">Neve al suolo (dichiarata dal comprensorio, quota non indicata)</div><b id="suolo">…</b></div>
+    <div class="stat"><div class="mute">Telecabina Aosta-Pila</div><b id="tele">…</b><p class="mute">Orario stagione 8:15-17:30, impianti in quota fino a 16:30-16:45.</p></div>
   </div>
 </section>
 
@@ -72,12 +72,12 @@ def pagina(c):
     if c.get("skilife") or c.get("impiantiUfficiali"):
         hero = HERO_SKILIFE
         t = c.get("telecabina")
-        tele = (f'    <div class="stat"><div class="mute">{e(t["nome"])}</div><b id="tele"></b>'
+        tele = (f'    <div class="stat"><div class="mute">{e(t["nome"])}</div><b id="tele">…</b>'
                 f'<p class="mute">{e(t["nota"])}</p></div>\n') if t else ""
         hero = hero.replace(TELE_ORIG, tele)
         if c.get("notaImpianti"):
-            hero = hero.replace('<p class="mute" id="impnota"></p>',
-                                f'<p class="mute" id="impnota"></p><p class="mute">{e(c["notaImpianti"])}</p>')
+            hero = hero.replace('<p id="impnota" class="ora">Caricamento…</p>',
+                                f'<p id="impnota" class="ora">Caricamento…</p><p class="mute">Ambito impianti e piste: {e(c["notaImpianti"])}</p>')
         dettaglio = DETTAGLIO
     else:
         hero = (f'<section class="hero"><div class="noimp"><div class="mute">Impianti e piste</div>'
@@ -120,7 +120,7 @@ def pagina(c):
         "{{DESCR}}": e(f"Meteo, impianti e valanghe per sciare a {nome} ({c['zona']}), con le fonti e l'ora di ogni dato."),
         "{{BASE}}": base, "{{NOME}}": e(nome), "{{NOME_MAIUSC}}": e(nome.upper()),
         "{{SOTTOTITOLO}}": sotto, "{{HERO}}": hero, "{{TABS}}": "\n".join(tabs),
-        "{{VAL_ENTE}}": e(v["ente"]), "{{VAL_IPOTESI}}": " (zone scelte per vicinanza, da confermare)" if v.get("ipotesi") else "",
+        "{{VAL_ENTE}}": e(v["ente"]), "{{VAL_LINK}}": e(v["link"]), "{{VAL_IPOTESI}}": " (zone scelte per vicinanza, da confermare)" if v.get("ipotesi") else "",
         "{{PIANTINA}}": piantina(c) if c.get("piantina") and os.path.exists(c["cartella"] + "/piantina.svg") else "", "{{DETTAGLIO}}": dettaglio,
         "{{FONTI}}": fonti, "{{UFF_NOME}}": e(uff["url"].split("/")[2].replace("www.", "")),
     }
@@ -132,7 +132,7 @@ def pagina(c):
         f.write(out)
 
 
-TELE_ORIG = """    <div class="stat"><div class="mute">Telecabina Aosta-Pila</div><b id="tele"></b><p class="mute">Orario stagione 8:15-17:30, impianti in quota fino a 16:30-16:45.</p></div>
+TELE_ORIG = """    <div class="stat"><div class="mute">Telecabina Aosta-Pila</div><b id="tele">…</b><p class="mute">Orario stagione 8:15-17:30, impianti in quota fino a 16:30-16:45.</p></div>
 """
 
 if __name__ == "__main__":

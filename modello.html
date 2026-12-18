@@ -76,6 +76,15 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line)}
 .mappa{display:block;margin:10px 0}.mappa img{display:block;width:100%;height:auto;border-radius:10px;background:#F5F4F8}
 #err{display:none;border:1px solid var(--vi);padding:12px;border-radius:8px}
 .err{color:var(--vi);font-size:14px;margin:4px 0}
+.ora{font-size:16px;margin:6px 0 2px;line-height:1.4}
+.attiva{font-weight:700;color:var(--vi);margin:0 0 4px}
+.tabs button[aria-selected="true"]::before{content:"✓ "}
+.tabs button{min-height:40px}
+.fa.off{opacity:.55}.fp{font-size:15px;margin-top:4px}
+.fin{font-size:13px;margin:0 0 4px}
+.h{white-space:nowrap}
+.t em{font-style:normal;font-size:.5em;color:var(--ink);margin-inline-start:6px}
+.day.alto{border:3px solid var(--vi)}.day.alto .t{font-size:56px}.day.alto .t em{text-transform:uppercase;font-weight:800}
 </style>
 </head>
 <body>
@@ -85,18 +94,20 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line)}
 <p id="upd" class="mute">Caricamento dei dati…</p>
 <p id="err">Non riesco a caricare i dati. Ricarica la pagina tra qualche minuto.</p>
 <p id="sint"></p>
+<p id="sintM"></p>
 
 {{HERO}}
 <h2>Precipitazioni e temperature</h2>
 {{TABS}}
+<p class="attiva" id="attiva" aria-live="polite"></p>
 <p class="mute" id="mInfo"></p>
 <p class="err" id="mErr"></p>
-<div class="days" id="days"></div>
+<div class="days" id="days"><div class="day mute">Caricamento delle previsioni…</div></div>
 
 <h2>Valanghe</h2>
-<p class="mute">Bollettino {{VAL_ENTE}}, zone <span id="zone"></span>{{VAL_IPOTESI}}.</p>
+<p class="mute">Bollettino {{VAL_ENTE}}. Zone che toccano piste e impianti: <span id="zone"></span>{{VAL_IPOTESI}}. Il numero grande è il grado più alto tra queste zone, non per forza quello di ogni pista: i dettagli per zona e quota sono sotto e nel <a href="{{VAL_LINK}}" rel="noopener noreferrer">bollettino ufficiale</a>. <span id="zNota"></span></p>
 <p class="err" id="vErr"></p>
-<div class="days" id="val"></div>
+<div class="days" id="val"><div class="day mute">Caricamento del bollettino…</div></div>
 
 {{PIANTINA}}{{DETTAGLIO}}<h2 id="fonti">Fonti</h2>
 {{FONTI}}

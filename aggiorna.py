@@ -85,93 +85,172 @@ def prossimo_run():
 # ---------- Meteo ----------
 GIORNI_METEO = 7
 GIORNI_AFFIDABILI = 4  # dal 5° giorno in poi la previsione è segnata come tendenza
-FASCE = (("Mattina", "6-12"), ("Pomeriggio", "12-18"), ("Notte", "18-6"))
+# Finestra di un giorno: dalle 6 del giorno alle 6 del giorno dopo, divisa in tre fasce.
+# Il totale del giorno è la somma delle tre fasce (stessa finestra), per neve e pioggia.
+FASCE = (("Mattina", "6-12", 6, 12), ("Pomeriggio", "12-18", 12, 18), ("Notte", "18-6", 18, 30))
+NEVE_CM_PER_MM = 0.7  # stesso rapporto usato da Open-Meteo (cm di neve = mm d'acqua x 0,7)
 
 
-def fascia_di(day, t):
-    """Indice della fascia (0 mattina, 1 pomeriggio, 2 notte) a cui appartiene l'ora t per il giorno day.
-    La notte va dalle 18 alle 6 del giorno dopo."""
-    d, h = t[:10], int(t[11:13])
-    if d == day:
-        return 0 if 6 <= h < 12 else 1 if 12 <= h < 18 else 2 if h >= 18 else None
-    if d == (datetime.fromisoformat(day) + timedelta(days=1)).date().isoformat() and h < 6:
-        return 2
-    return None
+def ora_intera(dt):
+    return dt.replace(minute=0, second=0, microsecond=0)
 
 
-def meteo(c, modello=None):
+def aggrega_giorno(day, periodi, istanti, adesso, indice=0):
+    """Aggrega su una finestra 6-6 i dati di una fonte.
+
+    periodi: dict con inizio (datetime locale), ore (durata), neve (cm), pioggia (mm), prob (% o None),
+             codice (WMO o None), raffica (km/h o None). Le quantità di un periodo di più ore sono
+             divise in parti uguali sulle singole ore (approssimazione per i blocchi di 6 ore di Yr).
+    istanti: dict con t (datetime locale), temp, zero (valori istantanei).
+    adesso:  ora dell'aggiornamento; le ore precedenti a quella in corso non vengono contate,
+             così "oggi" vuol dire per tutte le fonti "dall'ora dell'aggiornamento in poi".
+    Restituisce None se nella finestra non c'è nessun dato.
+    """
+    d0 = datetime.fromisoformat(day).replace(tzinfo=TZ)
+    taglio = ora_intera(adesso)
+    fasce = []
+    for nome, ore_txt, h0, h1 in FASCE:
+        fasce.append({"nome": nome, "ore": ore_txt, "inizio": d0 + timedelta(hours=h0), "fine": d0 + timedelta(hours=h1),
+                      "neve": 0.0, "pioggia": 0.0, "prob": [], "temp": [], "coperte": 0, "codici": [], "raffiche": []})
+    for p in periodi:
+        n = max(1, int(p["ore"]))
+        for k in range(n):
+            s = p["inizio"] + timedelta(hours=k)
+            if s < taglio:
+                continue
+            for f in fasce:
+                if f["inizio"] <= s < f["fine"]:
+                    f["neve"] += (p["neve"] or 0) / n
+                    f["pioggia"] += (p["pioggia"] or 0) / n
+                    f["coperte"] += 1
+                    if p.get("prob") is not None:
+                        f["prob"].append(p["prob"])
+                    if p.get("codice") is not None:
+                        f["codici"].append(p["codice"])
+                    if p.get("raffica") is not None:
+                        f["raffiche"].append(p["raffica"])
+                    break
+    for i in istanti:
+        if i["t"] < taglio:
+            continue
+        for f in fasce:
+            if f["inizio"] <= i["t"] < f["fine"] and i.get("temp") is not None:
+                f["temp"].append(i["temp"])
+                break
+    if not any(f["coperte"] for f in fasce):
+        return None
+    # Zero termico: ore 6-18 del giorno; se sono già passate (oggi sera) le ore che restano nella finestra.
+    z_da, z_a = max(taglio, d0 + timedelta(hours=6)), d0 + timedelta(hours=18)
+    zero_ore = "6-18"
+    if z_da >= z_a:
+        z_da, z_a = taglio, d0 + timedelta(hours=30)
+        zero_ore = f"dalle {taglio.hour} alle 6"
+    elif z_da > d0 + timedelta(hours=6):
+        zero_ore = f"{z_da.hour}-18"
+    zeri = [i["zero"] for i in istanti if i.get("zero") is not None and z_da <= i["t"] < z_a]
+    temps = [t for f in fasce for t in f["temp"]]
+    codici = [x for f in fasce for x in f["codici"]]
+    raffiche = [x for f in fasce for x in f["raffiche"]]
+    out_fasce = []
+    for f in fasce:
+        attese = int((f["fine"] - max(f["inizio"], taglio)).total_seconds() // 3600)
+        if f["fine"] <= taglio:
+            stato, da = "passata", None
+        elif f["inizio"] < taglio:
+            stato, da = "parziale", taglio.hour
+        elif f["coperte"] >= attese:
+            stato, da = "intera", None
+        elif f["coperte"] == 0:
+            stato, da = "mancante", None
+        else:
+            stato, da = "incompleta", None
+        dati = stato not in ("passata", "mancante")
+        out_fasce.append({
+            "nome": f["nome"], "ore": f["ore"], "stato": stato, "dalle": da, "oreConDati": f["coperte"],
+            "oreAttese": attese if stato != "passata" else 0,
+            "neveCm": round(f["neve"], 1) if dati else None,
+            "neveTracce": dati and 0 < f["neve"] < 0.05,
+            "pioggiaMm": round(f["pioggia"], 1) if dati else None,
+            "probabilita": max(f["prob"]) if dati and f["prob"] else None,
+            "tMedia": round(sum(f["temp"]) / len(f["temp"])) if dati and f["temp"] else None,
+        })
+    # Il totale del giorno è la somma delle fasce già arrotondate: così coincide con quello che si legge.
+    neve = sum(f["neveCm"] or 0 for f in out_fasce)
+    neve_grezza = sum(f["neve"] for f in fasce)
+    pioggia = sum(f["pioggiaMm"] or 0 for f in out_fasce)
+    codice = max(codici) if codici else None
+    cielo = WMO.get(codice, "n.d.") if codice is not None else "n.d."
+    quando = [f["nome"].lower() for f in out_fasce if (f["neveCm"] or 0) >= 0.5]
+    descr = (f"Neve soprattutto: {', '.join(quando)}. " if quando else "") + f"Fenomeno più intenso: {cielo.lower()}"
+    if zeri:
+        z0, z1 = round(min(zeri), -2), round(max(zeri), -2)
+        zero = f"{z0:.0f} m" if z0 == z1 else f"{z0:.0f}-{z1:.0f} m"
+    else:
+        zero = None
+    oggi = d0.date() == adesso.date()
+    return {
+        "giorno": f"{GIORNI[d0.weekday()]} {d0.day}",
+        "data": day,
+        "finestra": f"dalle {taglio.hour}:00 di oggi alle 6 di domani" if oggi and taglio > d0 + timedelta(hours=6)
+                    else f"dalle 6 di {GIORNI[d0.weekday()].lower()} alle 6 del giorno dopo",
+        "oggiDaAdesso": oggi and taglio > d0 + timedelta(hours=6),
+        "codice": codice,
+        "min": round(min(temps)) if temps else None,
+        "max": round(max(temps)) if temps else None,
+        "neveCm": round(neve, 1),
+        "neveTracce": round(neve, 1) == 0 and neve_grezza > 0,
+        "pioggiaMm": round(pioggia, 1),
+        "neve": descr,
+        "zero": zero,
+        "zeroOre": zero_ore if zero else None,
+        "raffiche": round(max(raffiche)) if raffiche else None,
+        "tendenza": indice >= GIORNI_AFFIDABILI,
+        "fasce": out_fasce,
+    }
+
+
+def giorni_da(periodi, istanti, adesso, primo_giorno=None):
+    """Applica aggrega_giorno ai giorni da oggi (o primo_giorno) in avanti."""
+    g0 = primo_giorno or adesso.date()
+    out = []
+    for i in range(GIORNI_METEO):
+        day = (g0 + timedelta(days=i)).isoformat()
+        g = aggrega_giorno(day, periodi, istanti, adesso, i)
+        if g:
+            out.append(g)
+    return out
+
+
+def periodi_openmeteo(hourly):
+    """Open-Meteo: neve, pioggia, rovesci, probabilità, raffiche e codice si riferiscono all'ora precedente
+    l'orario indicato; temperatura e zero termico sono istantanei all'orario indicato."""
+    periodi, istanti = [], []
+    for i, t in enumerate(hourly["time"]):
+        fine = datetime.fromisoformat(t).replace(tzinfo=TZ)
+        neve = hourly["snowfall"][i]
+        if hourly["temperature_2m"][i] is not None or hourly["freezing_level_height"][i] is not None:
+            istanti.append({"t": fine, "temp": hourly["temperature_2m"][i], "zero": hourly["freezing_level_height"][i]})
+        if neve is None:
+            continue  # ora senza dato (oltre l'orizzonte del modello): non conta come 0
+        pioggia = (hourly["rain"][i] or 0) + (hourly.get("showers", [None] * (i + 1))[i] or 0)
+        periodi.append({"inizio": fine - timedelta(hours=1), "ore": 1, "neve": neve or 0, "pioggia": pioggia,
+                        "prob": hourly["precipitation_probability"][i],
+                        "codice": hourly["weather_code"][i], "raffica": hourly["wind_gusts_10m"][i]})
+    return periodi, istanti
+
+
+def meteo(c, modello=None, adesso=None):
     # Un giorno in più per avere anche la notte dell'ultimo giorno mostrato
     url = (
         "https://api.open-meteo.com/v1/forecast"
         f"?latitude={c['lat']}&longitude={c['lon']}&elevation={c['quota']}"
-        "&daily=temperature_2m_min,temperature_2m_max,snowfall_sum,precipitation_sum,"
-        "weather_code,wind_gusts_10m_max"
-        "&hourly=snowfall,rain,precipitation_probability,temperature_2m,freezing_level_height"
+        "&hourly=snowfall,rain,showers,precipitation_probability,temperature_2m,freezing_level_height,"
+        "weather_code,wind_gusts_10m"
         f"&timezone=Europe%2FRome&forecast_days={GIORNI_METEO + 1}"
         + (f"&models={modello}" if modello else "")
     )
-    d = json.loads(get(url))
-    hourly = d["hourly"]
-    ore = list(zip(hourly["time"], hourly["snowfall"], hourly["freezing_level_height"],
-                   hourly["rain"], hourly["precipitation_probability"], hourly["temperature_2m"]))
-    giorni = []
-    for i, day in enumerate(d["daily"]["time"][:GIORNI_METEO]):
-        if d["daily"]["temperature_2m_min"][i] is None:
-            continue  # oltre l'orizzonte del modello (ICON-CH2 arriva a circa 5 giorni)
-        dt = datetime.fromisoformat(day)
-        fasce = {"mattina": 0.0, "pomeriggio": 0.0, "sera": 0.0}
-        zeri = []
-        per_fascia = [{"neve": 0.0, "pioggia": 0.0, "prob": [], "temp": []} for _ in FASCE]
-        for t, s, z, r, pr, tt in ore:
-            k = fascia_di(day, t)
-            if k is not None:
-                f = per_fascia[k]
-                f["neve"] += s or 0
-                f["pioggia"] += r or 0
-                if pr is not None:
-                    f["prob"].append(pr)
-                if tt is not None:
-                    f["temp"].append(tt)
-            if not t.startswith(day):
-                continue
-            h = int(t[11:13])
-            if 6 <= h < 12:
-                fasce["mattina"] += s or 0
-            elif 12 <= h < 18:
-                fasce["pomeriggio"] += s or 0
-            elif h >= 18:
-                fasce["sera"] += s or 0
-            if 6 <= h < 18 and z is not None:
-                zeri.append(z)
-        quando = [k for k, v in fasce.items() if v >= 0.5]
-        neve_cm = round(d["daily"]["snowfall_sum"][i] or 0)
-        cielo = WMO.get(d["daily"]["weather_code"][i], "n.d.")
-        if quando:
-            descr = f"Neve soprattutto: {', '.join(quando)}. Fenomeno più intenso: {cielo.lower()}"
-        else:
-            descr = f"Fenomeno più intenso: {cielo.lower()}"
-        nome = GIORNI[dt.weekday()]
-        giorni.append({
-            "giorno": f"{nome} {dt.day}",
-            "data": day,
-            "codice": d["daily"]["weather_code"][i],
-            "min": round(d["daily"]["temperature_2m_min"][i]),
-            "max": round(d["daily"]["temperature_2m_max"][i]),
-            "neveCm": neve_cm,
-            "neve": descr,
-            "zero": f"{round(min(zeri), -2):.0f}-{round(max(zeri), -2):.0f} m" if zeri else "n.d.",
-            "raffiche": round(d["daily"]["wind_gusts_10m_max"][i] or 0),
-            "tendenza": i >= GIORNI_AFFIDABILI,
-            "fasce": [{
-                "nome": nome_f,
-                "ore": ore_f,
-                "neveCm": round(f["neve"], 1),
-                "pioggiaMm": round(f["pioggia"], 1),
-                "probabilita": max(f["prob"]) if f["prob"] else None,
-                "tMedia": round(sum(f["temp"]) / len(f["temp"])) if f["temp"] else None,
-                "completa": len(f["temp"]) >= 6,
-            } for (nome_f, ore_f), f in zip(FASCE, per_fascia)],
-        })
+    periodi, istanti = periodi_openmeteo(json.loads(get(url))["hourly"])
+    giorni = giorni_da(periodi, istanti, adesso or NOW)
     if not giorni:
         raise ValueError("nessun giorno disponibile")
     return giorni
@@ -198,71 +277,37 @@ def yr_simbolo(code):
     return YR.get(base, ("n.d.", None))
 
 
-def meteo_yr(c):
-    """Previsione MET Norway. Non dà i cm di neve: li stimo come 1 cm per ogni mm di precipitazione
-    quando il simbolo è neve o la temperatura è sotto +0,5 °C (rapporto 10:1, solo indicativo)."""
-    url = (f"https://api.met.no/weatherapi/locationforecast/2.0/complete"
-           f"?lat={c['lat']:.4f}&lon={c['lon']:.4f}&altitude={c['quota']}")
-    ts = json.loads(get(url))["properties"]["timeseries"]
-    periodi = []  # (inizio locale, ore, mm, simbolo, temp)
-    fine = None
+def periodi_yr(ts):
+    """MET Norway: next_1_hours / next_6_hours coprono l'intervallo che inizia all'orario indicato.
+    Yr non dà i cm di neve: la precipitazione è neve se il simbolo è neve, o se la temperatura è
+    sotto +0,5 °C e il simbolo non è pioggia; i cm sono stimati con lo stesso rapporto di Open-Meteo."""
+    periodi, istanti, fine = [], [], None
     for e in ts:
         t = datetime.fromisoformat(e["time"].replace("Z", "+00:00")).astimezone(TZ)
-        if fine and t < fine:
-            continue
         dati = e["data"]
         temp = dati["instant"]["details"].get("air_temperature")
+        istanti.append({"t": t, "temp": temp, "zero": None})
+        if fine and t < fine:
+            continue
         for chiave, ore in (("next_1_hours", 1), ("next_6_hours", 6)):
             blocco = dati.get(chiave)
             if blocco and "precipitation_amount" in blocco.get("details", {}):
-                periodi.append((t, ore, blocco["details"]["precipitation_amount"], blocco["summary"]["symbol_code"], temp))
+                mm = blocco["details"]["precipitation_amount"]
+                sym = blocco["summary"]["symbol_code"]
+                neve = "snow" in sym or (temp is not None and temp < 0.5 and "rain" not in sym)
+                periodi.append({"inizio": t, "ore": ore, "neve": mm * NEVE_CM_PER_MM if neve else 0,
+                                "pioggia": 0 if neve else mm, "prob": None,
+                                "codice": yr_simbolo(sym)[1], "raffica": None})
                 fine = t + timedelta(hours=ore)
                 break
-    giorni = []
-    oggi = NOW.date()
-    for i in range(GIORNI_METEO):
-        g = oggi + timedelta(days=i)
-        day = g.isoformat()
-        per_fascia = [{"neve": 0.0, "pioggia": 0.0, "temp": [], "ore": 0} for _ in FASCE]
-        temps, simboli = [], []
-        for t, ore, mm, sym, temp in periodi:
-            k = fascia_di(day, t.strftime("%Y-%m-%dT%H:%M"))
-            if t.date() == g and temp is not None:
-                temps.append(temp)
-            if k is None:
-                continue
-            f = per_fascia[k]
-            neve = "snow" in sym or (temp is not None and temp < 0.5 and "rain" not in sym)
-            f["neve" if neve else "pioggia"] += mm
-            f["ore"] += ore
-            if temp is not None:
-                f["temp"].append(temp)
-            if t.date() == g:
-                simboli.append((mm, sym))
-        if not temps or not simboli:
-            continue
-        sym = max(simboli, key=lambda x: x[0])[1] if any(m for m, _ in simboli) else simboli[len(simboli) // 2][1]
-        cielo, codice = yr_simbolo(sym)
-        neve_giorno = sum(f["neve"] for f in per_fascia[:2])  # mattina e pomeriggio del giorno
-        neve_giorno += sum(mm for t, ore, mm, s2, tt in periodi
-                           if t.date() == g and (t.hour < 6 or t.hour >= 18)
-                           and ("snow" in s2 or (tt is not None and tt < 0.5 and "rain" not in s2)))
-        nome = GIORNI[g.weekday()]
-        quando = [n.lower() for (n, _), f in zip(FASCE, per_fascia) if f["neve"] >= 0.5]
-        descr = (f"Neve soprattutto: {', '.join(quando)}. " if quando else "") + f"Fenomeno più intenso: {cielo.lower()}"
-        giorni.append({
-            "giorno": f"{nome} {g.day}", "data": day, "codice": codice,
-            "min": round(min(temps)), "max": round(max(temps)),
-            "neveCm": round(neve_giorno), "neve": descr, "zero": "n.d.", "raffiche": None,
-            "tendenza": i >= GIORNI_AFFIDABILI,
-            "fasce": [{
-                "nome": nome_f, "ore": ore_f,
-                "neveCm": round(f["neve"], 1), "pioggiaMm": round(f["pioggia"], 1),
-                "probabilita": None,
-                "tMedia": round(sum(f["temp"]) / len(f["temp"])) if f["temp"] else None,
-                "completa": f["ore"] >= 5,
-            } for (nome_f, ore_f), f in zip(FASCE, per_fascia)],
-        })
+    return periodi, istanti
+
+
+def meteo_yr(c, adesso=None):
+    url = (f"https://api.met.no/weatherapi/locationforecast/2.0/complete"
+           f"?lat={c['lat']:.4f}&lon={c['lon']:.4f}&altitude={c['quota']}")
+    periodi, istanti = periodi_yr(json.loads(get(url))["properties"]["timeseries"])
+    giorni = giorni_da(periodi, istanti, adesso or NOW)
     if not giorni:
         raise ValueError("nessun giorno disponibile")
     return giorni
@@ -404,18 +449,23 @@ def valanghe(c):
                     break
         if not trovati:
             continue
-        parti, gmax, pubs = [], 0, []
+        parti, gmax, pubs, fini = [], 0, [], []
         for bul, nomi in trovati:
             m, det = descrivi(bul)
             gmax = max(gmax, m)
             parti.append((f"{' e '.join(nomi)}: " if len(trovati) > 1 else "") + det)
             pubs.append(datetime.fromisoformat(bul["publicationTime"].replace("Z", "+00:00")).astimezone(TZ))
+            fine = (bul.get("validTime") or {}).get("endTime")
+            if fine:
+                fini.append(datetime.fromisoformat(fine.replace("Z", "+00:00")).astimezone(TZ))
         out.append({
             "giorno": f"{GIORNI[g.weekday()]} {g.day}",
             "data": g.isoformat(),
             "max": gmax,
             "dettaglio": " · ".join(parti),
             "pubblicato": fmt_ora(max(pubs)),
+            "validoFino": fmt_ora(min(fini)) if fini else None,
+            "zoneNelBollettino": [n for _, nomi in trovati for n in nomi],
             "url": f"https://static.avalanche.report/eaws_bulletins/{g.isoformat()}/{g.isoformat()}-{regioni[0]}.json",
         })
     if not out:
@@ -502,7 +552,9 @@ def impianti_skilife(c):
         "pisteChiuse": [x for a, d in parti for x in pref(a, d["pisteChiuse"])],
         "neveSuoloCm": min(v for _, v in neve) if neve else None,
         "telecabinaAperta": parti[0][1]["telecabinaAperta"],
-        "aggiornatoFonte": fmt_ora(min(date)) if date else "ora non indicata",
+        "aggiornatoFonte": fmt_ora(min(date)) if date else None,
+        "aggiornatoFonteIso": min(date).isoformat(timespec="minutes") if date else None,
+        "letto": fmt_ora(NOW), "lettoIso": NOW.isoformat(timespec="minutes"),
         "vecchio": bool(date and NOW - min(date) > timedelta(hours=20)),
     }
     if multi:
@@ -515,7 +567,7 @@ def impianti_skilife(c):
 
 def impianti_bormio(c):
     """Pagina ufficiale bormioski.eu: tabella impianti e piste (solo il settore Bormio, non S. Colombano)."""
-    url = "https://www.bormioski.eu/en/info-lifts-and-slopes/"
+    url = "https://www.bormioski.eu/info-impianti-e-piste/"
     t = testo(re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", get(url)))
     i = t.find("Bormio Cima Piazzi-San Colombano StatoTipo")
     if i < 0:
@@ -540,7 +592,7 @@ def impianti_bormio(c):
         "piste": {"aperte": len(piste_ap), "totale": len(piste_ap) + len(piste_ch)},
         "listaAperti": aperti, "listaChiusi": chiusi, "pisteChiuse": piste_ch,
         "neveSuoloCm": None, "telecabinaAperta": None,
-        "aggiornatoFonte": "letto il " + fmt_ora(NOW) + ", la pagina non indica l'ora del dato", "vecchio": False,
+        "aggiornatoFonte": None, "aggiornatoFonteIso": None, "letto": fmt_ora(NOW), "lettoIso": NOW.isoformat(timespec="minutes"), "vecchio": False,
     }
 
 
@@ -569,7 +621,7 @@ def impianti_san_domenico(c):
         "piste": {"aperte": len(piste_ap), "totale": len(piste_ap) + len(piste_ch)},
         "listaAperti": aperti, "listaChiusi": chiusi, "pisteChiuse": piste_ch,
         "neveSuoloCm": None, "telecabinaAperta": None,
-        "aggiornatoFonte": "letto il " + fmt_ora(NOW) + ", la pagina non indica l'ora del dato", "vecchio": False,
+        "aggiornatoFonte": None, "aggiornatoFonteIso": None, "letto": fmt_ora(NOW), "lettoIso": NOW.isoformat(timespec="minutes"), "vecchio": False,
     }
 
 
@@ -587,19 +639,26 @@ def ha_impianti(c):
 
 
 # ---------- Sintesi: solo dati, nessuna soglia ----------
-def sintesi(c, imp, val, giorni):
+def descr_ora_impianti(imp):
+    """Testo sull'ora del dato impianti: separa l'ora del dato (se la fonte la dà) dall'ora di lettura."""
+    if imp.get("aggiornatoFonte"):
+        return f"dato del {imp['aggiornatoFonte']}"
+    return f"letto il {imp.get('letto', 'n.d.')}, ora del dato non indicata dalla fonte"
+
+
+def sintesi(c, imp, val, giorni=None):
+    """Solo impianti e valanghe: la neve prevista la scrive la pagina secondo la fonte selezionata."""
     frasi = []
     if imp:
-        frasi.append(f"Impianti aperti {imp['aperti']} su {imp['totale']}, piste {imp['piste']['aperte']} su {imp['piste']['totale']} ({imp.get('fonte', 'Skilife')}, {imp['aggiornatoFonte']}).")
+        frasi.append(f"Impianti aperti {imp['aperti']} su {imp['totale']}, piste {imp['piste']['aperte']} su "
+                     f"{imp['piste']['totale']} ({imp.get('fonte', 'Skilife')}, {descr_ora_impianti(imp)}).")
         if imp.get("telecabinaAperta") is not None:
             frasi.append(c["telecabina"]["nome"] + (" aperta." if imp["telecabinaAperta"] else " chiusa."))
     elif not ha_impianti(c):
         frasi.append("Stato impianti non disponibile in automatico.")
     if val:
-        frasi.append("Pericolo valanghe: " + "; ".join(f"{v['giorno']} grado massimo {v['max']}" for v in val) + ".")
-    if giorni:
-        quota = f"{c['quota']:,}".replace(",", ".")
-        frasi.append(f"Neve prevista a {quota} m: " + ", ".join(f"{g['giorno']} {g['neveCm']} cm" for g in giorni[:3]) + " (Open-Meteo).")
+        frasi.append("Pericolo valanghe, grado massimo tra le zone vicine: "
+                     + "; ".join(f"{v['giorno'].lower()} {v['max']} {NOMI_GRADO.get(v['max'], '')}".rstrip() for v in val) + ".")
     return " ".join(frasi)
 
 
@@ -659,10 +718,11 @@ def aggiorna(c):
         "aggiornato": fmt_ora(NOW),
         "aggiornatoIso": NOW.isoformat(timespec="seconds"),
         "prossimo": fmt_ora(prox) if prox else "n.d.",
-        "impianto": {k: c.get(k) for k in ("id", "nome", "sottotitolo", "zona", "quota", "notaImpianti")},
-        "sintesi": sintesi(c, r["impianti"], r["valanghe"], r["meteo"]),
+        "impianto": {k: c.get(k) for k in ("id", "nome", "sottotitolo", "zona", "quota", "notaImpianti", "puntoMeteo")},
+        "sintesi": sintesi(c, r["impianti"], r["valanghe"]),
         **r,
         "zoneValanghe": list(c["valanghe"]["zone"].values()),
+        "zoneValangheNota": c["valanghe"].get("notaZone"),
     }
     with open(out, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
@@ -670,23 +730,41 @@ def aggiorna(c):
     return data, len(errori) == len(fonti)
 
 
+def somma_neve(giorni, n):
+    """Somma della neve (Open-Meteo) sulle prime n finestre 6-6 da adesso, con l'etichetta della finestra."""
+    g = giorni[:n]
+    if not g:
+        return None, None
+    fine = datetime.fromisoformat(g[-1]["data"]) + timedelta(days=1)
+    return round(sum(x.get("neveCm") or 0 for x in g), 1), f"da adesso a {GIORNI[fine.weekday()].lower()} {fine.day} ore 6"
+
+
 def scheda_home(c, d):
     imp = d.get("impianti") or None
     oggi = NOW.date().isoformat()
     giorni = [g for g in (d.get("meteo") or []) if g.get("data", "") >= oggi]
     val = next((v for v in (d.get("valanghe") or []) if v.get("data") == oggi), None)
+    n3, f3 = somma_neve(giorni, 3)
+    n7, f7 = somma_neve(giorni, 7)
     return {
         "id": c["id"], "nome": c["nome"], "sottotitolo": c.get("sottotitolo"), "zona": c["zona"],
-        "quota": c["quota"], "url": c["cartella"] + "/",
+        "quota": c["quota"], "url": c["cartella"] + "/", "puntoMeteo": c.get("puntoMeteo"),
         "impAperti": imp["aperti"] if imp else None, "impTotale": imp["totale"] if imp else None,
         "pisteAperte": imp["piste"]["aperte"] if imp else None, "pisteTotale": imp["piste"]["totale"] if imp else None,
         "suolo": imp.get("neveSuoloCm") if imp else None,
         "suoloTesto": imp.get("neveSuoloTesto") if imp else None,
-        "impiantiFonte": imp["aggiornatoFonte"] if imp else None,
+        "impiantiOraDato": imp.get("aggiornatoFonte") if imp else None,
+        "impiantiLetto": imp.get("letto") if imp else None,
+        "impiantiOraDatoIso": imp.get("aggiornatoFonteIso") if imp else None,
+        "impiantiLettoIso": imp.get("lettoIso") if imp else None,
         "fonteImpianti": imp.get("fonte", "Skilife") if imp else None,
-        "neve3gg": sum(g.get("neveCm") or 0 for g in giorni[:3]) if giorni else None,
-        "neve7gg": sum(g.get("neveCm") or 0 for g in giorni[:7]) if giorni else None,
+        "impiantiErrore": d.get("impiantiErrore"),
+        "neve3gg": n3, "neve3ggFinestra": f3,
+        "neve7gg": n7, "neve7ggFinestra": f7,
         "valanghe": val["max"] if val else None,
+        "valangheNome": NOMI_GRADO.get(val["max"]) if val else None,
+        "valangheValidoFino": val.get("validoFino") if val else None,
+        "valangheZone": d.get("zoneValanghe"),
     }
 
 

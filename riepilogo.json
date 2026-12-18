@@ -1,5 +1,5 @@
 {
- "aggiornato": "venerdì 18/12, ore 20:49",
+ "aggiornato": "venerdì 18/12, ore 22:22",
  "impianti": [
   {
    "id": "pila",
@@ -8,17 +8,31 @@
    "zona": "Valle d'Aosta",
    "quota": 1800,
    "url": "pila/",
+   "puntoMeteo": "centro delle piste di Pila",
    "impAperti": 11,
    "impTotale": 15,
    "pisteAperte": 21,
    "pisteTotale": 37,
    "suolo": 50,
    "suoloTesto": null,
-   "impiantiFonte": "venerdì 18/12, ore 8:30",
+   "impiantiOraDato": "venerdì 18/12, ore 8:30",
+   "impiantiLetto": "venerdì 18/12, ore 22:22",
+   "impiantiOraDatoIso": "2026-12-18T08:30+01:00",
+   "impiantiLettoIso": "2026-12-18T22:22+01:00",
    "fonteImpianti": "Skilife",
-   "neve3gg": 13,
-   "neve7gg": 19,
-   "valanghe": 2
+   "impiantiErrore": null,
+   "neve3gg": 12.1,
+   "neve3ggFinestra": "da adesso a lunedì 21 ore 6",
+   "neve7gg": 17.1,
+   "neve7ggFinestra": "da adesso a venerdì 25 ore 6",
+   "valanghe": 2,
+   "valangheNome": "moderato",
+   "valangheValidoFino": "sabato 19/12, ore 0:00",
+   "valangheZone": [
+    "Pollein-Saint-Marcel",
+    "Val di Cogne-Aymavilles",
+    "Introd-Arvier"
+   ]
   },
   {
    "id": "cervinia",
@@ -27,17 +41,30 @@
    "zona": "Valle d'Aosta",
    "quota": 2500,
    "url": "cervinia/",
+   "puntoMeteo": "Breuil-Cervinia",
    "impAperti": 1,
    "impTotale": 15,
    "pisteAperte": 1,
    "pisteTotale": 50,
    "suolo": 110,
    "suoloTesto": null,
-   "impiantiFonte": "venerdì 18/12, ore 16:45",
+   "impiantiOraDato": "venerdì 18/12, ore 16:45",
+   "impiantiLetto": "venerdì 18/12, ore 22:22",
+   "impiantiOraDatoIso": "2026-12-18T16:45+01:00",
+   "impiantiLettoIso": "2026-12-18T22:22+01:00",
    "fonteImpianti": "Skilife",
-   "neve3gg": 21,
-   "neve7gg": 24,
-   "valanghe": 2
+   "impiantiErrore": null,
+   "neve3gg": 14.5,
+   "neve3ggFinestra": "da adesso a lunedì 21 ore 6",
+   "neve7gg": 17.2,
+   "neve7ggFinestra": "da adesso a venerdì 25 ore 6",
+   "valanghe": 2,
+   "valangheNome": "moderato",
+   "valangheValidoFino": "sabato 19/12, ore 0:00",
+   "valangheZone": [
+    "Cervinia e Alta Valpelline",
+    "Valtournenche"
+   ]
   },
   {
    "id": "san-domenico",
@@ -46,17 +73,29 @@
    "zona": "Piemonte, Ossola",
    "quota": 1900,
    "url": "san-domenico/",
+   "puntoMeteo": "centro delle piste di San Domenico",
    "impAperti": 3,
    "impTotale": 6,
    "pisteAperte": 2,
    "pisteTotale": 18,
    "suolo": null,
    "suoloTesto": null,
-   "impiantiFonte": "letto il venerdì 18/12, ore 20:49, la pagina non indica l'ora del dato",
+   "impiantiOraDato": null,
+   "impiantiLetto": "venerdì 18/12, ore 22:22",
+   "impiantiOraDatoIso": null,
+   "impiantiLettoIso": "2026-12-18T22:22+01:00",
    "fonteImpianti": "san-domenico.com",
-   "neve3gg": 27,
-   "neve7gg": 29,
-   "valanghe": 3
+   "impiantiErrore": null,
+   "neve3gg": 14.7,
+   "neve3ggFinestra": "da adesso a lunedì 21 ore 6",
+   "neve7gg": 16.2,
+   "neve7ggFinestra": "da adesso a venerdì 25 ore 6",
+   "valanghe": 3,
+   "valangheNome": "marcato",
+   "valangheValidoFino": "sabato 19/12, ore 0:00",
+   "valangheZone": [
+    "Alpi Lepontine Nord"
+   ]
   },
   {
    "id": "alagna",
@@ -65,17 +104,33 @@
    "zona": "Piemonte, Valsesia",
    "quota": 2000,
    "url": "alagna/",
+   "puntoMeteo": "Alagna Valsesia: Gressoney e Champoluc possono avere meteo diverso",
    "impAperti": 23,
    "impTotale": 28,
    "pisteAperte": 30,
    "pisteTotale": 63,
    "suolo": 35,
    "suoloTesto": "Alagna 50 cm, Gressoney 50 cm, Champoluc 35 cm",
-   "impiantiFonte": "venerdì 18/12, ore 17:00",
+   "impiantiOraDato": "venerdì 18/12, ore 17:00",
+   "impiantiLetto": "venerdì 18/12, ore 22:22",
+   "impiantiOraDatoIso": "2026-12-18T17:00+01:00",
+   "impiantiLettoIso": "2026-12-18T22:22+01:00",
    "fonteImpianti": "Skilife",
-   "neve3gg": 33,
-   "neve7gg": 36,
-   "valanghe": 3
+   "impiantiErrore": null,
+   "neve3gg": 12.0,
+   "neve3ggFinestra": "da adesso a lunedì 21 ore 6",
+   "neve7gg": 15.6,
+   "neve7ggFinestra": "da adesso a venerdì 25 ore 6",
+   "valanghe": 3,
+   "valangheNome": "marcato",
+   "valangheValidoFino": "sabato 19/12, ore 0:00",
+   "valangheZone": [
+    "Alpi Pennine di confine (Alagna)",
+    "Alta Valle di Gressoney",
+    "Media Valle del Lys",
+    "Media Val d'Ayas-Brusson",
+    "Testata Val d'Ayas-Saint-Jacques"
+   ]
   },
   {
    "id": "bormio",
@@ -84,17 +139,29 @@
    "zona": "Lombardia, Alta Valtellina",
    "quota": 2000,
    "url": "bormio/",
+   "puntoMeteo": "centro delle piste di Bormio",
    "impAperti": 9,
    "impTotale": 12,
    "pisteAperte": 16,
    "pisteTotale": 30,
    "suolo": null,
    "suoloTesto": null,
-   "impiantiFonte": "letto il venerdì 18/12, ore 20:49, la pagina non indica l'ora del dato",
+   "impiantiOraDato": null,
+   "impiantiLetto": "venerdì 18/12, ore 22:22",
+   "impiantiOraDatoIso": null,
+   "impiantiLettoIso": "2026-12-18T22:22+01:00",
    "fonteImpianti": "bormioski.eu",
-   "neve3gg": 38,
-   "neve7gg": 38,
-   "valanghe": 3
+   "impiantiErrore": null,
+   "neve3gg": 22.1,
+   "neve3ggFinestra": "da adesso a lunedì 21 ore 6",
+   "neve7gg": 22.2,
+   "neve7ggFinestra": "da adesso a venerdì 25 ore 6",
+   "valanghe": 3,
+   "valangheNome": "marcato",
+   "valangheValidoFino": "sabato 19/12, ore 0:00",
+   "valangheZone": [
+    "Retiche Orientali"
+   ]
   }
  ]
 }
