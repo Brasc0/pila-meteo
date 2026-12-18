@@ -40,6 +40,7 @@ li{margin:3px 0}
 .src li{list-style:none;margin:0 0 8px}.src ul{padding:0}
 .src .mute{display:block}
 footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line)}
+.mappa{display:block;margin:10px 0}.mappa img{display:block;width:100%;height:auto;border-radius:10px;background:#F5F4F8}
 #err{display:none;border:1px solid var(--vi);padding:12px;border-radius:8px}
 .err{color:var(--vi);font-size:14px;margin:4px 0}
 </style>
@@ -75,6 +76,11 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line)}
 <p class="mute">Bollettino AINEVA Valle d'Aosta, zone <span id="zone"></span>.</p>
 <p class="err" id="vErr"></p>
 <div class="days" id="val"></div>
+
+<h2>Piantina delle piste</h2>
+<p class="mute">Tocca la piantina per aprirla a schermo intero e ingrandirla con due dita.</p>
+<a href="piantina.svg" class="mappa"><img src="piantina.svg" alt="Piantina delle piste e degli impianti di Pila, con le piste numerate" loading="lazy"></a>
+<p class="mute">Disegnata da dati © <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL). Numeri e colori dall'elenco piste Skilife. Tracciati approssimativi: per i dettagli vale la <a href="https://pila.it/en/ski-area/ski-map/" rel="noopener noreferrer">mappa ufficiale di Pila</a>.</p>
 
 <h2>Impianti nel dettaglio</h2>
 <p class="err" id="iErr"></p>
