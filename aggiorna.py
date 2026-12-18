@@ -26,7 +26,7 @@ TZ = ZoneInfo("Europe/Rome")
 NOW = datetime.now(TZ)
 OUT = "data.json"
 # MET Norway chiede un User-Agent con nome dell'app e un contatto (qui il sito del progetto)
-UA = "pila-meteo/1.0 https://github.com/Brasc0/pila-meteo"
+UA = "sci-meteo/1.0 https://github.com/Brasc0/sci-meteo"
 
 # Orari dei run (ora italiana), devono corrispondere al cron del workflow
 ORARI = [(0, 13), (6, 20), (8, 37), (9, 17), (11, 43), (14, 13), (17, 20), (20, 13)]
