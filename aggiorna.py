@@ -48,7 +48,13 @@ WMO = {
 }
 
 
-def get(url, timeout=45, tentativi=3):
+_HOST_GIU = set()  # host che in questo run non hanno risposto a nessun tentativo: non li riprova
+
+
+def get(url, timeout=30, tentativi=3):
+    host = url.split("/")[2]
+    if host in _HOST_GIU:
+        raise RuntimeError(f"{host} non ha risposto prima in questo aggiornamento")
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "it-IT,it;q=0.9"})
     for n in range(tentativi):
         try:
@@ -64,6 +70,7 @@ def get(url, timeout=45, tentativi=3):
         except Exception as e:
             print(f"tentativo {n + 1} fallito per {url}: {e}", file=sys.stderr)
             if n == tentativi - 1:
+                _HOST_GIU.add(host)
                 raise
             time.sleep(10)
 
