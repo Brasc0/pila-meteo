@@ -1,5 +1,7 @@
 name: Scarica dati OpenStreetMap (temporaneo)
-on: workflow_dispatch
+on:
+  push:
+    branches: [osm-data]
 permissions:
   contents: write
 jobs:
