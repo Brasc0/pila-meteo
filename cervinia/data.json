@@ -1,6 +1,6 @@
 {
- "aggiornato": "venerdì 18/12, ore 20:14",
- "aggiornatoIso": "2026-12-18T20:14:54+01:00",
+ "aggiornato": "venerdì 18/12, ore 20:20",
+ "aggiornatoIso": "2026-12-18T20:20:45+01:00",
  "prossimo": "sabato 19/12, ore 0:13",
  "impianto": {
   "id": "cervinia",
@@ -301,7 +301,7 @@
    ]
   }
  ],
- "meteoOra": "venerdì 18/12, ore 20:14",
+ "meteoOra": "venerdì 18/12, ore 20:20",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
@@ -592,7 +592,7 @@
    ]
   }
  ],
- "meteoEcmwfOra": "venerdì 18/12, ore 20:14",
+ "meteoEcmwfOra": "venerdì 18/12, ore 20:20",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
@@ -801,7 +801,7 @@
    ]
   }
  ],
- "meteoCh2Ora": "venerdì 18/12, ore 20:14",
+ "meteoCh2Ora": "venerdì 18/12, ore 20:20",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
@@ -1092,7 +1092,7 @@
    ]
   }
  ],
- "meteoYrOra": "venerdì 18/12, ore 20:14",
+ "meteoYrOra": "venerdì 18/12, ore 20:20",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1112,7 +1112,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-19/2026-12-19-IT-23.json"
   }
  ],
- "valangheOra": "venerdì 18/12, ore 20:14",
+ "valangheOra": "venerdì 18/12, ore 20:20",
  "valangheErrore": null,
  "cfvda": {
   "emesso": "Venerdì 18 Dicembre 2026 alle 11:22",
@@ -1199,7 +1199,7 @@
   },
   "url": "https://cf.regione.vda.it/it/bollettino-meteo"
  },
- "cfvdaOra": "venerdì 18/12, ore 20:14",
+ "cfvdaOra": "venerdì 18/12, ore 20:20",
  "cfvdaErrore": null,
  "impianti": {
   "aperti": 1,
@@ -1283,7 +1283,7 @@
   "aggiornatoFonte": "venerdì 18/12, ore 16:45",
   "vecchio": false
  },
- "impiantiOra": "venerdì 18/12, ore 20:14",
+ "impiantiOra": "venerdì 18/12, ore 20:20",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Cervinia e Alta Valpelline",
