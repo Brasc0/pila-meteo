@@ -1,5 +1,5 @@
 {
- "aggiornato": "venerdì 18/12, ore 20:26",
+ "aggiornato": "venerdì 18/12, ore 20:49",
  "impianti": [
   {
    "id": "pila",
@@ -52,7 +52,7 @@
    "pisteTotale": 18,
    "suolo": null,
    "suoloTesto": null,
-   "impiantiFonte": "letto il venerdì 18/12, ore 20:26, la pagina non indica l'ora del dato",
+   "impiantiFonte": "letto il venerdì 18/12, ore 20:49, la pagina non indica l'ora del dato",
    "fonteImpianti": "san-domenico.com",
    "neve3gg": 27,
    "neve7gg": 29,
@@ -90,7 +90,7 @@
    "pisteTotale": 30,
    "suolo": null,
    "suoloTesto": null,
-   "impiantiFonte": "letto il venerdì 18/12, ore 20:26, la pagina non indica l'ora del dato",
+   "impiantiFonte": "letto il venerdì 18/12, ore 20:49, la pagina non indica l'ora del dato",
    "fonteImpianti": "bormioski.eu",
    "neve3gg": 38,
    "neve7gg": 38,

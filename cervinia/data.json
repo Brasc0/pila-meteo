@@ -1,6 +1,6 @@
 {
- "aggiornato": "venerdì 18/12, ore 20:26",
- "aggiornatoIso": "2026-12-18T20:26:33+01:00",
+ "aggiornato": "venerdì 18/12, ore 20:49",
+ "aggiornatoIso": "2026-12-18T20:49:52+01:00",
  "prossimo": "sabato 19/12, ore 0:13",
  "impianto": {
   "id": "cervinia",
@@ -62,7 +62,7 @@
    "neveCm": 10,
    "neve": "Neve soprattutto: mattina, pomeriggio, sera. Fenomeno più intenso: rovesci di neve deboli",
    "zero": "2100-2200 m",
-   "raffiche": 19,
+   "raffiche": 18,
    "tendenza": false,
    "fasce": [
     {
@@ -71,7 +71,7 @@
      "neveCm": 0.6,
      "pioggiaMm": 0.0,
      "probabilita": 63,
-     "tMedia": -5,
+     "tMedia": -6,
      "completa": true
     },
     {
@@ -300,7 +300,7 @@
    ]
   }
  ],
- "meteoOra": "venerdì 18/12, ore 20:26",
+ "meteoOra": "venerdì 18/12, ore 20:49",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
@@ -591,7 +591,7 @@
    ]
   }
  ],
- "meteoEcmwfOra": "venerdì 18/12, ore 20:26",
+ "meteoEcmwfOra": "venerdì 18/12, ore 20:49",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
@@ -800,7 +800,7 @@
    ]
   }
  ],
- "meteoCh2Ora": "venerdì 18/12, ore 20:26",
+ "meteoCh2Ora": "venerdì 18/12, ore 20:49",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
@@ -1091,7 +1091,7 @@
    ]
   }
  ],
- "meteoYrOra": "venerdì 18/12, ore 20:26",
+ "meteoYrOra": "venerdì 18/12, ore 20:49",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1111,7 +1111,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-19/2026-12-19-IT-23.json"
   }
  ],
- "valangheOra": "venerdì 18/12, ore 20:26",
+ "valangheOra": "venerdì 18/12, ore 20:49",
  "valangheErrore": null,
  "cfvda": {
   "emesso": "Venerdì 18 Dicembre 2026 alle 11:22",
@@ -1198,7 +1198,7 @@
   },
   "url": "https://cf.regione.vda.it/it/bollettino-meteo"
  },
- "cfvdaOra": "venerdì 18/12, ore 20:26",
+ "cfvdaOra": "venerdì 18/12, ore 20:49",
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
@@ -1283,7 +1283,7 @@
   "aggiornatoFonte": "venerdì 18/12, ore 16:45",
   "vecchio": false
  },
- "impiantiOra": "venerdì 18/12, ore 20:26",
+ "impiantiOra": "venerdì 18/12, ore 20:49",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Cervinia e Alta Valpelline",

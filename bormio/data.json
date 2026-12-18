@@ -1,6 +1,6 @@
 {
- "aggiornato": "venerdì 18/12, ore 20:26",
- "aggiornatoIso": "2026-12-18T20:26:33+01:00",
+ "aggiornato": "venerdì 18/12, ore 20:49",
+ "aggiornatoIso": "2026-12-18T20:49:52+01:00",
  "prossimo": "sabato 19/12, ore 0:13",
  "impianto": {
   "id": "bormio",
@@ -10,7 +10,7 @@
   "quota": 2000,
   "notaImpianti": "Solo il settore Bormio 2000-3000, senza San Colombano."
  },
- "sintesi": "Impianti aperti 9 su 12, piste 16 su 30 (bormioski.eu, letto il venerdì 18/12, ore 20:26, la pagina non indica l'ora del dato). Pericolo valanghe: Venerdì 18 grado massimo 3; Sabato 19 grado massimo 3. Neve prevista a 2.000 m: Venerdì 18 8 cm, Sabato 19 12 cm, Domenica 20 18 cm (Open-Meteo).",
+ "sintesi": "Impianti aperti 9 su 12, piste 16 su 30 (bormioski.eu, letto il venerdì 18/12, ore 20:49, la pagina non indica l'ora del dato). Pericolo valanghe: Venerdì 18 grado massimo 3; Sabato 19 grado massimo 3. Neve prevista a 2.000 m: Venerdì 18 8 cm, Sabato 19 12 cm, Domenica 20 18 cm (Open-Meteo).",
  "meteo": [
   {
    "giorno": "Venerdì 18",
@@ -48,7 +48,7 @@
      "neveCm": 5.0,
      "pioggiaMm": 0.0,
      "probabilita": 100,
-     "tMedia": -3,
+     "tMedia": -2,
      "completa": true
     }
    ]
@@ -62,7 +62,7 @@
    "neveCm": 12,
    "neve": "Neve soprattutto: mattina, sera. Fenomeno più intenso: rovesci di neve forti",
    "zero": "1900-1900 m",
-   "raffiche": 51,
+   "raffiche": 48,
    "tendenza": false,
    "fasce": [
     {
@@ -300,7 +300,7 @@
    ]
   }
  ],
- "meteoOra": "venerdì 18/12, ore 20:26",
+ "meteoOra": "venerdì 18/12, ore 20:49",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
@@ -591,7 +591,7 @@
    ]
   }
  ],
- "meteoEcmwfOra": "venerdì 18/12, ore 20:26",
+ "meteoEcmwfOra": "venerdì 18/12, ore 20:49",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
@@ -800,7 +800,7 @@
    ]
   }
  ],
- "meteoCh2Ora": "venerdì 18/12, ore 20:26",
+ "meteoCh2Ora": "venerdì 18/12, ore 20:49",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
@@ -1091,7 +1091,7 @@
    ]
   }
  ],
- "meteoYrOra": "venerdì 18/12, ore 20:26",
+ "meteoYrOra": "venerdì 18/12, ore 20:49",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1111,7 +1111,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-19/2026-12-19-IT-25.json"
   }
  ],
- "valangheOra": "venerdì 18/12, ore 20:26",
+ "valangheOra": "venerdì 18/12, ore 20:49",
  "valangheErrore": null,
  "impianti": {
   "fonte": "bormioski.eu",
@@ -1155,10 +1155,10 @@
   ],
   "neveSuoloCm": null,
   "telecabinaAperta": null,
-  "aggiornatoFonte": "letto il venerdì 18/12, ore 20:26, la pagina non indica l'ora del dato",
+  "aggiornatoFonte": "letto il venerdì 18/12, ore 20:49, la pagina non indica l'ora del dato",
   "vecchio": false
  },
- "impiantiOra": "venerdì 18/12, ore 20:26",
+ "impiantiOra": "venerdì 18/12, ore 20:49",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Retiche Orientali"
