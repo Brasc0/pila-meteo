@@ -1,8 +1,8 @@
 {
- "aggiornato": "venerdì 18/12, ore 11:46",
- "aggiornatoIso": "2026-12-18T11:46:16+01:00",
+ "aggiornato": "venerdì 18/12, ore 12:18",
+ "aggiornatoIso": "2026-12-18T12:18:15+01:00",
  "prossimo": "venerdì 18/12, ore 17:20",
- "sintesi": "11 impianti aperti su 15, 21 piste su 37 (Skilife, venerdì 18/12, ore 8:30). Telecabina Aosta-Pila aperta. Pericolo valanghe: Venerdì 18 grado massimo 2. Neve prevista a 1.800 m: Venerdì 18 1 cm, Sabato 19 8 cm, Domenica 20 2 cm (modello Open-Meteo).",
+ "sintesi": "11 impianti aperti su 15, 21 piste su 37 (Skilife, venerdì 18/12, ore 8:30). Telecabina Aosta-Pila aperta. Pericolo valanghe: Venerdì 18 grado massimo 2. Neve prevista a 1.800 m: Venerdì 18 1 cm, Sabato 19 7 cm, Domenica 20 2 cm (modello Open-Meteo).",
  "meteo": [
   {
    "giorno": "Venerdì 18",
@@ -21,7 +21,7 @@
    "codice": 86,
    "min": -4,
    "max": -2,
-   "neveCm": 8,
+   "neveCm": 7,
    "neve": "Neve soprattutto: pomeriggio, sera. Fenomeno più intenso: rovesci di neve forti",
    "zero": "1500-1600 m",
    "raffiche": 23
@@ -49,7 +49,7 @@
    "raffiche": 31
   }
  ],
- "meteoOra": "venerdì 18/12, ore 11:46",
+ "meteoOra": "venerdì 18/12, ore 12:18",
  "meteoErrore": null,
  "valanghe": [
   {
@@ -61,7 +61,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-18/2026-12-18-IT-23.json"
   }
  ],
- "valangheOra": "venerdì 18/12, ore 11:46",
+ "valangheOra": "venerdì 18/12, ore 12:18",
  "valangheErrore": null,
  "impianti": {
   "aperti": 11,
@@ -112,7 +112,7 @@
   "aggiornatoFonte": "venerdì 18/12, ore 8:30",
   "vecchio": false
  },
- "impiantiOra": "venerdì 18/12, ore 11:46",
+ "impiantiOra": "venerdì 18/12, ore 12:18",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Val di Cogne-Aymavilles",

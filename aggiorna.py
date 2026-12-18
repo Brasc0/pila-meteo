@@ -25,7 +25,7 @@ OUT = "data.json"
 UA = "pila-meteo/1.0 (pagina personale, aggiornamento 3 volte al giorno)"
 
 # Orari dei run (ora italiana), devono corrispondere al cron del workflow
-ORARI = [(6, 20), (9, 7), (17, 20)]
+ORARI = [(3, 13), (6, 20), (8, 7), (8, 37), (9, 7), (9, 47), (17, 20)]
 
 LAT, LON, QUOTA = 45.734, 7.317, 1800
 ZONE_VALANGHE = {
