@@ -1,6 +1,6 @@
 {
- "aggiornato": "venerdì 18/12, ore 19:43",
- "aggiornatoIso": "2026-12-18T19:43:29+01:00",
+ "aggiornato": "venerdì 18/12, ore 19:44",
+ "aggiornatoIso": "2026-12-18T19:44:01+01:00",
  "prossimo": "sabato 19/12, ore 0:13",
  "impianto": {
   "id": "alagna",
@@ -62,7 +62,7 @@
    "max": -3,
    "neveCm": 5,
    "neve": "Neve soprattutto: sera. Fenomeno più intenso: neve moderata",
-   "zero": "1700-1700 m",
+   "zero": "1700-1800 m",
    "raffiche": 8,
    "tendenza": false,
    "fasce": [
@@ -301,7 +301,7 @@
    ]
   }
  ],
- "meteoOra": "venerdì 18/12, ore 19:43",
+ "meteoOra": "venerdì 18/12, ore 19:44",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
@@ -592,7 +592,7 @@
    ]
   }
  ],
- "meteoEcmwfOra": "venerdì 18/12, ore 19:43",
+ "meteoEcmwfOra": "venerdì 18/12, ore 19:44",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
@@ -801,7 +801,7 @@
    ]
   }
  ],
- "meteoCh2Ora": "venerdì 18/12, ore 19:43",
+ "meteoCh2Ora": "venerdì 18/12, ore 19:44",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
@@ -1092,7 +1092,7 @@
    ]
   }
  ],
- "meteoYrOra": "venerdì 18/12, ore 19:43",
+ "meteoYrOra": "venerdì 18/12, ore 19:44",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1112,7 +1112,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-19/2026-12-19-IT-21.json"
   }
  ],
- "valangheOra": "venerdì 18/12, ore 19:43",
+ "valangheOra": "venerdì 18/12, ore 19:44",
  "valangheErrore": null,
  "impianti": {
   "aperti": 4,
@@ -1152,7 +1152,7 @@
   "aggiornatoFonte": "venerdì 18/12, ore 17:00",
   "vecchio": false
  },
- "impiantiOra": "venerdì 18/12, ore 19:43",
+ "impiantiOra": "venerdì 18/12, ore 19:44",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Alpi Pennine"
