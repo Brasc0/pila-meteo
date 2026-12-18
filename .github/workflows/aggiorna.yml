@@ -1,0 +1,28 @@
+name: Aggiorna dati Pila
+on:
+  schedule:
+    # Orari UTC: in inverno corrispondono a 6:20, 9:00 e 17:20 ora italiana
+    - cron: "20 5 * * *"
+    - cron: "0 8 * * *"
+    - cron: "20 16 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: aggiorna
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python aggiorna.py
+      - name: Salva data.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git diff --cached --quiet || git commit -m "Aggiorna dati $(TZ=Europe/Rome date '+%d/%m %H:%M')"
+          git push

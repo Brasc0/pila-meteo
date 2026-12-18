@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sci a Pila: meteo e impianti</title>
+<meta name="description" content="Pagina di aggiornamento per una giornata di sci a Pila, in Valle d'Aosta: impianti e piste aperti, neve prevista, temperature e pericolo valanghe, con le fonti raggruppate e l'ora di ogni dato. Tema scuro con testo bianco e dettagli viola. Simile a un bollettino neve o a uno snow report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--mute:#a6a6b0;--vi:#a970ff;--vi2:#2a1748;--line:#26262d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 18px 48px}
+h1,h2,.big{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,7vw,52px)}
+h2{font-size:28px;margin:44px 0 14px;padding-top:14px;border-top:1px solid var(--line)}
+a{color:var(--vi)}
+p{margin:.4em 0;max-width:70ch}
+.mute{color:var(--mute);font-size:14px}
+.verd{display:inline-block;margin:14px 0 6px;padding:6px 12px;border:2px solid var(--vi);border-radius:8px;font-weight:600}
+.inc{display:inline-block;font-size:13px;font-weight:600;color:var(--vi);border:1px solid var(--vi);border-radius:5px;padding:0 6px;margin-inline-end:6px;white-space:nowrap}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:26px}
+.big{font-size:clamp(64px,16vw,120px);font-weight:700}
+.big small{font-size:.38em;color:var(--mute);font-weight:600}
+.bar{height:12px;background:var(--vi2);border-radius:6px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--vi)}
+.stat{margin-bottom:12px}.stat b{font-size:20px}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.day{border:1px solid var(--line);border-radius:12px;padding:16px}
+.day h3{margin:0 0 6px;font-size:18px}
+.t{font-family:"Barlow Condensed",sans-serif;font-size:42px;font-weight:700;line-height:1}
+.t span{color:var(--vi)}
+.snow{display:flex;align-items:center;gap:8px;margin:10px 0 4px;font-weight:600}
+.snow .bar{flex:1;margin:0}
+ul{padding-inline-start:20px;margin:.4em 0}
+li{margin:3px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.src h3{color:var(--vi);font-size:17px;margin:0 0 6px}
+.src li{list-style:none;margin:0 0 8px}.src ul{padding:0}
+.src .mute{display:block}
+footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line)}
+#err{display:none;border:1px solid var(--vi);padding:12px;border-radius:8px}
+.err{color:var(--vi);font-size:14px;margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+<p class="mute">Sci a Pila, Valle d'Aosta</p>
+<h1>PILA</h1>
+<p id="upd" class="mute">Caricamento dei dati…</p>
+<p id="err">Non riesco a caricare i dati. Ricarica la pagina tra qualche minuto.</p>
+<p id="sint"></p>
+
+<section class="hero">
+  <div>
+    <div class="mute">Impianti aperti</div>
+    <div class="big" id="imp"></div>
+    <div class="bar"><i id="impbar"></i></div>
+    <p class="mute" id="impnota"></p>
+  </div>
+  <div>
+    <div class="stat"><div class="mute">Piste aperte</div><b id="piste"></b><div class="bar"><i id="pistebar"></i></div></div>
+    <div class="stat"><div class="mute">Telecabina Aosta-Pila</div><b id="tele"></b><p class="mute">Orario stagione 8:15-17:30, impianti in quota fino a 16:30-16:45.</p></div>
+  </div>
+</section>
+
+<h2>Precipitazioni e temperature</h2>
+<p class="mute">Previsione a 1.800 m (modello Open-Meteo), dato del <span id="mOra"></span>.</p>
+<p class="err" id="mErr"></p>
+<div class="days" id="days"></div>
+
+<h2>Valanghe</h2>
+<p class="mute">Bollettino AINEVA Valle d'Aosta, zone <span id="zone"></span>.</p>
+<p class="err" id="vErr"></p>
+<div class="days" id="val"></div>
+
+<h2>Criteri per decidere</h2>
+<ul>
+<li>Vado se alle 7:00 la telecabina è aperta e almeno 10 impianti sono aperti.</li>
+<li>Rimando se il pericolo valanghe è 3 o più.</li>
+</ul>
+
+<h2>Impianti nel dettaglio</h2>
+<p class="err" id="iErr"></p>
+<div class="cols">
+  <div><div class="mute">Aperti</div><ul id="ap"></ul></div>
+  <div><div class="mute">Chiusi</div><ul id="ch"></ul><div class="mute" style="margin-top:12px">Piste chiuse</div><p id="pc"></p></div>
+</div>
+
+<h2>Fonti</h2>
+<div class="cols src">
+  <div><h3>Meteo</h3><ul>
+    <li><a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo</a><span class="mute">Dati meteo CC BY 4.0, aggiornati a ogni run</span></li>
+    <li><a href="https://cf.regione.vda.it/it/bollettino-meteo" rel="noopener noreferrer">Centro Funzionale VdA, bollettino meteo</a><span class="mute">Da consultare a mano</span></li>
+    <li><a href="https://www.3bmeteo.com/moduli_esterni/localita_7_giorni_neve/8221/ffffff/0080ff/5e5e5e/ffffff/it" rel="noopener noreferrer">3B Meteo, Pila</a><span class="mute">Da consultare a mano</span></li>
+  </ul></div>
+  <div><h3>Impianti</h3><ul>
+    <li><a href="https://www.skilife.ski/pila/piste-e-impianti/" rel="noopener noreferrer">Skilife, piste e impianti</a><span class="mute" id="srcImp"></span></li>
+    <li><a href="https://pila.it/en/real-time/slopes-and-lifts-opening/" rel="noopener noreferrer">pila.it, apertura piste e impianti (ufficiale)</a><span class="mute">Da consultare a mano</span></li>
+  </ul></div>
+  <div><h3>Neve e valanghe</h3><ul>
+    <li><a href="https://bollettinovalanghe.regione.vda.it/home" rel="noopener noreferrer">Bollettino valanghe VdA</a><span class="mute" id="srcVal"></span></li>
+  </ul></div>
+</div>
+
+<footer class="mute">
+<p>Pagina aggiornata in automatico tre volte al giorno (circa 6:20, 9:00 e 17:20; GitHub può ritardare di qualche decina di minuti). I dati vengono copiati dalle fonti senza correzioni. Prima di partire controlla sempre pila.it e il bollettino valanghe.</p>
+</footer>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=(a,b)=>Math.max(0,Math.min(100,b?a/b*100:0))+'%';
+fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  $('upd').textContent='Aggiornato '+d.aggiornato+' · prossimo aggiornamento: '+d.prossimo;
+  $('sint').textContent=d.sintesi;
+  const i=d.impianti;
+  if(i){
+    $('imp').innerHTML=esc(i.aperti)+'<small> su '+esc(i.totale)+'</small>';
+    $('impbar').style.width=pct(i.aperti,i.totale);
+    $('impnota').innerHTML=(i.vecchio?'<span class="inc">non di oggi</span>':'')+'Dato Skilife del '+esc(i.aggiornatoFonte);
+    $('piste').textContent=i.piste.aperte+' su '+i.piste.totale;
+    $('pistebar').style.width=pct(i.piste.aperte,i.piste.totale);
+    $('tele').textContent=i.telecabinaAperta===true?'Aperta':i.telecabinaAperta===false?'Chiusa':'Non indicata';
+    $('ap').innerHTML=i.listaAperti.map(c=>`<li>${esc(c)}</li>`).join('');
+    $('ch').innerHTML=i.listaChiusi.map(c=>`<li>${esc(c)}</li>`).join('')||'<li>Nessuno</li>';
+    $('pc').textContent=i.pisteChiuse.join(', ')||'Nessuna';
+    $('srcImp').textContent='Dato del '+i.aggiornatoFonte;
+  }
+  $('iErr').textContent=d.impiantiErrore||'';
+  $('mOra').textContent=d.meteoOra||'n.d.';
+  $('mErr').textContent=d.meteoErrore||'';
+  const g=d.meteo||[];
+  const mx=Math.max(10,...g.map(x=>x.neveCm||0));
+  $('days').innerHTML=g.map(x=>`<div class="day"><h3>${esc(x.giorno)}</h3>
+    <div class="t">${esc(x.min)}° <span>/</span> ${esc(x.max)}°</div>
+    <div class="snow"><span>${esc(x.neveCm)} cm</span><div class="bar"><i style="width:${pct(x.neveCm,mx)}"></i></div></div>
+    <p>${esc(x.neve)}</p><p class="mute">Zero termico ${esc(x.zero)} · raffiche fino a ${esc(x.raffiche)} km/h</p></div>`).join('');
+  $('zone').textContent=(d.zoneValanghe||[]).join(' e ');
+  $('vErr').textContent=d.valangheErrore||'';
+  const v=d.valanghe||[];
+  $('val').innerHTML=v.map(x=>`<div class="day"><h3>${esc(x.giorno)}</h3>
+    <div class="t">${esc(x.max)}<span> / 5</span></div><p>${esc(x.dettaglio)}</p>
+    <p class="mute">Pubblicato ${esc(x.pubblicato)}</p></div>`).join('');
+  $('srcVal').textContent=v.length?'Ultimo bollettino pubblicato '+v[v.length-1].pubblicato:'';
+}).catch(()=>{$('err').style.display='block';$('upd').textContent=''});
+}
+</script>
+</body>
+</html>
