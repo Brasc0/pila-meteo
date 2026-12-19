@@ -1,6 +1,6 @@
 {
- "aggiornato": "sabato 19/12, ore 9:12",
- "aggiornatoIso": "2026-12-19T09:12:37+01:00",
+ "aggiornato": "sabato 19/12, ore 9:54",
+ "aggiornatoIso": "2026-12-19T09:54:45+01:00",
  "prossimo": "sabato 19/12, ore 11:43",
  "impianto": {
   "id": "bormio",
@@ -11,7 +11,7 @@
   "notaImpianti": "Solo il settore Bormio 2000-3000, senza San Colombano.",
   "puntoMeteo": "centro delle piste di Bormio"
  },
- "sintesi": "Impianti aperti 8 su 12, piste 13 su 30 (bormioski.eu, letto il sabato 19/12, ore 9:12, ora del dato non indicata dalla fonte). Pericolo valanghe, grado massimo tra le zone vicine: sabato 19 3 marcato.",
+ "sintesi": "Impianti aperti 8 su 12, piste 16 su 30 (bormioski.eu, letto il sabato 19/12, ore 9:54, ora del dato non indicata dalla fonte). Pericolo valanghe, grado massimo tra le zone vicine: sabato 19 3 marcato.",
  "meteo": [
   {
    "giorno": "Sabato 19",
@@ -19,15 +19,15 @@
    "finestra": "dalle 9:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 85,
-   "min": -3,
+   "min": -2,
    "max": 2,
-   "neveCm": 11.3,
+   "neveCm": 11.1,
    "neveTracce": false,
-   "pioggiaMm": 0.4,
+   "pioggiaMm": 0,
    "neve": "Neve soprattutto: notte. Fenomeno più intenso: rovesci di neve deboli",
-   "zero": "1800-2000 m",
+   "zero": "1900-2000 m",
    "zeroOre": "9-18",
-   "raffiche": 61,
+   "raffiche": 64,
    "tendenza": false,
    "fasce": [
     {
@@ -41,7 +41,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 85,
-     "tMedia": -3
+     "tMedia": -2
     },
     {
      "nome": "Pomeriggio",
@@ -63,9 +63,9 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 11.3,
+     "neveCm": 11.1,
      "neveTracce": false,
-     "pioggiaMm": 0.4,
+     "pioggiaMm": 0.0,
      "probabilita": 100,
      "tMedia": -1
     }
@@ -78,14 +78,14 @@
    "oggiDaAdesso": false,
    "codice": 71,
    "min": -4,
-   "max": 1,
-   "neveCm": 2.4,
+   "max": 2,
+   "neveCm": 2.3,
    "neveTracce": false,
-   "pioggiaMm": 0.1,
+   "pioggiaMm": 0.3,
    "neve": "Neve soprattutto: mattina, notte. Fenomeno più intenso: neve debole",
    "zero": "2000-2300 m",
    "zeroOre": "6-18",
-   "raffiche": 78,
+   "raffiche": 59,
    "tendenza": false,
    "fasce": [
     {
@@ -95,9 +95,9 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.8,
+     "neveCm": 0.7,
      "neveTracce": false,
-     "pioggiaMm": 0.1,
+     "pioggiaMm": 0.3,
      "probabilita": 100,
      "tMedia": 1
     },
@@ -420,7 +420,7 @@
    ]
   }
  ],
- "meteoOra": "sabato 19/12, ore 9:12",
+ "meteoOra": "sabato 19/12, ore 9:54",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
@@ -830,7 +830,7 @@
    ]
   }
  ],
- "meteoEcmwfOra": "sabato 19/12, ore 9:12",
+ "meteoEcmwfOra": "sabato 19/12, ore 9:54",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
@@ -1124,7 +1124,7 @@
    ]
   }
  ],
- "meteoCh2Ora": "sabato 19/12, ore 9:12",
+ "meteoCh2Ora": "sabato 19/12, ore 9:54",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
@@ -1534,7 +1534,7 @@
    ]
   }
  ],
- "meteoYrOra": "sabato 19/12, ore 9:12",
+ "meteoYrOra": "sabato 19/12, ore 9:54",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1550,14 +1550,14 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-19/2026-12-19-IT-25.json"
   }
  ],
- "valangheOra": "sabato 19/12, ore 9:12",
+ "valangheOra": "sabato 19/12, ore 9:54",
  "valangheErrore": null,
  "impianti": {
   "fonte": "bormioski.eu",
   "aperti": 8,
   "totale": 12,
   "piste": {
-   "aperte": 13,
+   "aperte": 16,
    "totale": 30
   },
   "listaAperti": [
@@ -1577,14 +1577,11 @@
    "Valbella - 3000 (seggiovia 4 posti)"
   ],
   "pisteChiuse": [
-   "A1 Stelvio",
-   "B1 Heaven 3000",
-   "B2 Muro Heaven 3000",
+   "A2 Stelvio",
    "C1 Bimbi al Sole",
    "C2 Bimbi al Sole",
    "C3 Bimbi al Sole",
    "D Cevedale",
-   "E Ortles",
    "F1 Praimont",
    "G Variante Praimont 1",
    "H Variante Praimont 2",
@@ -1599,11 +1596,11 @@
   "telecabinaAperta": null,
   "aggiornatoFonte": null,
   "aggiornatoFonteIso": null,
-  "letto": "sabato 19/12, ore 9:12",
-  "lettoIso": "2026-12-19T09:12+01:00",
+  "letto": "sabato 19/12, ore 9:54",
+  "lettoIso": "2026-12-19T09:54+01:00",
   "vecchio": false
  },
- "impiantiOra": "sabato 19/12, ore 9:12",
+ "impiantiOra": "sabato 19/12, ore 9:54",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Retiche Orientali"

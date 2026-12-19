@@ -1,6 +1,6 @@
 {
- "aggiornato": "sabato 19/12, ore 9:12",
- "aggiornatoIso": "2026-12-19T09:12:37+01:00",
+ "aggiornato": "sabato 19/12, ore 9:54",
+ "aggiornatoIso": "2026-12-19T09:54:45+01:00",
  "prossimo": "sabato 19/12, ore 11:43",
  "impianto": {
   "id": "alagna",
@@ -11,7 +11,7 @@
   "notaImpianti": "Tutto il comprensorio Monterosa Ski collegato: Alagna, Gressoney-La-Trinité e Champoluc (somma dei tre settori su Skilife).",
   "puntoMeteo": "Alagna Valsesia: Gressoney e Champoluc possono avere meteo diverso"
  },
- "sintesi": "Impianti aperti 22 su 28, piste 30 su 63 (Skilife, dato del sabato 19/12, ore 8:00). Pericolo valanghe, grado massimo tra le zone vicine: sabato 19 4 forte.",
+ "sintesi": "Impianti aperti 22 su 28, piste 28 su 63 (Skilife, dato del sabato 19/12, ore 8:00). Pericolo valanghe, grado massimo tra le zone vicine: sabato 19 4 forte.",
  "meteo": [
   {
    "giorno": "Sabato 19",
@@ -21,7 +21,7 @@
    "codice": 85,
    "min": -4,
    "max": -2,
-   "neveCm": 9.6,
+   "neveCm": 10.4,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: notte. Fenomeno più intenso: rovesci di neve deboli",
@@ -50,7 +50,7 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.1,
+     "neveCm": 0.4,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 68,
@@ -63,7 +63,7 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 9.4,
+     "neveCm": 9.9,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 100,
@@ -420,7 +420,7 @@
    ]
   }
  ],
- "meteoOra": "sabato 19/12, ore 9:12",
+ "meteoOra": "sabato 19/12, ore 9:54",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
@@ -830,7 +830,7 @@
    ]
   }
  ],
- "meteoEcmwfOra": "sabato 19/12, ore 9:12",
+ "meteoEcmwfOra": "sabato 19/12, ore 9:54",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
@@ -1124,7 +1124,7 @@
    ]
   }
  ],
- "meteoCh2Ora": "sabato 19/12, ore 9:12",
+ "meteoCh2Ora": "sabato 19/12, ore 9:54",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
@@ -1534,7 +1534,7 @@
    ]
   }
  ],
- "meteoYrOra": "sabato 19/12, ore 9:12",
+ "meteoYrOra": "sabato 19/12, ore 9:54",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1554,7 +1554,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-19/2026-12-19-IT-21.json"
   }
  ],
- "valangheOra": "sabato 19/12, ore 9:12",
+ "valangheOra": "sabato 19/12, ore 9:54",
  "valangheErrore": null,
  "cfvda": {
   "emesso": "Venerdì 18 Dicembre 2026 alle 11:22",
@@ -1622,14 +1622,14 @@
   },
   "url": "https://cf.regione.vda.it/it/bollettino-meteo"
  },
- "cfvdaOra": "sabato 19/12, ore 9:12",
+ "cfvdaOra": "sabato 19/12, ore 9:54",
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
   "aperti": 22,
   "totale": 28,
   "piste": {
-   "aperte": 30,
+   "aperte": 28,
    "totale": 63
   },
   "listaAperti": [
@@ -1703,8 +1703,8 @@
   "telecabinaAperta": null,
   "aggiornatoFonte": "sabato 19/12, ore 8:00",
   "aggiornatoFonteIso": "2026-12-19T08:00+01:00",
-  "letto": "sabato 19/12, ore 9:12",
-  "lettoIso": "2026-12-19T09:12+01:00",
+  "letto": "sabato 19/12, ore 9:54",
+  "lettoIso": "2026-12-19T09:54+01:00",
   "vecchio": false,
   "perArea": [
    {
@@ -1722,7 +1722,7 @@
     "aperti": 9,
     "totale": 11,
     "piste": {
-     "aperte": 13,
+     "aperte": 11,
      "totale": 26
     },
     "neveSuoloCm": 50
@@ -1740,7 +1740,7 @@
   ],
   "neveSuoloTesto": "Alagna 50 cm, Gressoney 50 cm, Champoluc 35 cm"
  },
- "impiantiOra": "sabato 19/12, ore 9:12",
+ "impiantiOra": "sabato 19/12, ore 9:54",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Alpi Pennine di confine (Alagna)",

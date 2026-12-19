@@ -1,6 +1,6 @@
 {
- "aggiornato": "sabato 19/12, ore 9:12",
- "aggiornatoIso": "2026-12-19T09:12:37+01:00",
+ "aggiornato": "sabato 19/12, ore 9:54",
+ "aggiornatoIso": "2026-12-19T09:54:45+01:00",
  "prossimo": "sabato 19/12, ore 11:43",
  "impianto": {
   "id": "cervinia",
@@ -11,7 +11,7 @@
   "notaImpianti": "Solo il lato italiano (Breuil-Cervinia), senza Zermatt.",
   "puntoMeteo": "Breuil-Cervinia"
  },
- "sintesi": "Impianti aperti 4 su 15, piste 13 su 50 (Skilife, dato del sabato 19/12, ore 8:43). Pericolo valanghe, grado massimo tra le zone vicine: sabato 19 3 marcato.",
+ "sintesi": "Impianti aperti 9 su 15, piste 19 su 50 (Skilife, dato del sabato 19/12, ore 9:10). Pericolo valanghe, grado massimo tra le zone vicine: sabato 19 3 marcato.",
  "meteo": [
   {
    "giorno": "Sabato 19",
@@ -20,14 +20,14 @@
    "oggiDaAdesso": true,
    "codice": 86,
    "min": -6,
-   "max": -5,
-   "neveCm": 9.7,
+   "max": -4,
+   "neveCm": 8.1,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Neve soprattutto: mattina, pomeriggio, notte. Fenomeno più intenso: rovesci di neve forti",
+   "neve": "Neve soprattutto: mattina, notte. Fenomeno più intenso: rovesci di neve forti",
    "zero": "2100-2200 m",
    "zeroOre": "9-18",
-   "raffiche": 25,
+   "raffiche": 26,
    "tendenza": false,
    "fasce": [
     {
@@ -50,7 +50,7 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.8,
+     "neveCm": 0.4,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 85,
@@ -63,7 +63,7 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 8.3,
+     "neveCm": 7.1,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 100,
@@ -420,7 +420,7 @@
    ]
   }
  ],
- "meteoOra": "sabato 19/12, ore 9:12",
+ "meteoOra": "sabato 19/12, ore 9:54",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
@@ -830,7 +830,7 @@
    ]
   }
  ],
- "meteoEcmwfOra": "sabato 19/12, ore 9:12",
+ "meteoEcmwfOra": "sabato 19/12, ore 9:54",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
@@ -1124,7 +1124,7 @@
    ]
   }
  ],
- "meteoCh2Ora": "sabato 19/12, ore 9:12",
+ "meteoCh2Ora": "sabato 19/12, ore 9:54",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
@@ -1534,7 +1534,7 @@
    ]
   }
  ],
- "meteoYrOra": "sabato 19/12, ore 9:12",
+ "meteoYrOra": "sabato 19/12, ore 9:54",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1551,7 +1551,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-19/2026-12-19-IT-23.json"
   }
  ],
- "valangheOra": "sabato 19/12, ore 9:12",
+ "valangheOra": "sabato 19/12, ore 9:54",
  "valangheErrore": null,
  "cfvda": {
   "emesso": "Venerdì 18 Dicembre 2026 alle 11:22",
@@ -1619,33 +1619,33 @@
   },
   "url": "https://cf.regione.vda.it/it/bollettino-meteo"
  },
- "cfvdaOra": "sabato 19/12, ore 9:12",
+ "cfvdaOra": "sabato 19/12, ore 9:54",
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
-  "aperti": 4,
+  "aperti": 9,
   "totale": 15,
   "piste": {
-   "aperte": 13,
+   "aperte": 19,
    "totale": 50
   },
   "listaAperti": [
+   "A - BREUIL - PLAN MAISON",
+   "B - LA VIEILLE",
    "B - BREUIL - PLAN MAISON II",
+   "C - PANCHERON",
+   "E - CRETAZ",
    "H - CAMPETTO",
+   "PLAN-MAISON - PLAN-MAISON",
    "T - PLAN MAISON - LAGHI CIME BIANCHE",
    "T-CAMPETTO - TAPPETO CAMPETTO"
   ],
   "listaChiusi": [
-   "A - BREUIL - PLAN MAISON",
-   "B - LA VIEILLE",
-   "C - PANCHERON",
-   "E - CRETAZ",
    "F - LAGHI CIME BIANCHE - PLATEAU ROSA'",
    "G - CIELO ALTO",
    "N - PLAN MAISON",
    "O - FORNET",
    "P - BONTADINI",
-   "PLAN-MAISON - PLAN-MAISON",
    "Z - LAGO GOILLET"
   ],
   "pisteChiuse": [
@@ -1659,19 +1659,20 @@
    "NERA CERVINO",
    "VALLONE",
    "GRAN ROC",
+   "SNOWPARK",
    "VENTINA GHIAC",
    "COPPA DEL MONDO",
    "MORENE FURGG"
   ],
   "neveSuoloCm": 110,
   "telecabinaAperta": null,
-  "aggiornatoFonte": "sabato 19/12, ore 8:43",
-  "aggiornatoFonteIso": "2026-12-19T08:43+01:00",
-  "letto": "sabato 19/12, ore 9:12",
-  "lettoIso": "2026-12-19T09:12+01:00",
+  "aggiornatoFonte": "sabato 19/12, ore 9:10",
+  "aggiornatoFonteIso": "2026-12-19T09:10+01:00",
+  "letto": "sabato 19/12, ore 9:54",
+  "lettoIso": "2026-12-19T09:54+01:00",
   "vecchio": false
  },
- "impiantiOra": "sabato 19/12, ore 9:12",
+ "impiantiOra": "sabato 19/12, ore 9:54",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Cervinia e Alta Valpelline",
